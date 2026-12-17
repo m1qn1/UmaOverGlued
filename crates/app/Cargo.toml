@@ -1,0 +1,6 @@
+[package]
+name = "uma_over_glued"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]

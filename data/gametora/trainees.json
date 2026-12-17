@@ -1,0 +1,8329 @@
+[
+  {
+    "id": 100101,
+    "characterId": 1001,
+    "name": "Special Week",
+    "title": "[Special Dreamer]",
+    "rarity": 3,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 83,
+      "stamina": 88,
+      "power": 98,
+      "guts": 90,
+      "wit": 91
+    },
+    "maxStats": {
+      "speed": 102,
+      "stamina": 108,
+      "power": 120,
+      "guts": 110,
+      "wit": 110
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 20,
+      "power": 0,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "A",
+        "late": "A",
+        "end": "C"
+      }
+    },
+    "skills": {
+      "unique": [
+        100011
+      ],
+      "innate": [
+        200512,
+        201352,
+        200732
+      ],
+      "awakening": [
+        200162,
+        201351,
+        200612,
+        200511
+      ],
+      "event": [
+        200472,
+        200562,
+        200602,
+        200512,
+        200332,
+        200032,
+        200042,
+        200132
+      ]
+    }
+  },
+  {
+    "id": 100102,
+    "characterId": 1001,
+    "name": "Special Week",
+    "title": "[Hopp'n♪Happy Heart]",
+    "rarity": 3,
+    "releaseDate": "2025-10-14",
+    "baseStats": {
+      "speed": 77,
+      "stamina": 90,
+      "power": 103,
+      "guts": 98,
+      "wit": 82
+    },
+    "maxStats": {
+      "speed": 94,
+      "stamina": 110,
+      "power": 125,
+      "guts": 119,
+      "wit": 102
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 10,
+      "power": 10,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "A",
+        "late": "A",
+        "end": "C"
+      }
+    },
+    "skills": {
+      "unique": [
+        110011
+      ],
+      "innate": [
+        200462,
+        200592,
+        201132
+      ],
+      "awakening": [
+        200212,
+        200591,
+        201611,
+        200461
+      ],
+      "event": [
+        200472,
+        200562,
+        200602,
+        200512,
+        200332,
+        200032,
+        200042,
+        201402,
+        200132
+      ]
+    }
+  },
+  {
+    "id": 100103,
+    "characterId": 1001,
+    "name": "Special Week",
+    "title": "[Ruler of Japan]",
+    "rarity": 3,
+    "releaseDate": "2026-06-25",
+    "baseStats": {
+      "speed": 96,
+      "stamina": 82,
+      "power": 94,
+      "guts": 82,
+      "wit": 96
+    },
+    "maxStats": {
+      "speed": 117,
+      "stamina": 100,
+      "power": 115,
+      "guts": 100,
+      "wit": 118
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 10,
+      "power": 0,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "A",
+        "late": "A",
+        "end": "C"
+      }
+    },
+    "skills": {
+      "unique": [
+        120011
+      ],
+      "innate": [
+        200332,
+        201212,
+        200612
+      ],
+      "awakening": [
+        201172,
+        201211,
+        201182,
+        202061
+      ],
+      "event": [
+        200472,
+        200562,
+        200602,
+        200512,
+        200332,
+        200032,
+        200042,
+        200202,
+        200132
+      ]
+    }
+  },
+  {
+    "id": 100201,
+    "characterId": 1002,
+    "name": "Silence Suzuka",
+    "title": "[Innocent Silence]",
+    "rarity": 3,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 101,
+      "stamina": 84,
+      "power": 77,
+      "guts": 100,
+      "wit": 88
+    },
+    "maxStats": {
+      "speed": 124,
+      "stamina": 102,
+      "power": 94,
+      "guts": 122,
+      "wit": 108
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 0,
+      "power": 0,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "D",
+        "mile": "A",
+        "medium": "A",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "C",
+        "late": "E",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100021
+      ],
+      "innate": [
+        200432,
+        200552,
+        200712
+      ],
+      "awakening": [
+        200022,
+        200431,
+        200542,
+        200551
+      ],
+      "event": [
+        200022,
+        202051,
+        200532
+      ]
+    }
+  },
+  {
+    "id": 100301,
+    "characterId": 1003,
+    "name": "Tokai Teio",
+    "title": "[Peak Joy]",
+    "rarity": 3,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 90,
+      "stamina": 89,
+      "power": 83,
+      "guts": 92,
+      "wit": 96
+    },
+    "maxStats": {
+      "speed": 109,
+      "stamina": 109,
+      "power": 102,
+      "guts": 112,
+      "wit": 118
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 10,
+      "power": 0,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "E",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "D",
+        "pace": "A",
+        "late": "C",
+        "end": "E"
+      }
+    },
+    "skills": {
+      "unique": [
+        100031
+      ],
+      "innate": [
+        200452,
+        201132,
+        201332
+      ],
+      "awakening": [
+        200502,
+        201331,
+        201142,
+        201131
+      ],
+      "event": [
+        200582,
+        201352,
+        200492,
+        201902
+      ]
+    }
+  },
+  {
+    "id": 100302,
+    "characterId": 1003,
+    "name": "Tokai Teio",
+    "title": "[Beyond the Horizon]",
+    "rarity": 3,
+    "releaseDate": "2025-07-16",
+    "baseStats": {
+      "speed": 89,
+      "stamina": 102,
+      "power": 80,
+      "guts": 86,
+      "wit": 93
+    },
+    "maxStats": {
+      "speed": 109,
+      "stamina": 125,
+      "power": 98,
+      "guts": 106,
+      "wit": 112
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 10,
+      "power": 0,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "E",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "D",
+        "pace": "A",
+        "late": "C",
+        "end": "E"
+      }
+    },
+    "skills": {
+      "unique": [
+        110031
+      ],
+      "innate": [
+        200452,
+        201142,
+        200572
+      ],
+      "awakening": [
+        200172,
+        200571,
+        200352,
+        201141
+      ],
+      "event": [
+        200582,
+        201352,
+        200562,
+        200342,
+        200492,
+        201902
+      ]
+    }
+  },
+  {
+    "id": 100401,
+    "characterId": 1004,
+    "name": "Maruzensky",
+    "title": "[Formula R]",
+    "rarity": 3,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 96,
+      "stamina": 68,
+      "power": 86,
+      "guts": 100,
+      "wit": 100
+    },
+    "maxStats": {
+      "speed": 118,
+      "stamina": 84,
+      "power": 105,
+      "guts": 122,
+      "wit": 121
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 0,
+      "guts": 0,
+      "wit": 20
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "D"
+      },
+      "distance": {
+        "short": "B",
+        "mile": "A",
+        "medium": "B",
+        "long": "C"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "E",
+        "late": "G",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100041
+      ],
+      "innate": [
+        200362,
+        201052,
+        200532
+      ],
+      "awakening": [
+        201062,
+        201051,
+        200432,
+        201061
+      ],
+      "event": [
+        200982,
+        200742,
+        200682
+      ]
+    }
+  },
+  {
+    "id": 100402,
+    "characterId": 1004,
+    "name": "Maruzensky",
+    "title": "[Hot☆Summer Night]",
+    "rarity": 3,
+    "releaseDate": "2025-10-14",
+    "baseStats": {
+      "speed": 100,
+      "stamina": 69,
+      "power": 93,
+      "guts": 87,
+      "wit": 101
+    },
+    "maxStats": {
+      "speed": 122,
+      "stamina": 85,
+      "power": 114,
+      "guts": 107,
+      "wit": 122
+    },
+    "growth": {
+      "speed": 15,
+      "stamina": 0,
+      "power": 0,
+      "guts": 0,
+      "wit": 15
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "D"
+      },
+      "distance": {
+        "short": "B",
+        "mile": "A",
+        "medium": "B",
+        "long": "C"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "E",
+        "late": "G",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110041
+      ],
+      "innate": [
+        200352,
+        200682,
+        201282
+      ],
+      "awakening": [
+        201571,
+        201281,
+        201082,
+        200681
+      ],
+      "event": [
+        200982,
+        200742,
+        200542,
+        200682
+      ]
+    }
+  },
+  {
+    "id": 100501,
+    "characterId": 1005,
+    "name": "Fuji Kiseki",
+    "title": "[Shooting Star Revue]",
+    "rarity": 3,
+    "releaseDate": "2025-10-02",
+    "baseStats": {
+      "speed": 96,
+      "stamina": 88,
+      "power": 97,
+      "guts": 82,
+      "wit": 87
+    },
+    "maxStats": {
+      "speed": 117,
+      "stamina": 107,
+      "power": 118,
+      "guts": 100,
+      "wit": 108
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 20,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "B",
+        "mile": "A",
+        "medium": "B",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "A",
+        "late": "C",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100051
+      ],
+      "innate": [
+        200771,
+        201072,
+        200572
+      ],
+      "awakening": [
+        201052,
+        201071,
+        201042,
+        200571
+      ],
+      "event": [
+        201372,
+        200582,
+        201072,
+        200572
+      ]
+    }
+  },
+  {
+    "id": 100502,
+    "characterId": 1005,
+    "name": "Fuji Kiseki",
+    "title": "[Succès Étoilé]",
+    "rarity": 3,
+    "releaseDate": "2026-04-05",
+    "baseStats": {
+      "speed": 98,
+      "stamina": 77,
+      "power": 102,
+      "guts": 78,
+      "wit": 95
+    },
+    "maxStats": {
+      "speed": 120,
+      "stamina": 94,
+      "power": 124,
+      "guts": 96,
+      "wit": 116
+    },
+    "growth": {
+      "speed": 8,
+      "stamina": 0,
+      "power": 14,
+      "guts": 0,
+      "wit": 8
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "B",
+        "mile": "A",
+        "medium": "B",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "A",
+        "late": "C",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110051
+      ],
+      "innate": [
+        200771,
+        201042,
+        200582
+      ],
+      "awakening": [
+        201332,
+        200772,
+        201902,
+        200581
+      ],
+      "event": [
+        201372,
+        200582,
+        201072,
+        200572,
+        200012
+      ]
+    }
+  },
+  {
+    "id": 100601,
+    "characterId": 1006,
+    "name": "Oguri Cap",
+    "title": "[Starlight Beat]",
+    "rarity": 3,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 101,
+      "stamina": 66,
+      "power": 106,
+      "guts": 84,
+      "wit": 93
+    },
+    "maxStats": {
+      "speed": 124,
+      "stamina": 81,
+      "power": 130,
+      "guts": 103,
+      "wit": 112
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 0,
+      "power": 10,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "B"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "A",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "A",
+        "late": "A",
+        "end": "D"
+      }
+    },
+    "skills": {
+      "unique": [
+        100061
+      ],
+      "innate": [
+        200342,
+        201062,
+        201352
+      ],
+      "awakening": [
+        200222,
+        201351,
+        200492,
+        200341
+      ],
+      "event": [
+        200042,
+        201352,
+        201132
+      ]
+    }
+  },
+  {
+    "id": 100602,
+    "characterId": 1006,
+    "name": "Oguri Cap",
+    "title": "[Ashen Miracle]",
+    "rarity": 3,
+    "releaseDate": "2026-01-05",
+    "baseStats": {
+      "speed": 94,
+      "stamina": 91,
+      "power": 111,
+      "guts": 76,
+      "wit": 78
+    },
+    "maxStats": {
+      "speed": 115,
+      "stamina": 111,
+      "power": 136,
+      "guts": 93,
+      "wit": 95
+    },
+    "growth": {
+      "speed": 15,
+      "stamina": 15,
+      "power": 0,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "B"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "A",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "A",
+        "late": "A",
+        "end": "D"
+      }
+    },
+    "skills": {
+      "unique": [
+        110061
+      ],
+      "innate": [
+        201621,
+        200752,
+        201352
+      ],
+      "awakening": [
+        201422,
+        201351,
+        201571,
+        200751
+      ],
+      "event": [
+        200042,
+        201352,
+        200202,
+        201132
+      ]
+    }
+  },
+  {
+    "id": 100701,
+    "characterId": 1007,
+    "name": "Gold Ship",
+    "title": "[Red Strife]",
+    "rarity": 2,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 82,
+      "stamina": 96,
+      "power": 100,
+      "guts": 77,
+      "wit": 70
+    },
+    "maxStats": {
+      "speed": 106,
+      "stamina": 124,
+      "power": 129,
+      "guts": 99,
+      "wit": 92
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 20,
+      "power": 10,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "B",
+        "end": "A"
+      }
+    },
+    "skills": {
+      "unique": [
+        10071,
+        100071
+      ],
+      "innate": [
+        201591,
+        201212,
+        201472
+      ],
+      "awakening": [
+        201482,
+        201471,
+        200622,
+        201481
+      ],
+      "event": [
+        200052,
+        200142,
+        201212,
+        200433
+      ]
+    }
+  },
+  {
+    "id": 100702,
+    "characterId": 1007,
+    "name": "Gold Ship",
+    "title": "[RUN! RUIN! LAUNCHER!]",
+    "rarity": 3,
+    "releaseDate": "2026-07-02",
+    "baseStats": {
+      "speed": 79,
+      "stamina": 93,
+      "power": 112,
+      "guts": 73,
+      "wit": 93
+    },
+    "maxStats": {
+      "speed": 96,
+      "stamina": 113,
+      "power": 137,
+      "guts": 89,
+      "wit": 115
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 20,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "B",
+        "end": "A"
+      }
+    },
+    "skills": {
+      "unique": [
+        110071
+      ],
+      "innate": [
+        201562,
+        200752,
+        201482
+      ],
+      "awakening": [
+        202102,
+        200751,
+        202032,
+        202101
+      ],
+      "event": [
+        200052,
+        200142,
+        201702,
+        200182,
+        201212,
+        200433
+      ]
+    }
+  },
+  {
+    "id": 100801,
+    "characterId": 1008,
+    "name": "Vodka",
+    "title": "[Wild Top Gear]",
+    "rarity": 2,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 96,
+      "stamina": 61,
+      "power": 105,
+      "guts": 75,
+      "wit": 88
+    },
+    "maxStats": {
+      "speed": 124,
+      "stamina": 79,
+      "power": 136,
+      "guts": 97,
+      "wit": 114
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 20,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "A",
+        "medium": "A",
+        "long": "F"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "B",
+        "late": "A",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        10081,
+        100081
+      ],
+      "innate": [
+        200382,
+        200702,
+        200602
+      ],
+      "awakening": [
+        200372,
+        200381,
+        201032,
+        200701
+      ],
+      "event": [
+        201052,
+        201702,
+        200602,
+        202452,
+        200492
+      ]
+    }
+  },
+  {
+    "id": 100802,
+    "characterId": 1008,
+    "name": "Vodka",
+    "title": "[Fiery Aqua Vitae]",
+    "rarity": 3,
+    "releaseDate": "2026-09-28",
+    "baseStats": {
+      "speed": 98,
+      "stamina": 82,
+      "power": 99,
+      "guts": 81,
+      "wit": 90
+    },
+    "maxStats": {
+      "speed": 120,
+      "stamina": 100,
+      "power": 122,
+      "guts": 100,
+      "wit": 108
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 0,
+      "power": 0,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "A",
+        "medium": "A",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "B",
+        "late": "A",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        110081
+      ],
+      "innate": [
+        202452,
+        200492,
+        201112
+      ],
+      "awakening": [
+        202152,
+        200491,
+        201382,
+        202451
+      ],
+      "event": [
+        201052,
+        201702,
+        200602,
+        202452,
+        200352,
+        201392,
+        200202,
+        200492
+      ]
+    }
+  },
+  {
+    "id": 100901,
+    "characterId": 1009,
+    "name": "Daiwa Scarlet",
+    "title": "[Peak Blue]",
+    "rarity": 2,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 84,
+      "stamina": 77,
+      "power": 79,
+      "guts": 95,
+      "wit": 90
+    },
+    "maxStats": {
+      "speed": 109,
+      "stamina": 99,
+      "power": 103,
+      "guts": 122,
+      "wit": 117
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 0,
+      "guts": 20,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "A",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "A",
+        "late": "E",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        10091,
+        100091
+      ],
+      "innate": [
+        200282,
+        200722,
+        200572
+      ],
+      "awakening": [
+        200562,
+        200721,
+        200582,
+        200571
+      ],
+      "event": [
+        201072,
+        201902,
+        200492,
+        201052,
+        200732
+      ]
+    }
+  },
+  {
+    "id": 100902,
+    "characterId": 1009,
+    "name": "Daiwa Scarlet",
+    "title": "[Nuit Étoilée de Scarlet]",
+    "rarity": 3,
+    "releaseDate": "2026-09-28",
+    "baseStats": {
+      "speed": 88,
+      "stamina": 82,
+      "power": 100,
+      "guts": 98,
+      "wit": 82
+    },
+    "maxStats": {
+      "speed": 108,
+      "stamina": 100,
+      "power": 122,
+      "guts": 120,
+      "wit": 100
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 0,
+      "power": 0,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "B",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "A",
+        "late": "E",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110091
+      ],
+      "innate": [
+        202462,
+        201282,
+        202012
+      ],
+      "awakening": [
+        201172,
+        201281,
+        201182,
+        202461
+      ],
+      "event": [
+        201072,
+        201902,
+        200492,
+        201052,
+        200352,
+        201252,
+        200202,
+        200732
+      ]
+    }
+  },
+  {
+    "id": 101001,
+    "characterId": 1010,
+    "name": "Taiki Shuttle",
+    "title": "[Wild Frontier]",
+    "rarity": 3,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 96,
+      "stamina": 71,
+      "power": 98,
+      "guts": 93,
+      "wit": 92
+    },
+    "maxStats": {
+      "speed": 118,
+      "stamina": 87,
+      "power": 119,
+      "guts": 113,
+      "wit": 113
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 0,
+      "power": 0,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "B"
+      },
+      "distance": {
+        "short": "A",
+        "mile": "A",
+        "medium": "E",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "A",
+        "late": "E",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100101
+      ],
+      "innate": [
+        200362,
+        201052,
+        201532
+      ],
+      "awakening": [
+        200682,
+        201051,
+        201032,
+        200681
+      ],
+      "event": [
+        200582,
+        201702,
+        202502,
+        201902,
+        200232
+      ]
+    }
+  },
+  {
+    "id": 101002,
+    "characterId": 1010,
+    "name": "Taiki Shuttle",
+    "title": "[Bubblegum☆Memories]",
+    "rarity": 3,
+    "releaseDate": "2026-06-11",
+    "baseStats": {
+      "speed": 102,
+      "stamina": 71,
+      "power": 107,
+      "guts": 92,
+      "wit": 78
+    },
+    "maxStats": {
+      "speed": 124,
+      "stamina": 87,
+      "power": 130,
+      "guts": 112,
+      "wit": 97
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 30,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "B"
+      },
+      "distance": {
+        "short": "A",
+        "mile": "A",
+        "medium": "E",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "A",
+        "late": "E",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110101
+      ],
+      "innate": [
+        200162,
+        200682,
+        201902
+      ],
+      "awakening": [
+        201042,
+        200681,
+        201322,
+        201901
+      ],
+      "event": [
+        200582,
+        201702,
+        202502,
+        201902,
+        202042,
+        201052,
+        200232
+      ]
+    }
+  },
+  {
+    "id": 101101,
+    "characterId": 1011,
+    "name": "Grass Wonder",
+    "title": "[Stone-Piercing Blue]",
+    "rarity": 2,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 91,
+      "stamina": 70,
+      "power": 99,
+      "guts": 74,
+      "wit": 91
+    },
+    "maxStats": {
+      "speed": 118,
+      "stamina": 91,
+      "power": 129,
+      "guts": 96,
+      "wit": 116
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 0,
+      "power": 10,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "A",
+        "medium": "B",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "A",
+        "late": "A",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        10111,
+        100111
+      ],
+      "innate": [
+        200871,
+        201152,
+        200602
+      ],
+      "awakening": [
+        200512,
+        201151,
+        200592,
+        200601
+      ],
+      "event": [
+        200282,
+        201412,
+        201692,
+        200722,
+        200801
+      ]
+    }
+  },
+  {
+    "id": 101102,
+    "characterId": 1011,
+    "name": "Grass Wonder",
+    "title": "[Saintly Jade Cleric]",
+    "rarity": 3,
+    "releaseDate": "2025-09-21",
+    "baseStats": {
+      "speed": 91,
+      "stamina": 83,
+      "power": 97,
+      "guts": 79,
+      "wit": 100
+    },
+    "maxStats": {
+      "speed": 111,
+      "stamina": 101,
+      "power": 119,
+      "guts": 96,
+      "wit": 123
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 15,
+      "power": 0,
+      "guts": 0,
+      "wit": 15
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "A",
+        "medium": "B",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "A",
+        "late": "A",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        110111
+      ],
+      "innate": [
+        200472,
+        200742,
+        201422
+      ],
+      "awakening": [
+        200771,
+        200741,
+        201542,
+        201421
+      ],
+      "event": [
+        200282,
+        201412,
+        201692,
+        200722,
+        201442,
+        200801
+      ]
+    }
+  },
+  {
+    "id": 101201,
+    "characterId": 1012,
+    "name": "Hishi Amazon",
+    "title": "[Azure Amazon]",
+    "rarity": 3,
+    "releaseDate": "2025-09-17",
+    "baseStats": {
+      "speed": 93,
+      "stamina": 84,
+      "power": 105,
+      "guts": 82,
+      "wit": 86
+    },
+    "maxStats": {
+      "speed": 113,
+      "stamina": 103,
+      "power": 129,
+      "guts": 100,
+      "wit": 105
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 20,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "E"
+      },
+      "distance": {
+        "short": "D",
+        "mile": "A",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "C",
+        "end": "A"
+      }
+    },
+    "skills": {
+      "unique": [
+        100121
+      ],
+      "innate": [
+        200502,
+        200632,
+        200732
+      ],
+      "awakening": [
+        201452,
+        200731,
+        201462,
+        200631
+      ],
+      "event": [
+        200512,
+        200732,
+        201502
+      ]
+    }
+  },
+  {
+    "id": 101301,
+    "characterId": 1013,
+    "name": "Mejiro McQueen",
+    "title": "[Frontline Elegance]",
+    "rarity": 3,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 71,
+      "stamina": 111,
+      "power": 71,
+      "guts": 103,
+      "wit": 94
+    },
+    "maxStats": {
+      "speed": 87,
+      "stamina": 136,
+      "power": 87,
+      "guts": 125,
+      "wit": 115
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 20,
+      "power": 0,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "E"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "F",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "B",
+        "pace": "A",
+        "late": "D",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        100131
+      ],
+      "innate": [
+        200172,
+        200562,
+        201192
+      ],
+      "awakening": [
+        201182,
+        201191,
+        201352,
+        200561
+      ],
+      "event": [
+        200532,
+        201352
+      ]
+    }
+  },
+  {
+    "id": 101302,
+    "characterId": 1013,
+    "name": "Mejiro McQueen",
+    "title": "[End of the Skies]",
+    "rarity": 3,
+    "releaseDate": "2025-07-16",
+    "baseStats": {
+      "speed": 74,
+      "stamina": 110,
+      "power": 72,
+      "guts": 108,
+      "wit": 86
+    },
+    "maxStats": {
+      "speed": 90,
+      "stamina": 134,
+      "power": 89,
+      "guts": 132,
+      "wit": 105
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 10,
+      "power": 10,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "E"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "F",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "B",
+        "pace": "A",
+        "late": "D",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        110131
+      ],
+      "innate": [
+        200362,
+        200562,
+        200742
+      ],
+      "awakening": [
+        200192,
+        200741,
+        200462,
+        200361
+      ],
+      "event": [
+        200532,
+        200482,
+        200452,
+        201352
+      ]
+    }
+  },
+  {
+    "id": 101303,
+    "characterId": 1013,
+    "name": "Mejiro McQueen",
+    "title": "[Fair Lady of the Waves]",
+    "rarity": 3,
+    "releaseDate": "2026-07-02",
+    "baseStats": {
+      "speed": 82,
+      "stamina": 85,
+      "power": 82,
+      "guts": 113,
+      "wit": 88
+    },
+    "maxStats": {
+      "speed": 100,
+      "stamina": 104,
+      "power": 100,
+      "guts": 138,
+      "wit": 108
+    },
+    "growth": {
+      "speed": 8,
+      "stamina": 8,
+      "power": 0,
+      "guts": 0,
+      "wit": 14
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "E"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "F",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "B",
+        "pace": "A",
+        "late": "D",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        120131
+      ],
+      "innate": [
+        200432,
+        201532,
+        202012
+      ],
+      "awakening": [
+        202192,
+        202011,
+        200562,
+        202191
+      ],
+      "event": [
+        200532,
+        201661,
+        200182,
+        201352
+      ]
+    }
+  },
+  {
+    "id": 101401,
+    "characterId": 1014,
+    "name": "El Condor Pasa",
+    "title": "[El☆Número 1]",
+    "rarity": 2,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 85,
+      "stamina": 76,
+      "power": 80,
+      "guts": 93,
+      "wit": 91
+    },
+    "maxStats": {
+      "speed": 110,
+      "stamina": 98,
+      "power": 103,
+      "guts": 121,
+      "wit": 118
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 0,
+      "power": 0,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "B"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "A",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "E",
+        "pace": "A",
+        "late": "A",
+        "end": "C"
+      }
+    },
+    "skills": {
+      "unique": [
+        10141,
+        100141
+      ],
+      "innate": [
+        200362,
+        201122,
+        201312
+      ],
+      "awakening": [
+        200562,
+        201121,
+        200722,
+        200561
+      ],
+      "event": [
+        201142,
+        200162,
+        200582
+      ]
+    }
+  },
+  {
+    "id": 101402,
+    "characterId": 1014,
+    "name": "El Condor Pasa",
+    "title": "[Kukulkan Warrior]",
+    "rarity": 3,
+    "releaseDate": "2025-09-21",
+    "baseStats": {
+      "speed": 100,
+      "stamina": 75,
+      "power": 91,
+      "guts": 97,
+      "wit": 87
+    },
+    "maxStats": {
+      "speed": 122,
+      "stamina": 91,
+      "power": 112,
+      "guts": 119,
+      "wit": 106
+    },
+    "growth": {
+      "speed": 15,
+      "stamina": 0,
+      "power": 0,
+      "guts": 15,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "B"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "A",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "E",
+        "pace": "A",
+        "late": "A",
+        "end": "C"
+      }
+    },
+    "skills": {
+      "unique": [
+        110141
+      ],
+      "innate": [
+        200512,
+        200702,
+        200612
+      ],
+      "awakening": [
+        201072,
+        200701,
+        201412,
+        200611
+      ],
+      "event": [
+        201142,
+        200162,
+        200482,
+        200502,
+        200582
+      ]
+    }
+  },
+  {
+    "id": 101501,
+    "characterId": 1015,
+    "name": "TM Opera O",
+    "title": "[O Sole Suo!]",
+    "rarity": 3,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 75,
+      "stamina": 108,
+      "power": 75,
+      "guts": 102,
+      "wit": 90
+    },
+    "maxStats": {
+      "speed": 91,
+      "stamina": 132,
+      "power": 91,
+      "guts": 125,
+      "wit": 111
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 20,
+      "power": 0,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "E"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "E",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "A",
+        "late": "A",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100151
+      ],
+      "innate": [
+        200582,
+        200722,
+        200142
+      ],
+      "awakening": [
+        200362,
+        200581,
+        200562,
+        200721
+      ],
+      "event": [
+        200142
+      ]
+    }
+  },
+  {
+    "id": 101502,
+    "characterId": 1015,
+    "name": "TM Opera O",
+    "title": "[New Year, Same Radiance!]",
+    "rarity": 3,
+    "releaseDate": "2026-01-29",
+    "baseStats": {
+      "speed": 87,
+      "stamina": 102,
+      "power": 74,
+      "guts": 88,
+      "wit": 99
+    },
+    "maxStats": {
+      "speed": 106,
+      "stamina": 124,
+      "power": 91,
+      "guts": 107,
+      "wit": 122
+    },
+    "growth": {
+      "speed": 14,
+      "stamina": 8,
+      "power": 0,
+      "guts": 0,
+      "wit": 8
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "E"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "E",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "A",
+        "late": "A",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110151
+      ],
+      "innate": [
+        201312,
+        202012,
+        200352
+      ],
+      "awakening": [
+        200252,
+        200351,
+        200202,
+        202011
+      ],
+      "event": [
+        200142,
+        200582,
+        201152
+      ]
+    }
+  },
+  {
+    "id": 101601,
+    "characterId": 1016,
+    "name": "Narita Brian",
+    "title": "[Maverick]",
+    "rarity": 3,
+    "releaseDate": "2025-08-20",
+    "baseStats": {
+      "speed": 93,
+      "stamina": 89,
+      "power": 100,
+      "guts": 89,
+      "wit": 79
+    },
+    "maxStats": {
+      "speed": 113,
+      "stamina": 109,
+      "power": 122,
+      "guts": 108,
+      "wit": 98
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 20,
+      "power": 0,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "B",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "A",
+        "late": "A",
+        "end": "D"
+      }
+    },
+    "skills": {
+      "unique": [
+        100161
+      ],
+      "innate": [
+        200362,
+        201102,
+        200572
+      ],
+      "awakening": [
+        200512,
+        200361,
+        201641,
+        200511
+      ],
+      "event": [
+        201202,
+        201352,
+        200492,
+        200612,
+        200362
+      ]
+    }
+  },
+  {
+    "id": 101602,
+    "characterId": 1016,
+    "name": "Narita Brian",
+    "title": "[Ravenous Wolf]",
+    "rarity": 3,
+    "releaseDate": "2026-10-14",
+    "baseStats": {
+      "speed": 93,
+      "stamina": 98,
+      "power": 82,
+      "guts": 97,
+      "wit": 80
+    },
+    "maxStats": {
+      "speed": 113,
+      "stamina": 120,
+      "power": 101,
+      "guts": 118,
+      "wit": 98
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 10,
+      "power": 0,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "B",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "A",
+        "late": "A",
+        "end": "D"
+      }
+    },
+    "skills": {
+      "unique": [
+        110161
+      ],
+      "innate": [
+        200172,
+        202472,
+        202482
+      ],
+      "awakening": [
+        200742,
+        202471,
+        202192,
+        202481
+      ],
+      "event": [
+        201202,
+        200562,
+        202012,
+        201352,
+        200492,
+        200612,
+        200362
+      ]
+    }
+  },
+  {
+    "id": 101701,
+    "characterId": 1017,
+    "name": "Symboli Rudolf",
+    "title": "[Emperor's Path]",
+    "rarity": 3,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 86,
+      "stamina": 91,
+      "power": 83,
+      "guts": 96,
+      "wit": 94
+    },
+    "maxStats": {
+      "speed": 106,
+      "stamina": 111,
+      "power": 101,
+      "guts": 118,
+      "wit": 114
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 20,
+      "power": 0,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "B",
+        "pace": "A",
+        "late": "A",
+        "end": "C"
+      }
+    },
+    "skills": {
+      "unique": [
+        100171
+      ],
+      "innate": [
+        200332,
+        201152,
+        200572
+      ],
+      "awakening": [
+        200891,
+        201151,
+        201322,
+        200331
+      ],
+      "event": [
+        200232,
+        201692,
+        200502
+      ]
+    }
+  },
+  {
+    "id": 101702,
+    "characterId": 1017,
+    "name": "Symboli Rudolf",
+    "title": "[Archer by Moonlight]",
+    "rarity": 3,
+    "releaseDate": "2025-12-14",
+    "baseStats": {
+      "speed": 83,
+      "stamina": 87,
+      "power": 90,
+      "guts": 90,
+      "wit": 100
+    },
+    "maxStats": {
+      "speed": 101,
+      "stamina": 107,
+      "power": 110,
+      "guts": 110,
+      "wit": 122
+    },
+    "growth": {
+      "speed": 8,
+      "stamina": 14,
+      "power": 0,
+      "guts": 0,
+      "wit": 8
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "B",
+        "pace": "A",
+        "late": "A",
+        "end": "C"
+      }
+    },
+    "skills": {
+      "unique": [
+        110171
+      ],
+      "innate": [
+        200192,
+        200752,
+        200562
+      ],
+      "awakening": [
+        201342,
+        200561,
+        201312,
+        200194
+      ],
+      "event": [
+        200232,
+        200582,
+        201322,
+        201692,
+        200502
+      ]
+    }
+  },
+  {
+    "id": 101801,
+    "characterId": 1018,
+    "name": "Air Groove",
+    "title": "[Empress Road]",
+    "rarity": 2,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 86,
+      "stamina": 81,
+      "power": 81,
+      "guts": 86,
+      "wit": 91
+    },
+    "maxStats": {
+      "speed": 111,
+      "stamina": 105,
+      "power": 105,
+      "guts": 112,
+      "wit": 117
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 20,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "C",
+        "mile": "B",
+        "medium": "A",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "D",
+        "pace": "A",
+        "late": "A",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        10181,
+        100181
+      ],
+      "innate": [
+        200502,
+        200722,
+        201372
+      ],
+      "awakening": [
+        200941,
+        201371,
+        200931,
+        200501
+      ],
+      "event": [
+        200512,
+        200082
+      ]
+    }
+  },
+  {
+    "id": 101802,
+    "characterId": 1018,
+    "name": "Air Groove",
+    "title": "[Quercus Civilis]",
+    "rarity": 3,
+    "releaseDate": "2025-08-28",
+    "baseStats": {
+      "speed": 94,
+      "stamina": 82,
+      "power": 91,
+      "guts": 88,
+      "wit": 95
+    },
+    "maxStats": {
+      "speed": 115,
+      "stamina": 100,
+      "power": 111,
+      "guts": 107,
+      "wit": 117
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 10,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "C",
+        "mile": "B",
+        "medium": "A",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "D",
+        "pace": "A",
+        "late": "A",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110181
+      ],
+      "innate": [
+        200342,
+        201072,
+        201322
+      ],
+      "awakening": [
+        201532,
+        201071,
+        200462,
+        200341
+      ],
+      "event": [
+        200512,
+        200502,
+        200722,
+        200082
+      ]
+    }
+  },
+  {
+    "id": 101901,
+    "characterId": 1019,
+    "name": "Agnes Digital",
+    "title": "[Full-Color Fangirling]",
+    "rarity": 3,
+    "releaseDate": "2025-11-19",
+    "baseStats": {
+      "speed": 85,
+      "stamina": 91,
+      "power": 83,
+      "guts": 100,
+      "wit": 91
+    },
+    "maxStats": {
+      "speed": 104,
+      "stamina": 111,
+      "power": 101,
+      "guts": 122,
+      "wit": 112
+    },
+    "growth": {
+      "speed": 8,
+      "stamina": 8,
+      "power": 7,
+      "guts": 0,
+      "wit": 7
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "A"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "A",
+        "medium": "A",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "A",
+        "late": "A",
+        "end": "B"
+      }
+    },
+    "skills": {
+      "unique": [
+        100191
+      ],
+      "innate": [
+        201591,
+        201682,
+        201382
+      ],
+      "awakening": [
+        200162,
+        201592,
+        201102,
+        201681
+      ],
+      "event": [
+        201672,
+        201062,
+        200512,
+        200062,
+        201042,
+        200702,
+        201072,
+        200692,
+        202222,
+        202322
+      ]
+    }
+  },
+  {
+    "id": 101902,
+    "characterId": 1019,
+    "name": "Agnes Digital",
+    "title": "[Fanatic♡Jiangshi]",
+    "rarity": 3,
+    "releaseDate": "2026-08-18",
+    "baseStats": {
+      "speed": 85,
+      "stamina": 91,
+      "power": 98,
+      "guts": 105,
+      "wit": 71
+    },
+    "maxStats": {
+      "speed": 104,
+      "stamina": 111,
+      "power": 120,
+      "guts": 129,
+      "wit": 86
+    },
+    "growth": {
+      "speed": 7,
+      "stamina": 7,
+      "power": 8,
+      "guts": 8,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "A"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "A",
+        "medium": "A",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "A",
+        "late": "A",
+        "end": "B"
+      }
+    },
+    "skills": {
+      "unique": [
+        110191
+      ],
+      "innate": [
+        202272,
+        200462,
+        200702
+      ],
+      "awakening": [
+        201591,
+        200461,
+        201682,
+        202271
+      ],
+      "event": [
+        201672,
+        201062,
+        200512,
+        200062,
+        201042,
+        200702,
+        201072,
+        202302,
+        201032,
+        200692,
+        202222,
+        202322
+      ]
+    }
+  },
+  {
+    "id": 102001,
+    "characterId": 1020,
+    "name": "Seiun Sky",
+    "title": "[Reeling in the Big One]",
+    "rarity": 3,
+    "releaseDate": "2025-09-07",
+    "baseStats": {
+      "speed": 98,
+      "stamina": 98,
+      "power": 88,
+      "guts": 83,
+      "wit": 83
+    },
+    "maxStats": {
+      "speed": 120,
+      "stamina": 120,
+      "power": 108,
+      "guts": 101,
+      "wit": 101
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 10,
+      "power": 0,
+      "guts": 0,
+      "wit": 20
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "B",
+        "late": "D",
+        "end": "E"
+      }
+    },
+    "skills": {
+      "unique": [
+        100201
+      ],
+      "innate": [
+        200881,
+        201192,
+        200542
+      ],
+      "awakening": [
+        201522,
+        201191,
+        201611,
+        200541
+      ],
+      "event": [
+        200891,
+        200742,
+        200542,
+        201242,
+        201621,
+        201581,
+        200732,
+        200911,
+        201272
+      ]
+    }
+  },
+  {
+    "id": 102002,
+    "characterId": 1020,
+    "name": "Seiun Sky",
+    "title": "[Soirée des Chatons]",
+    "rarity": 3,
+    "releaseDate": "2026-04-05",
+    "baseStats": {
+      "speed": 101,
+      "stamina": 89,
+      "power": 84,
+      "guts": 88,
+      "wit": 88
+    },
+    "maxStats": {
+      "speed": 123,
+      "stamina": 109,
+      "power": 103,
+      "guts": 108,
+      "wit": 107
+    },
+    "growth": {
+      "speed": 8,
+      "stamina": 0,
+      "power": 8,
+      "guts": 14,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "B",
+        "late": "D",
+        "end": "E"
+      }
+    },
+    "skills": {
+      "unique": [
+        110201
+      ],
+      "innate": [
+        200172,
+        200712,
+        200542
+      ],
+      "awakening": [
+        201272,
+        200541,
+        200532,
+        201271
+      ],
+      "event": [
+        200891,
+        200742,
+        200542,
+        201242,
+        201621,
+        201581,
+        200732,
+        200911,
+        200012,
+        201272
+      ]
+    }
+  },
+  {
+    "id": 102101,
+    "characterId": 1021,
+    "name": "Tamamo Cross",
+    "title": "[Fast as Lightning]",
+    "rarity": 3,
+    "releaseDate": "2026-01-22",
+    "baseStats": {
+      "speed": 83,
+      "stamina": 95,
+      "power": 105,
+      "guts": 83,
+      "wit": 84
+    },
+    "maxStats": {
+      "speed": 101,
+      "stamina": 116,
+      "power": 129,
+      "guts": 102,
+      "wit": 102
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 20,
+      "power": 10,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "E",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "A",
+        "late": "A",
+        "end": "A"
+      }
+    },
+    "skills": {
+      "unique": [
+        100211
+      ],
+      "innate": [
+        201611,
+        201132,
+        200592
+      ],
+      "awakening": [
+        200572,
+        200591,
+        200642,
+        201612
+      ],
+      "event": [
+        200052,
+        201611,
+        200062,
+        200702,
+        200042,
+        200722,
+        201212
+      ]
+    }
+  },
+  {
+    "id": 102102,
+    "characterId": 1021,
+    "name": "Tamamo Cross",
+    "title": "[Raging Thunder]",
+    "rarity": 3,
+    "releaseDate": "2026-09-07",
+    "baseStats": {
+      "speed": 92,
+      "stamina": 83,
+      "power": 94,
+      "guts": 92,
+      "wit": 89
+    },
+    "maxStats": {
+      "speed": 113,
+      "stamina": 101,
+      "power": 115,
+      "guts": 113,
+      "wit": 108
+    },
+    "growth": {
+      "speed": 14,
+      "stamina": 8,
+      "power": 0,
+      "guts": 8,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "E",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "A",
+        "late": "A",
+        "end": "A"
+      }
+    },
+    "skills": {
+      "unique": [
+        110211
+      ],
+      "innate": [
+        200462,
+        200722,
+        201902
+      ],
+      "awakening": [
+        200162,
+        200721,
+        201611,
+        200461
+      ],
+      "event": [
+        200052,
+        201611,
+        200192,
+        201342,
+        200062,
+        200702,
+        200042,
+        200722,
+        201212
+      ]
+    }
+  },
+  {
+    "id": 102201,
+    "characterId": 1022,
+    "name": "Fine Motion",
+    "title": "[Noble Seamair]",
+    "rarity": 3,
+    "releaseDate": "2026-01-15",
+    "baseStats": {
+      "speed": 96,
+      "stamina": 84,
+      "power": 95,
+      "guts": 88,
+      "wit": 87
+    },
+    "maxStats": {
+      "speed": 117,
+      "stamina": 102,
+      "power": 116,
+      "guts": 108,
+      "wit": 107
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 15,
+      "guts": 0,
+      "wit": 15
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "A",
+        "medium": "A",
+        "long": "C"
+      },
+      "strategy": {
+        "front": "D",
+        "pace": "A",
+        "late": "E",
+        "end": "C"
+      }
+    },
+    "skills": {
+      "unique": [
+        100221
+      ],
+      "innate": [
+        200192,
+        200582,
+        201112
+      ],
+      "awakening": [
+        201342,
+        200581,
+        200012,
+        201341
+      ],
+      "event": [
+        201322,
+        201702,
+        200462,
+        200622,
+        200722,
+        201342,
+        200702,
+        200572,
+        201902
+      ]
+    }
+  },
+  {
+    "id": 102202,
+    "characterId": 1022,
+    "name": "Fine Motion",
+    "title": "[Titania]",
+    "rarity": 3,
+    "releaseDate": "2026-05-18",
+    "baseStats": {
+      "speed": 89,
+      "stamina": 78,
+      "power": 89,
+      "guts": 94,
+      "wit": 100
+    },
+    "maxStats": {
+      "speed": 109,
+      "stamina": 96,
+      "power": 109,
+      "guts": 115,
+      "wit": 121
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 0,
+      "guts": 10,
+      "wit": 20
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "A",
+        "medium": "A",
+        "long": "C"
+      },
+      "strategy": {
+        "front": "D",
+        "pace": "A",
+        "late": "E",
+        "end": "C"
+      }
+    },
+    "skills": {
+      "unique": [
+        110221
+      ],
+      "innate": [
+        200152,
+        201902,
+        201052
+      ],
+      "awakening": [
+        201042,
+        201051,
+        200192,
+        201901
+      ],
+      "event": [
+        201322,
+        201702,
+        201032,
+        200582,
+        200462,
+        200622,
+        200722,
+        201342,
+        200702,
+        200572,
+        201902
+      ]
+    }
+  },
+  {
+    "id": 102301,
+    "characterId": 1023,
+    "name": "Biwa Hayahide",
+    "title": "[pf. Winning Equation...]",
+    "rarity": 3,
+    "releaseDate": "2025-07-10",
+    "baseStats": {
+      "speed": 85,
+      "stamina": 93,
+      "power": 82,
+      "guts": 93,
+      "wit": 97
+    },
+    "maxStats": {
+      "speed": 104,
+      "stamina": 114,
+      "power": 101,
+      "guts": 114,
+      "wit": 117
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 0,
+      "guts": 10,
+      "wit": 20
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "E",
+        "pace": "A",
+        "late": "B",
+        "end": "E"
+      }
+    },
+    "skills": {
+      "unique": [
+        100231
+      ],
+      "innate": [
+        200162,
+        200742,
+        200562
+      ],
+      "awakening": [
+        200262,
+        200561,
+        200821,
+        200741
+      ],
+      "event": [
+        200052,
+        200372,
+        200582
+      ]
+    }
+  },
+  {
+    "id": 102302,
+    "characterId": 1023,
+    "name": "Biwa Hayahide",
+    "title": "[Rouge Caroler]",
+    "rarity": 3,
+    "releaseDate": "2026-01-05",
+    "baseStats": {
+      "speed": 83,
+      "stamina": 99,
+      "power": 76,
+      "guts": 96,
+      "wit": 96
+    },
+    "maxStats": {
+      "speed": 102,
+      "stamina": 121,
+      "power": 93,
+      "guts": 117,
+      "wit": 117
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 12,
+      "power": 12,
+      "guts": 0,
+      "wit": 6
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "E",
+        "pace": "A",
+        "late": "B",
+        "end": "E"
+      }
+    },
+    "skills": {
+      "unique": [
+        110231
+      ],
+      "innate": [
+        200512,
+        201202,
+        200572
+      ],
+      "awakening": [
+        201532,
+        201201,
+        201312,
+        200511
+      ],
+      "event": [
+        200052,
+        200372,
+        200202,
+        201212,
+        200582
+      ]
+    }
+  },
+  {
+    "id": 102401,
+    "characterId": 1024,
+    "name": "Mayano Top Gun",
+    "title": "[Scramble☆Zone]",
+    "rarity": 2,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 73,
+      "stamina": 100,
+      "power": 67,
+      "guts": 95,
+      "wit": 90
+    },
+    "maxStats": {
+      "speed": 94,
+      "stamina": 130,
+      "power": 86,
+      "guts": 123,
+      "wit": 117
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 20,
+      "power": 0,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "E"
+      },
+      "distance": {
+        "short": "D",
+        "mile": "D",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "A",
+        "late": "B",
+        "end": "B"
+      }
+    },
+    "skills": {
+      "unique": [
+        10241,
+        100241
+      ],
+      "innate": [
+        200382,
+        201272,
+        200742
+      ],
+      "awakening": [
+        200492,
+        200381,
+        200502,
+        200491
+      ],
+      "event": [
+        200362,
+        200552,
+        201902,
+        200602,
+        200642,
+        200592
+      ]
+    }
+  },
+  {
+    "id": 102402,
+    "characterId": 1024,
+    "name": "Mayano Top Gun",
+    "title": "[Sunlight Bouquet]",
+    "rarity": 3,
+    "releaseDate": "2025-08-28",
+    "baseStats": {
+      "speed": 83,
+      "stamina": 100,
+      "power": 82,
+      "guts": 90,
+      "wit": 95
+    },
+    "maxStats": {
+      "speed": 102,
+      "stamina": 123,
+      "power": 100,
+      "guts": 110,
+      "wit": 115
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 10,
+      "power": 0,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "E"
+      },
+      "distance": {
+        "short": "D",
+        "mile": "D",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "A",
+        "late": "B",
+        "end": "B"
+      }
+    },
+    "skills": {
+      "unique": [
+        110241
+      ],
+      "innate": [
+        200352,
+        201332,
+        201162
+      ],
+      "awakening": [
+        200432,
+        201161,
+        200332,
+        200351
+      ],
+      "event": [
+        200362,
+        200552,
+        201902,
+        200602,
+        200642,
+        200472,
+        200372,
+        200592
+      ]
+    }
+  },
+  {
+    "id": 102501,
+    "characterId": 1025,
+    "name": "Manhattan Cafe",
+    "title": "[Creeping Shadow]",
+    "rarity": 3,
+    "releaseDate": "2025-12-08",
+    "baseStats": {
+      "speed": 83,
+      "stamina": 98,
+      "power": 94,
+      "guts": 86,
+      "wit": 89
+    },
+    "maxStats": {
+      "speed": 101,
+      "stamina": 120,
+      "power": 115,
+      "guts": 105,
+      "wit": 109
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 30,
+      "power": 0,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "F",
+        "medium": "B",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "C",
+        "late": "A",
+        "end": "C"
+      }
+    },
+    "skills": {
+      "unique": [
+        100251
+      ],
+      "innate": [
+        200232,
+        201222,
+        201422
+      ],
+      "awakening": [
+        201581,
+        201421,
+        201202,
+        201221
+      ],
+      "event": [
+        200602,
+        201172,
+        201182,
+        200612
+      ]
+    }
+  },
+  {
+    "id": 102601,
+    "characterId": 1026,
+    "name": "Mihono Bourbon",
+    "title": "[MB-19890425]",
+    "rarity": 3,
+    "releaseDate": "2025-07-02",
+    "baseStats": {
+      "speed": 96,
+      "stamina": 72,
+      "power": 92,
+      "guts": 102,
+      "wit": 88
+    },
+    "maxStats": {
+      "speed": 117,
+      "stamina": 88,
+      "power": 112,
+      "guts": 124,
+      "wit": 109
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 20,
+      "power": 10,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "C",
+        "mile": "B",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "E",
+        "late": "G",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100261
+      ],
+      "innate": [
+        200232,
+        200532,
+        200712
+      ],
+      "awakening": [
+        201242,
+        200531,
+        201252,
+        200711
+      ],
+      "event": [
+        200162,
+        200552,
+        200372
+      ]
+    }
+  },
+  {
+    "id": 102602,
+    "characterId": 1026,
+    "name": "Mihono Bourbon",
+    "title": "[CODE: ICING]",
+    "rarity": 3,
+    "releaseDate": "2026-02-18",
+    "baseStats": {
+      "speed": 100,
+      "stamina": 68,
+      "power": 92,
+      "guts": 96,
+      "wit": 94
+    },
+    "maxStats": {
+      "speed": 123,
+      "stamina": 83,
+      "power": 112,
+      "guts": 117,
+      "wit": 115
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 10,
+      "power": 10,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "C",
+        "mile": "B",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "E",
+        "late": "G",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110261
+      ],
+      "innate": [
+        200432,
+        200542,
+        200762
+      ],
+      "awakening": [
+        201522,
+        200541,
+        201601,
+        200431
+      ],
+      "event": [
+        200162,
+        200532,
+        201082,
+        200552,
+        200372
+      ]
+    }
+  },
+  {
+    "id": 102701,
+    "characterId": 1027,
+    "name": "Mejiro Ryan",
+    "title": "[Down the Line]",
+    "rarity": 1,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 87,
+      "stamina": 66,
+      "power": 95,
+      "guts": 71,
+      "wit": 81
+    },
+    "maxStats": {
+      "speed": 120,
+      "stamina": 91,
+      "power": 130,
+      "guts": 98,
+      "wit": 111
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 20,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "C",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "A",
+        "late": "A",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        10271,
+        100271
+      ],
+      "innate": [
+        200232,
+        200722,
+        200612
+      ],
+      "awakening": [
+        200472,
+        200721,
+        201102,
+        200611
+      ],
+      "event": [
+        200162,
+        200602,
+        200282
+      ]
+    }
+  },
+  {
+    "id": 102702,
+    "characterId": 1027,
+    "name": "Mejiro Ryan",
+    "title": "[Marguerite Latte]",
+    "rarity": 3,
+    "releaseDate": "2026-11-09",
+    "baseStats": {
+      "speed": 102,
+      "stamina": 74,
+      "power": 100,
+      "guts": 90,
+      "wit": 84
+    },
+    "maxStats": {
+      "speed": 125,
+      "stamina": 91,
+      "power": 122,
+      "guts": 111,
+      "wit": 101
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 0,
+      "power": 0,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "C",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "A",
+        "late": "A",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        110271
+      ],
+      "innate": [
+        202172,
+        201342,
+        200292
+      ],
+      "awakening": [
+        201112,
+        201341,
+        201322,
+        202171
+      ],
+      "event": [
+        200162,
+        200602,
+        200722,
+        201702,
+        200282
+      ]
+    }
+  },
+  {
+    "id": 102801,
+    "characterId": 1028,
+    "name": "Hishi Akebono",
+    "title": "[Buono ☆ Alla Moda]",
+    "rarity": 3,
+    "releaseDate": "2025-11-11",
+    "baseStats": {
+      "speed": 99,
+      "stamina": 60,
+      "power": 108,
+      "guts": 91,
+      "wit": 92
+    },
+    "maxStats": {
+      "speed": 120,
+      "stamina": 74,
+      "power": 132,
+      "guts": 111,
+      "wit": 113
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 20,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "A",
+        "mile": "B",
+        "medium": "F",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "B",
+        "pace": "A",
+        "late": "C",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100281
+      ],
+      "innate": [
+        200212,
+        201352,
+        201002
+      ],
+      "awakening": [
+        201362,
+        201001,
+        201012,
+        201351
+      ],
+      "event": [
+        200562,
+        200992,
+        200142
+      ]
+    }
+  },
+  {
+    "id": 102901,
+    "characterId": 1029,
+    "name": "Yukino Bijin",
+    "title": "[Darl'n Snowflake]",
+    "rarity": 3,
+    "releaseDate": "2026-08-05",
+    "baseStats": {
+      "speed": 95,
+      "stamina": 86,
+      "power": 83,
+      "guts": 95,
+      "wit": 91
+    },
+    "maxStats": {
+      "speed": 117,
+      "stamina": 106,
+      "power": 102,
+      "guts": 117,
+      "wit": 108
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 0,
+      "guts": 20,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "B"
+      },
+      "distance": {
+        "short": "D",
+        "mile": "A",
+        "medium": "A",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "A",
+        "late": "F",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100291
+      ],
+      "innate": [
+        200492,
+        201102,
+        201342
+      ],
+      "awakening": [
+        200242,
+        200491,
+        201322,
+        201341
+      ],
+      "event": [
+        200202,
+        202172,
+        200342,
+        201902,
+        201112,
+        202222,
+        202282
+      ]
+    }
+  },
+  {
+    "id": 103001,
+    "characterId": 1030,
+    "name": "Rice Shower",
+    "title": "[Rosy Dreams]",
+    "rarity": 3,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 71,
+      "stamina": 117,
+      "power": 70,
+      "guts": 102,
+      "wit": 90
+    },
+    "maxStats": {
+      "speed": 87,
+      "stamina": 143,
+      "power": 86,
+      "guts": 125,
+      "wit": 109
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 10,
+      "power": 0,
+      "guts": 20,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "B",
+        "pace": "A",
+        "late": "C",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100301
+      ],
+      "innate": [
+        200861,
+        201342,
+        200742
+      ],
+      "awakening": [
+        201581,
+        201341,
+        201352,
+        200741
+      ],
+      "event": [
+        200152,
+        200062
+      ]
+    }
+  },
+  {
+    "id": 103002,
+    "characterId": 1030,
+    "name": "Rice Shower",
+    "title": "[Vampire Makeover!]",
+    "rarity": 3,
+    "releaseDate": "2025-11-24",
+    "baseStats": {
+      "speed": 76,
+      "stamina": 121,
+      "power": 67,
+      "guts": 97,
+      "wit": 89
+    },
+    "maxStats": {
+      "speed": 93,
+      "stamina": 148,
+      "power": 82,
+      "guts": 118,
+      "wit": 109
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 15,
+      "power": 15,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "B",
+        "pace": "A",
+        "late": "C",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110301
+      ],
+      "innate": [
+        200771,
+        201172,
+        200562
+      ],
+      "awakening": [
+        200352,
+        200561,
+        200851,
+        200772
+      ],
+      "event": [
+        200152,
+        200062,
+        200742,
+        200801
+      ]
+    }
+  },
+  {
+    "id": 103101,
+    "characterId": 1031,
+    "name": "Ines Fujin",
+    "title": "[Always Electrifying]",
+    "rarity": 3,
+    "releaseDate": "2026-04-30",
+    "baseStats": {
+      "speed": 100,
+      "stamina": 96,
+      "power": 72,
+      "guts": 98,
+      "wit": 84
+    },
+    "maxStats": {
+      "speed": 122,
+      "stamina": 117,
+      "power": 88,
+      "guts": 120,
+      "wit": 103
+    },
+    "growth": {
+      "speed": 15,
+      "stamina": 0,
+      "power": 0,
+      "guts": 15,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "A",
+        "medium": "A",
+        "long": "C"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "C",
+        "late": "G",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100311
+      ],
+      "innate": [
+        201651,
+        201282,
+        202132
+      ],
+      "awakening": [
+        200032,
+        201281,
+        201082,
+        202131
+      ],
+      "event": [
+        201661,
+        201262,
+        200532,
+        201242,
+        201252,
+        200542
+      ]
+    }
+  },
+  {
+    "id": 103102,
+    "characterId": 1031,
+    "name": "Ines Fujin",
+    "title": "[Melt Your Heart]",
+    "rarity": 3,
+    "releaseDate": "2026-11-09",
+    "baseStats": {
+      "speed": 102,
+      "stamina": 95,
+      "power": 72,
+      "guts": 85,
+      "wit": 96
+    },
+    "maxStats": {
+      "speed": 125,
+      "stamina": 116,
+      "power": 88,
+      "guts": 104,
+      "wit": 117
+    },
+    "growth": {
+      "speed": 14,
+      "stamina": 0,
+      "power": 0,
+      "guts": 8,
+      "wit": 8
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "A",
+        "medium": "A",
+        "long": "C"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "C",
+        "late": "G",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110311
+      ],
+      "innate": [
+        201601,
+        200432,
+        201252
+      ],
+      "awakening": [
+        201522,
+        200431,
+        201082,
+        201253
+      ],
+      "event": [
+        201661,
+        201262,
+        200532,
+        201242,
+        202462,
+        201571,
+        201252,
+        200542
+      ]
+    }
+  },
+  {
+    "id": 103201,
+    "characterId": 1032,
+    "name": "Agnes Tachyon",
+    "title": "[tach-nology]",
+    "rarity": 1,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 82,
+      "stamina": 76,
+      "power": 76,
+      "guts": 79,
+      "wit": 87
+    },
+    "maxStats": {
+      "speed": 112,
+      "stamina": 104,
+      "power": 104,
+      "guts": 108,
+      "wit": 122
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 0,
+      "power": 0,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "D",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "E",
+        "pace": "A",
+        "late": "B",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        10321,
+        100321
+      ],
+      "innate": [
+        200132,
+        201152,
+        200572
+      ],
+      "awakening": [
+        201102,
+        201151,
+        201112,
+        200571
+      ],
+      "event": [
+        200332,
+        201362,
+        201162
+      ]
+    }
+  },
+  {
+    "id": 103301,
+    "characterId": 1033,
+    "name": "Admire Vega",
+    "title": "[Starry Nocturne]",
+    "rarity": 3,
+    "releaseDate": "2026-03-05",
+    "baseStats": {
+      "speed": 96,
+      "stamina": 79,
+      "power": 108,
+      "guts": 69,
+      "wit": 98
+    },
+    "maxStats": {
+      "speed": 118,
+      "stamina": 96,
+      "power": 132,
+      "guts": 85,
+      "wit": 119
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 20,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "C",
+        "medium": "A",
+        "long": "C"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "G",
+        "late": "B",
+        "end": "A"
+      }
+    },
+    "skills": {
+      "unique": [
+        100331
+      ],
+      "innate": [
+        200492,
+        201152,
+        201492
+      ],
+      "awakening": [
+        200632,
+        201491,
+        200861,
+        200631
+      ],
+      "event": [
+        200632,
+        200362,
+        200642,
+        201102,
+        200442,
+        201452,
+        201462,
+        200512
+      ]
+    }
+  },
+  {
+    "id": 103401,
+    "characterId": 1034,
+    "name": "Inari One",
+    "title": "[Edomurasaki]",
+    "rarity": 3,
+    "releaseDate": "2026-05-28",
+    "baseStats": {
+      "speed": 88,
+      "stamina": 100,
+      "power": 109,
+      "guts": 74,
+      "wit": 79
+    },
+    "maxStats": {
+      "speed": 108,
+      "stamina": 122,
+      "power": 133,
+      "guts": 90,
+      "wit": 97
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 10,
+      "power": 20,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "A"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "B",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "B",
+        "end": "A"
+      }
+    },
+    "skills": {
+      "unique": [
+        100341
+      ],
+      "innate": [
+        201611,
+        201452,
+        202002
+      ],
+      "awakening": [
+        200202,
+        201612,
+        200642,
+        202001
+      ],
+      "event": [
+        200462,
+        201682,
+        201611,
+        202102,
+        201702,
+        202092,
+        202002
+      ]
+    }
+  },
+  {
+    "id": 103402,
+    "characterId": 1034,
+    "name": "Inari One",
+    "title": "[Golden Dream]",
+    "rarity": 3,
+    "releaseDate": "2026-09-07",
+    "baseStats": {
+      "speed": 95,
+      "stamina": 88,
+      "power": 98,
+      "guts": 78,
+      "wit": 91
+    },
+    "maxStats": {
+      "speed": 117,
+      "stamina": 108,
+      "power": 120,
+      "guts": 95,
+      "wit": 110
+    },
+    "growth": {
+      "speed": 14,
+      "stamina": 0,
+      "power": 8,
+      "guts": 0,
+      "wit": 8
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "A"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "B",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "B",
+        "end": "A"
+      }
+    },
+    "skills": {
+      "unique": [
+        110341
+      ],
+      "innate": [
+        200952,
+        200752,
+        200642
+      ],
+      "awakening": [
+        201472,
+        200751,
+        202322,
+        200641
+      ],
+      "event": [
+        200462,
+        201682,
+        201611,
+        202102,
+        201702,
+        202092,
+        200192,
+        201482,
+        202002
+      ]
+    }
+  },
+  {
+    "id": 103501,
+    "characterId": 1035,
+    "name": "Winning Ticket",
+    "title": "[Get to Winning!]",
+    "rarity": 1,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 87,
+      "stamina": 68,
+      "power": 91,
+      "guts": 74,
+      "wit": 80
+    },
+    "maxStats": {
+      "speed": 120,
+      "stamina": 93,
+      "power": 125,
+      "guts": 101,
+      "wit": 111
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 10,
+      "power": 20,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "F",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "A",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        10351,
+        100351
+      ],
+      "innate": [
+        200152,
+        200732,
+        201402
+      ],
+      "awakening": [
+        200592,
+        201401,
+        201392,
+        200591
+      ],
+      "event": [
+        200492,
+        201382,
+        201392,
+        200592,
+        200602,
+        200612,
+        200032
+      ]
+    }
+  },
+  {
+    "id": 103502,
+    "characterId": 1035,
+    "name": "Winning Ticket",
+    "title": "[Dream Deliverer]",
+    "rarity": 3,
+    "releaseDate": "2026-07-27",
+    "baseStats": {
+      "speed": 101,
+      "stamina": 73,
+      "power": 109,
+      "guts": 87,
+      "wit": 80
+    },
+    "maxStats": {
+      "speed": 123,
+      "stamina": 90,
+      "power": 133,
+      "guts": 106,
+      "wit": 98
+    },
+    "growth": {
+      "speed": 8,
+      "stamina": 0,
+      "power": 14,
+      "guts": 8,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "F",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "A",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110351
+      ],
+      "innate": [
+        202172,
+        201412,
+        201702
+      ],
+      "awakening": [
+        200592,
+        201411,
+        202152,
+        201701
+      ],
+      "event": [
+        200492,
+        201382,
+        201392,
+        200592,
+        200602,
+        200612,
+        201112,
+        202082,
+        201172,
+        201202,
+        200032
+      ]
+    }
+  },
+  {
+    "id": 103601,
+    "characterId": 1036,
+    "name": "Air Shakur",
+    "title": "[unsigned]",
+    "rarity": 3,
+    "releaseDate": "2026-06-18",
+    "baseStats": {
+      "speed": 99,
+      "stamina": 85,
+      "power": 95,
+      "guts": 69,
+      "wit": 102
+    },
+    "maxStats": {
+      "speed": 120,
+      "stamina": 104,
+      "power": 116,
+      "guts": 84,
+      "wit": 126
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 0,
+      "guts": 0,
+      "wit": 30
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "E",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "C",
+        "late": "A",
+        "end": "A"
+      }
+    },
+    "skills": {
+      "unique": [
+        100361
+      ],
+      "innate": [
+        200462,
+        202102,
+        201452
+      ],
+      "awakening": [
+        201492,
+        202101,
+        201502,
+        201453
+      ],
+      "event": [
+        201512,
+        202102,
+        200172,
+        200192,
+        202181,
+        200642,
+        200332,
+        202092
+      ]
+    }
+  },
+  {
+    "id": 103701,
+    "characterId": 1037,
+    "name": "Eishin Flash",
+    "title": "[Meisterschaft]",
+    "rarity": 3,
+    "releaseDate": "2025-10-30",
+    "baseStats": {
+      "speed": 100,
+      "stamina": 83,
+      "power": 93,
+      "guts": 82,
+      "wit": 92
+    },
+    "maxStats": {
+      "speed": 122,
+      "stamina": 101,
+      "power": 113,
+      "guts": 100,
+      "wit": 114
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 10,
+      "guts": 0,
+      "wit": 20
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "F",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "A",
+        "end": "C"
+      }
+    },
+    "skills": {
+      "unique": [
+        100371
+      ],
+      "innate": [
+        200502,
+        201542,
+        201112
+      ],
+      "awakening": [
+        200512,
+        200501,
+        200432,
+        200511
+      ],
+      "event": [
+        200132,
+        201402,
+        200032
+      ]
+    }
+  },
+  {
+    "id": 103702,
+    "characterId": 1037,
+    "name": "Eishin Flash",
+    "title": "[Precise Chocolatier]",
+    "rarity": 3,
+    "releaseDate": "2026-02-18",
+    "baseStats": {
+      "speed": 94,
+      "stamina": 88,
+      "power": 84,
+      "guts": 82,
+      "wit": 102
+    },
+    "maxStats": {
+      "speed": 115,
+      "stamina": 107,
+      "power": 103,
+      "guts": 100,
+      "wit": 125
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 8,
+      "power": 8,
+      "guts": 0,
+      "wit": 14
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "F",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "A",
+        "end": "C"
+      }
+    },
+    "skills": {
+      "unique": [
+        110371
+      ],
+      "innate": [
+        200302,
+        200592,
+        201152
+      ],
+      "awakening": [
+        201102,
+        201151,
+        201392,
+        201103
+      ],
+      "event": [
+        200132,
+        200512,
+        201162,
+        201402,
+        200032
+      ]
+    }
+  },
+  {
+    "id": 103801,
+    "characterId": 1038,
+    "name": "Curren Chan",
+    "title": "[Fille Éclair]",
+    "rarity": 3,
+    "releaseDate": "2025-07-27",
+    "baseStats": {
+      "speed": 97,
+      "stamina": 58,
+      "power": 107,
+      "guts": 91,
+      "wit": 97
+    },
+    "maxStats": {
+      "speed": 119,
+      "stamina": 71,
+      "power": 130,
+      "guts": 111,
+      "wit": 119
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 20,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "A",
+        "mile": "D",
+        "medium": "G",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "B",
+        "pace": "A",
+        "late": "E",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100381
+      ],
+      "innate": [
+        200462,
+        201372,
+        201012
+      ],
+      "awakening": [
+        201002,
+        201371,
+        200582,
+        201011
+      ],
+      "event": [
+        200811,
+        200572,
+        200652
+      ]
+    }
+  },
+  {
+    "id": 103802,
+    "characterId": 1038,
+    "name": "Curren Chan",
+    "title": "[Ma Chérie of the New Moon]",
+    "rarity": 3,
+    "releaseDate": "2026-05-18",
+    "baseStats": {
+      "speed": 100,
+      "stamina": 54,
+      "power": 109,
+      "guts": 85,
+      "wit": 102
+    },
+    "maxStats": {
+      "speed": 122,
+      "stamina": 65,
+      "power": 133,
+      "guts": 104,
+      "wit": 126
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 10,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "A",
+        "mile": "D",
+        "medium": "G",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "B",
+        "pace": "A",
+        "late": "E",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110381
+      ],
+      "innate": [
+        200851,
+        201322,
+        201012
+      ],
+      "awakening": [
+        200652,
+        201011,
+        201532,
+        200651
+      ],
+      "event": [
+        200811,
+        200972,
+        201372,
+        200572,
+        200652
+      ]
+    }
+  },
+  {
+    "id": 103901,
+    "characterId": 1039,
+    "name": "Kawakami Princess",
+    "title": "[Princess of Pink]",
+    "rarity": 3,
+    "releaseDate": "2025-12-01",
+    "baseStats": {
+      "speed": 100,
+      "stamina": 71,
+      "power": 107,
+      "guts": 82,
+      "wit": 90
+    },
+    "maxStats": {
+      "speed": 122,
+      "stamina": 87,
+      "power": 131,
+      "guts": 101,
+      "wit": 109
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 10,
+      "guts": 20,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "D",
+        "mile": "B",
+        "medium": "A",
+        "long": "F"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "C",
+        "late": "A",
+        "end": "D"
+      }
+    },
+    "skills": {
+      "unique": [
+        100391
+      ],
+      "innate": [
+        200492,
+        201072,
+        200612
+      ],
+      "awakening": [
+        201382,
+        200491,
+        200132,
+        200611
+      ],
+      "event": [
+        200582,
+        200512,
+        200612,
+        201581
+      ]
+    }
+  },
+  {
+    "id": 104001,
+    "characterId": 1040,
+    "name": "Gold City",
+    "title": "[Authentic / 1928]",
+    "rarity": 3,
+    "releaseDate": "2025-10-07",
+    "baseStats": {
+      "speed": 89,
+      "stamina": 92,
+      "power": 94,
+      "guts": 92,
+      "wit": 83
+    },
+    "maxStats": {
+      "speed": 109,
+      "stamina": 113,
+      "power": 114,
+      "guts": 112,
+      "wit": 102
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 10,
+      "guts": 20,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "D"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "A",
+        "medium": "B",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "A",
+        "late": "A",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        100401
+      ],
+      "innate": [
+        200052,
+        200692,
+        200602
+      ],
+      "awakening": [
+        201651,
+        200691,
+        201062,
+        200601
+      ],
+      "event": [
+        201072,
+        200702
+      ]
+    }
+  },
+  {
+    "id": 104002,
+    "characterId": 1040,
+    "name": "Gold City",
+    "title": "[Autumn Cosmos]",
+    "rarity": 3,
+    "releaseDate": "2025-12-14",
+    "baseStats": {
+      "speed": 86,
+      "stamina": 98,
+      "power": 86,
+      "guts": 98,
+      "wit": 82
+    },
+    "maxStats": {
+      "speed": 105,
+      "stamina": 120,
+      "power": 105,
+      "guts": 119,
+      "wit": 101
+    },
+    "growth": {
+      "speed": 8,
+      "stamina": 0,
+      "power": 8,
+      "guts": 0,
+      "wit": 14
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "D"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "A",
+        "medium": "B",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "A",
+        "late": "A",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        110401
+      ],
+      "innate": [
+        200232,
+        201092,
+        201692
+      ],
+      "awakening": [
+        201542,
+        201091,
+        201392,
+        201691
+      ],
+      "event": [
+        201072,
+        201412,
+        200602,
+        200702
+      ]
+    }
+  },
+  {
+    "id": 104101,
+    "characterId": 1041,
+    "name": "Sakura Bakushin O",
+    "title": "[Blossom in Learning]",
+    "rarity": 1,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 87,
+      "stamina": 54,
+      "power": 93,
+      "guts": 85,
+      "wit": 81
+    },
+    "maxStats": {
+      "speed": 120,
+      "stamina": 74,
+      "power": 128,
+      "guts": 116,
+      "wit": 112
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 0,
+      "power": 0,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "A",
+        "mile": "B",
+        "medium": "G",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "A",
+        "late": "F",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        10411,
+        100411
+      ],
+      "innate": [
+        200841,
+        201312,
+        200652
+      ],
+      "awakening": [
+        200982,
+        200651,
+        200992,
+        200981
+      ],
+      "event": [
+        200042,
+        201282,
+        202042
+      ]
+    }
+  },
+  {
+    "id": 104201,
+    "characterId": 1042,
+    "name": "Seeking the Pearl",
+    "title": "[Rocket☆Star]",
+    "rarity": 3,
+    "releaseDate": "2026-08-12",
+    "baseStats": {
+      "speed": 99,
+      "stamina": 65,
+      "power": 104,
+      "guts": 93,
+      "wit": 89
+    },
+    "maxStats": {
+      "speed": 121,
+      "stamina": 79,
+      "power": 127,
+      "guts": 114,
+      "wit": 109
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 0,
+      "guts": 0,
+      "wit": 20
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "A",
+        "mile": "A",
+        "medium": "E",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "A",
+        "late": "A",
+        "end": "B"
+      }
+    },
+    "skills": {
+      "unique": [
+        100421
+      ],
+      "innate": [
+        200152,
+        200962,
+        201072
+      ],
+      "awakening": [
+        202042,
+        200963,
+        201902,
+        201071
+      ],
+      "event": [
+        201591,
+        201112,
+        200722,
+        202102,
+        201032,
+        201042,
+        200022
+      ]
+    }
+  },
+  {
+    "id": 104301,
+    "characterId": 1043,
+    "name": "Shinko Windy",
+    "title": "[Wicked Punk]",
+    "rarity": 3,
+    "releaseDate": "2026-11-21",
+    "baseStats": {
+      "speed": 99,
+      "stamina": 76,
+      "power": 107,
+      "guts": 81,
+      "wit": 87
+    },
+    "maxStats": {
+      "speed": 121,
+      "stamina": 93,
+      "power": 131,
+      "guts": 98,
+      "wit": 107
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 10,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "F",
+        "dirt": "A"
+      },
+      "distance": {
+        "short": "C",
+        "mile": "A",
+        "medium": "B",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "A",
+        "late": "B",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        100431
+      ],
+      "innate": [
+        202343,
+        200162,
+        202282
+      ],
+      "awakening": [
+        201052,
+        202281,
+        201072,
+        202341
+      ],
+      "event": [
+        202472,
+        201672,
+        201682,
+        201581
+      ]
+    }
+  },
+  {
+    "id": 104401,
+    "characterId": 1044,
+    "name": "Sweep Tosho",
+    "title": "[Platanus Witch]",
+    "rarity": 3,
+    "releaseDate": "2026-06-04",
+    "baseStats": {
+      "speed": 101,
+      "stamina": 85,
+      "power": 110,
+      "guts": 65,
+      "wit": 89
+    },
+    "maxStats": {
+      "speed": 123,
+      "stamina": 104,
+      "power": 135,
+      "guts": 79,
+      "wit": 109
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 20,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "A",
+        "medium": "A",
+        "long": "D"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "G",
+        "late": "A",
+        "end": "A"
+      }
+    },
+    "skills": {
+      "unique": [
+        100441
+      ],
+      "innate": [
+        200781,
+        201482,
+        202082
+      ],
+      "awakening": [
+        201512,
+        201481,
+        200642,
+        201511
+      ],
+      "event": [
+        201651,
+        201462,
+        202141,
+        202161,
+        200492
+      ]
+    }
+  },
+  {
+    "id": 104501,
+    "characterId": 1045,
+    "name": "Super Creek",
+    "title": "[Murmuring Stream]",
+    "rarity": 2,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 65,
+      "stamina": 100,
+      "power": 71,
+      "guts": 100,
+      "wit": 89
+    },
+    "maxStats": {
+      "speed": 84,
+      "stamina": 129,
+      "power": 92,
+      "guts": 129,
+      "wit": 116
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 10,
+      "power": 0,
+      "guts": 0,
+      "wit": 20
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "G",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "D",
+        "pace": "A",
+        "late": "B",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        10451,
+        100451
+      ],
+      "innate": [
+        200352,
+        200742,
+        201372
+      ],
+      "awakening": [
+        200462,
+        201371,
+        200881,
+        200351
+      ],
+      "event": [
+        200352,
+        201352,
+        200582,
+        200762
+      ]
+    }
+  },
+  {
+    "id": 104502,
+    "characterId": 1045,
+    "name": "Super Creek",
+    "title": "[Chiffon-Wrapped Mummy]",
+    "rarity": 3,
+    "releaseDate": "2025-11-24",
+    "baseStats": {
+      "speed": 74,
+      "stamina": 106,
+      "power": 75,
+      "guts": 98,
+      "wit": 97
+    },
+    "maxStats": {
+      "speed": 90,
+      "stamina": 129,
+      "power": 92,
+      "guts": 119,
+      "wit": 120
+    },
+    "growth": {
+      "speed": 14,
+      "stamina": 8,
+      "power": 0,
+      "guts": 8,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "G",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "D",
+        "pace": "A",
+        "late": "B",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110451
+      ],
+      "innate": [
+        200332,
+        201162,
+        201352
+      ],
+      "awakening": [
+        201322,
+        200331,
+        201102,
+        201161
+      ],
+      "event": [
+        200352,
+        201352,
+        200582,
+        201432,
+        200732,
+        200762
+      ]
+    }
+  },
+  {
+    "id": 104601,
+    "characterId": 1046,
+    "name": "Smart Falcon",
+    "title": "[LOVE☆4EVER]",
+    "rarity": 3,
+    "releaseDate": "2025-08-11",
+    "baseStats": {
+      "speed": 94,
+      "stamina": 85,
+      "power": 85,
+      "guts": 100,
+      "wit": 86
+    },
+    "maxStats": {
+      "speed": 115,
+      "stamina": 104,
+      "power": 104,
+      "guts": 122,
+      "wit": 105
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 0,
+      "power": 10,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "E",
+        "dirt": "A"
+      },
+      "distance": {
+        "short": "B",
+        "mile": "A",
+        "medium": "A",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "D",
+        "late": "G",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100461
+      ],
+      "innate": [
+        200452,
+        201522,
+        201672
+      ],
+      "awakening": [
+        200162,
+        200451,
+        200952,
+        201671
+      ],
+      "event": [
+        201272,
+        201672,
+        200542,
+        202202,
+        202262
+      ]
+    }
+  },
+  {
+    "id": 104602,
+    "characterId": 1046,
+    "name": "Smart Falcon",
+    "title": "[Twilight Triumph]",
+    "rarity": 3,
+    "releaseDate": "2026-07-22",
+    "baseStats": {
+      "speed": 99,
+      "stamina": 82,
+      "power": 82,
+      "guts": 104,
+      "wit": 83
+    },
+    "maxStats": {
+      "speed": 121,
+      "stamina": 100,
+      "power": 100,
+      "guts": 128,
+      "wit": 101
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 0,
+      "power": 0,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "E",
+        "dirt": "A"
+      },
+      "distance": {
+        "short": "B",
+        "mile": "A",
+        "medium": "A",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "D",
+        "late": "G",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110461
+      ],
+      "innate": [
+        201672,
+        201252,
+        202132
+      ],
+      "awakening": [
+        202312,
+        201671,
+        202352,
+        202311
+      ],
+      "event": [
+        201272,
+        201672,
+        202282,
+        200452,
+        200542,
+        202202,
+        202262
+      ]
+    }
+  },
+  {
+    "id": 104701,
+    "characterId": 1047,
+    "name": "Zenno Rob Roy",
+    "title": "[Heroic Author]",
+    "rarity": 3,
+    "releaseDate": "2026-10-07",
+    "baseStats": {
+      "speed": 88,
+      "stamina": 97,
+      "power": 91,
+      "guts": 74,
+      "wit": 100
+    },
+    "maxStats": {
+      "speed": 108,
+      "stamina": 118,
+      "power": 111,
+      "guts": 91,
+      "wit": 122
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 10,
+      "power": 0,
+      "guts": 0,
+      "wit": 20
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "E",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "A",
+        "late": "A",
+        "end": "E"
+      }
+    },
+    "skills": {
+      "unique": [
+        100471
+      ],
+      "innate": [
+        200192,
+        200572,
+        201112
+      ],
+      "awakening": [
+        201322,
+        200571,
+        201172,
+        201113
+      ],
+      "event": [
+        200012,
+        200022,
+        202412,
+        201611,
+        201102,
+        201182,
+        202482,
+        200202
+      ]
+    }
+  },
+  {
+    "id": 104801,
+    "characterId": 1048,
+    "name": "Tosen Jordan",
+    "title": "[Jokester ☆ Vibes]",
+    "rarity": 3,
+    "releaseDate": "2025-12-18",
+    "baseStats": {
+      "speed": 89,
+      "stamina": 98,
+      "power": 75,
+      "guts": 101,
+      "wit": 87
+    },
+    "maxStats": {
+      "speed": 109,
+      "stamina": 120,
+      "power": 92,
+      "guts": 123,
+      "wit": 106
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 10,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "F",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "A",
+        "late": "B",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100481
+      ],
+      "innate": [
+        200302,
+        200602,
+        201102
+      ],
+      "awakening": [
+        200572,
+        200601,
+        201702,
+        200571
+      ],
+      "event": [
+        200372,
+        201402,
+        201801,
+        201382
+      ]
+    }
+  },
+  {
+    "id": 104901,
+    "characterId": 1049,
+    "name": "Nakayama Festa",
+    "title": "[Desperate Measures]",
+    "rarity": 3,
+    "releaseDate": "2026-09-15",
+    "baseStats": {
+      "speed": 97,
+      "stamina": 92,
+      "power": 99,
+      "guts": 75,
+      "wit": 87
+    },
+    "maxStats": {
+      "speed": 119,
+      "stamina": 113,
+      "power": 121,
+      "guts": 92,
+      "wit": 105
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 10,
+      "power": 10,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "C",
+        "medium": "A",
+        "long": "B"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "A",
+        "late": "A",
+        "end": "D"
+      }
+    },
+    "skills": {
+      "unique": [
+        100491
+      ],
+      "innate": [
+        202442,
+        202032,
+        201702
+      ],
+      "awakening": [
+        201382,
+        202031,
+        201102,
+        202441
+      ],
+      "event": [
+        200302,
+        200492,
+        201692,
+        200602
+      ]
+    }
+  },
+  {
+    "id": 105001,
+    "characterId": 1050,
+    "name": "Narita Taishin",
+    "title": "[Nevertheless]",
+    "rarity": 3,
+    "releaseDate": "2025-08-03",
+    "baseStats": {
+      "speed": 96,
+      "stamina": 82,
+      "power": 99,
+      "guts": 79,
+      "wit": 94
+    },
+    "maxStats": {
+      "speed": 118,
+      "stamina": 100,
+      "power": 121,
+      "guts": 97,
+      "wit": 114
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 0,
+      "guts": 20,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "D",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "F",
+        "late": "B",
+        "end": "A"
+      }
+    },
+    "skills": {
+      "unique": [
+        100501
+      ],
+      "innate": [
+        201641,
+        200622,
+        201162
+      ],
+      "awakening": [
+        200642,
+        200621,
+        201452,
+        200641
+      ],
+      "event": [
+        200622,
+        202022,
+        201102
+      ]
+    }
+  },
+  {
+    "id": 105002,
+    "characterId": 1050,
+    "name": "Narita Taishin",
+    "title": "[Difference Engineer]",
+    "rarity": 3,
+    "releaseDate": "2026-07-27",
+    "baseStats": {
+      "speed": 90,
+      "stamina": 84,
+      "power": 93,
+      "guts": 82,
+      "wit": 101
+    },
+    "maxStats": {
+      "speed": 110,
+      "stamina": 103,
+      "power": 113,
+      "guts": 100,
+      "wit": 124
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 8,
+      "power": 0,
+      "guts": 8,
+      "wit": 14
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "D",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "F",
+        "late": "B",
+        "end": "A"
+      }
+    },
+    "skills": {
+      "unique": [
+        110501
+      ],
+      "innate": [
+        200492,
+        202382,
+        202082
+      ],
+      "awakening": [
+        201552,
+        202381,
+        201452,
+        202081
+      ],
+      "event": [
+        200622,
+        202022,
+        201182,
+        201212,
+        201112,
+        202102,
+        201102
+      ]
+    }
+  },
+  {
+    "id": 105101,
+    "characterId": 1051,
+    "name": "Nishino Flower",
+    "title": "[Layered Petals]",
+    "rarity": 3,
+    "releaseDate": "2026-04-12",
+    "baseStats": {
+      "speed": 93,
+      "stamina": 81,
+      "power": 95,
+      "guts": 86,
+      "wit": 95
+    },
+    "maxStats": {
+      "speed": 113,
+      "stamina": 99,
+      "power": 116,
+      "guts": 105,
+      "wit": 117
+    },
+    "growth": {
+      "speed": 15,
+      "stamina": 0,
+      "power": 15,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "A",
+        "mile": "A",
+        "medium": "E",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "A",
+        "late": "A",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100511
+      ],
+      "innate": [
+        200362,
+        201062,
+        201342
+      ],
+      "awakening": [
+        200652,
+        200361,
+        201392,
+        201341
+      ],
+      "event": [
+        200152,
+        200702,
+        201052,
+        200332,
+        201322,
+        200732,
+        201902
+      ]
+    }
+  },
+  {
+    "id": 105201,
+    "characterId": 1052,
+    "name": "Haru Urara",
+    "title": "[Bestest Prize ♪]",
+    "rarity": 1,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 83,
+      "stamina": 58,
+      "power": 89,
+      "guts": 86,
+      "wit": 84
+    },
+    "maxStats": {
+      "speed": 115,
+      "stamina": 79,
+      "power": 123,
+      "guts": 119,
+      "wit": 114
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 10,
+      "guts": 20,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "G",
+        "dirt": "A"
+      },
+      "distance": {
+        "short": "A",
+        "mile": "B",
+        "medium": "G",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "G",
+        "late": "A",
+        "end": "B"
+      }
+    },
+    "skills": {
+      "unique": [
+        10521,
+        100521
+      ],
+      "innate": [
+        200442,
+        200652,
+        201412
+      ],
+      "awakening": [
+        200472,
+        200441,
+        200302,
+        200471
+      ],
+      "event": [
+        201002,
+        200302
+      ]
+    }
+  },
+  {
+    "id": 105202,
+    "characterId": 1052,
+    "name": "Haru Urara",
+    "title": "[New Year ♪ New Urara!]",
+    "rarity": 3,
+    "releaseDate": "2026-01-29",
+    "baseStats": {
+      "speed": 94,
+      "stamina": 54,
+      "power": 106,
+      "guts": 98,
+      "wit": 98
+    },
+    "maxStats": {
+      "speed": 115,
+      "stamina": 66,
+      "power": 130,
+      "guts": 119,
+      "wit": 120
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 20,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "G",
+        "dirt": "A"
+      },
+      "distance": {
+        "short": "A",
+        "mile": "A",
+        "medium": "G",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "G",
+        "late": "A",
+        "end": "B"
+      }
+    },
+    "skills": {
+      "unique": [
+        110521
+      ],
+      "innate": [
+        200452,
+        201072,
+        201402
+      ],
+      "awakening": [
+        201621,
+        200451,
+        200242,
+        201401
+      ],
+      "event": [
+        201402,
+        200472,
+        201002,
+        200302
+      ]
+    }
+  },
+  {
+    "id": 105301,
+    "characterId": 1053,
+    "name": "Bamboo Memory",
+    "title": "[Iron Ambition]",
+    "rarity": 3,
+    "releaseDate": "2026-07-07",
+    "baseStats": {
+      "speed": 98,
+      "stamina": 74,
+      "power": 104,
+      "guts": 92,
+      "wit": 82
+    },
+    "maxStats": {
+      "speed": 119,
+      "stamina": 90,
+      "power": 127,
+      "guts": 112,
+      "wit": 102
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 10,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "D"
+      },
+      "distance": {
+        "short": "A",
+        "mile": "A",
+        "medium": "C",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "E",
+        "late": "A",
+        "end": "C"
+      }
+    },
+    "skills": {
+      "unique": [
+        100531
+      ],
+      "innate": [
+        200462,
+        200612,
+        202112
+      ],
+      "awakening": [
+        200972,
+        200611,
+        202122,
+        202111
+      ],
+      "event": [
+        200292,
+        200962,
+        200512,
+        201002,
+        200702,
+        201611
+      ]
+    }
+  },
+  {
+    "id": 105601,
+    "characterId": 1056,
+    "name": "Matikanefukukitaru",
+    "title": "[Rising☆Fortune]",
+    "rarity": 1,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 77,
+      "stamina": 81,
+      "power": 88,
+      "guts": 81,
+      "wit": 73
+    },
+    "maxStats": {
+      "speed": 106,
+      "stamina": 111,
+      "power": 121,
+      "guts": 111,
+      "wit": 101
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 20,
+      "power": 10,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "A",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        10561,
+        100561
+      ],
+      "innate": [
+        201562,
+        201422,
+        201232
+      ],
+      "awakening": [
+        201571,
+        201231,
+        200781,
+        201561
+      ],
+      "event": [
+        200851,
+        200602,
+        200752
+      ]
+    }
+  },
+  {
+    "id": 105602,
+    "characterId": 1056,
+    "name": "Matikanefukukitaru",
+    "title": "[Lucky Tidings]",
+    "rarity": 3,
+    "releaseDate": "2025-11-06",
+    "baseStats": {
+      "speed": 87,
+      "stamina": 100,
+      "power": 94,
+      "guts": 94,
+      "wit": 75
+    },
+    "maxStats": {
+      "speed": 106,
+      "stamina": 122,
+      "power": 115,
+      "guts": 115,
+      "wit": 92
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 10,
+      "power": 0,
+      "guts": 10,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "A",
+        "end": "F"
+      }
+    },
+    "skills": {
+      "unique": [
+        110561
+      ],
+      "innate": [
+        200012,
+        200602,
+        201212
+      ],
+      "awakening": [
+        200752,
+        201211,
+        200062,
+        200751
+      ],
+      "event": [
+        200851,
+        200602,
+        201562,
+        200752
+      ]
+    }
+  },
+  {
+    "id": 105701,
+    "characterId": 1057,
+    "name": "Mr. C.B.",
+    "title": "[Clear Bliss]",
+    "rarity": 3,
+    "releaseDate": "2026-12-01",
+    "baseStats": {
+      "speed": 101,
+      "stamina": 86,
+      "power": 92,
+      "guts": 83,
+      "wit": 88
+    },
+    "maxStats": {
+      "speed": 123,
+      "stamina": 105,
+      "power": 113,
+      "guts": 102,
+      "wit": 107
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 10,
+      "power": 0,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "B",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "E",
+        "late": "A",
+        "end": "A"
+      }
+    },
+    "skills": {
+      "unique": [
+        100571
+      ],
+      "innate": [
+        201142,
+        202522,
+        200642
+      ],
+      "awakening": [
+        200232,
+        202521,
+        201591,
+        200641
+      ],
+      "event": [
+        201611,
+        201482,
+        202382,
+        200462,
+        201462
+      ]
+    }
+  },
+  {
+    "id": 105801,
+    "characterId": 1058,
+    "name": "Meisho Doto",
+    "title": "[Turbulent Blue]",
+    "rarity": 3,
+    "releaseDate": "2025-10-21",
+    "baseStats": {
+      "speed": 93,
+      "stamina": 95,
+      "power": 85,
+      "guts": 96,
+      "wit": 81
+    },
+    "maxStats": {
+      "speed": 113,
+      "stamina": 116,
+      "power": 104,
+      "guts": 118,
+      "wit": 99
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 20,
+      "power": 0,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "E"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "F",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "A",
+        "late": "B",
+        "end": "E"
+      }
+    },
+    "skills": {
+      "unique": [
+        100581
+      ],
+      "innate": [
+        200472,
+        201112,
+        200582
+      ],
+      "awakening": [
+        200142,
+        200581,
+        200861,
+        200471
+      ],
+      "event": [
+        201362,
+        200732,
+        200582,
+        200722
+      ]
+    }
+  },
+  {
+    "id": 105802,
+    "characterId": 1058,
+    "name": "Meisho Doto",
+    "title": "[Dot-o'-Lantern]",
+    "rarity": 3,
+    "releaseDate": "2026-08-18",
+    "baseStats": {
+      "speed": 89,
+      "stamina": 89,
+      "power": 75,
+      "guts": 103,
+      "wit": 94
+    },
+    "maxStats": {
+      "speed": 109,
+      "stamina": 109,
+      "power": 92,
+      "guts": 126,
+      "wit": 114
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 15,
+      "guts": 0,
+      "wit": 15
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "E"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "F",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "A",
+        "late": "B",
+        "end": "E"
+      }
+    },
+    "skills": {
+      "unique": [
+        110581
+      ],
+      "innate": [
+        200352,
+        201902,
+        201102
+      ],
+      "awakening": [
+        202372,
+        201901,
+        200012,
+        200351
+      ],
+      "event": [
+        201362,
+        201702,
+        201112,
+        200732,
+        200582,
+        200722
+      ]
+    }
+  },
+  {
+    "id": 105901,
+    "characterId": 1059,
+    "name": "Mejiro Dober",
+    "title": "[Off the Line]",
+    "rarity": 3,
+    "releaseDate": "2025-12-28",
+    "baseStats": {
+      "speed": 96,
+      "stamina": 85,
+      "power": 97,
+      "guts": 75,
+      "wit": 97
+    },
+    "maxStats": {
+      "speed": 117,
+      "stamina": 104,
+      "power": 119,
+      "guts": 92,
+      "wit": 118
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 0,
+      "guts": 0,
+      "wit": 20
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "A",
+        "medium": "A",
+        "long": "F"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "B",
+        "late": "A",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100591
+      ],
+      "innate": [
+        200062,
+        201442,
+        201142
+      ],
+      "awakening": [
+        201382,
+        201441,
+        200722,
+        200064
+      ],
+      "event": [
+        200192,
+        201542,
+        201072,
+        201702
+      ]
+    }
+  },
+  {
+    "id": 105902,
+    "characterId": 1059,
+    "name": "Mejiro Dober",
+    "title": "[Sapphire Sojourn]",
+    "rarity": 3,
+    "releaseDate": "2026-06-11",
+    "baseStats": {
+      "speed": 94,
+      "stamina": 78,
+      "power": 92,
+      "guts": 86,
+      "wit": 100
+    },
+    "maxStats": {
+      "speed": 115,
+      "stamina": 95,
+      "power": 113,
+      "guts": 105,
+      "wit": 122
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 0,
+      "power": 0,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "A",
+        "medium": "A",
+        "long": "F"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "B",
+        "late": "A",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110591
+      ],
+      "innate": [
+        200062,
+        202122,
+        202082
+      ],
+      "awakening": [
+        201102,
+        202121,
+        202152,
+        202081
+      ],
+      "event": [
+        200192,
+        200702,
+        202172,
+        201542,
+        201072,
+        201702
+      ]
+    }
+  },
+  {
+    "id": 106001,
+    "characterId": 1060,
+    "name": "Nice Nature",
+    "title": "[Poinsettia Ribbon]",
+    "rarity": 1,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 86,
+      "stamina": 72,
+      "power": 89,
+      "guts": 69,
+      "wit": 84
+    },
+    "maxStats": {
+      "speed": 118,
+      "stamina": 99,
+      "power": 123,
+      "guts": 96,
+      "wit": 114
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 20,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "B",
+        "late": "A",
+        "end": "D"
+      }
+    },
+    "skills": {
+      "unique": [
+        10601,
+        100601
+      ],
+      "innate": [
+        200122,
+        201162,
+        201442
+      ],
+      "awakening": [
+        200911,
+        201161,
+        201422,
+        201441
+      ],
+      "event": [
+        201432,
+        200512,
+        200142
+      ]
+    }
+  },
+  {
+    "id": 106002,
+    "characterId": 1060,
+    "name": "Nice Nature",
+    "title": "[Run & Win]",
+    "rarity": 3,
+    "releaseDate": "2026-04-26",
+    "baseStats": {
+      "speed": 86,
+      "stamina": 86,
+      "power": 94,
+      "guts": 86,
+      "wit": 98
+    },
+    "maxStats": {
+      "speed": 105,
+      "stamina": 105,
+      "power": 115,
+      "guts": 105,
+      "wit": 120
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 10,
+      "power": 10,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "B",
+        "late": "A",
+        "end": "D"
+      }
+    },
+    "skills": {
+      "unique": [
+        110601
+      ],
+      "innate": [
+        200492,
+        201152,
+        201542
+      ],
+      "awakening": [
+        202082,
+        201151,
+        200302,
+        200491
+      ],
+      "event": [
+        201432,
+        200512,
+        201402,
+        202122,
+        200142
+      ]
+    }
+  },
+  {
+    "id": 106101,
+    "characterId": 1061,
+    "name": "King Halo",
+    "title": "[King of Emeralds]",
+    "rarity": 1,
+    "releaseDate": "2025-06-26",
+    "baseStats": {
+      "speed": 87,
+      "stamina": 60,
+      "power": 93,
+      "guts": 73,
+      "wit": 87
+    },
+    "maxStats": {
+      "speed": 120,
+      "stamina": 82,
+      "power": 127,
+      "guts": 100,
+      "wit": 121
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 20,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "A",
+        "mile": "B",
+        "medium": "B",
+        "long": "C"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "A",
+        "end": "D"
+      }
+    },
+    "skills": {
+      "unique": [
+        10611,
+        100611
+      ],
+      "innate": [
+        200262,
+        200672,
+        201432
+      ],
+      "awakening": [
+        201142,
+        200671,
+        201072,
+        201431
+      ],
+      "event": [
+        200612,
+        201432,
+        200512
+      ]
+    }
+  },
+  {
+    "id": 106102,
+    "characterId": 1061,
+    "name": "King Halo",
+    "title": "[Cheerleader in Noble White]",
+    "rarity": 3,
+    "releaseDate": "2026-04-26",
+    "baseStats": {
+      "speed": 100,
+      "stamina": 62,
+      "power": 110,
+      "guts": 89,
+      "wit": 89
+    },
+    "maxStats": {
+      "speed": 122,
+      "stamina": 76,
+      "power": 134,
+      "guts": 108,
+      "wit": 110
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 10,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "A",
+        "mile": "B",
+        "medium": "B",
+        "long": "C"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "A",
+        "end": "D"
+      }
+    },
+    "skills": {
+      "unique": [
+        110611
+      ],
+      "innate": [
+        200172,
+        200672,
+        200612
+      ],
+      "awakening": [
+        200692,
+        200611,
+        201382,
+        200174
+      ],
+      "event": [
+        200612,
+        201432,
+        202112,
+        201072,
+        200512
+      ]
+    }
+  },
+  {
+    "id": 106201,
+    "characterId": 1062,
+    "name": "Matikanetannhauser",
+    "title": "[Clippety-Tippety-Clop]",
+    "rarity": 2,
+    "releaseDate": "2026-03-12",
+    "baseStats": {
+      "speed": 79,
+      "stamina": 91,
+      "power": 82,
+      "guts": 88,
+      "wit": 85
+    },
+    "maxStats": {
+      "speed": 103,
+      "stamina": 117,
+      "power": 106,
+      "guts": 114,
+      "wit": 110
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 20,
+      "power": 0,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "D",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "A",
+        "late": "A",
+        "end": "E"
+      }
+    },
+    "skills": {
+      "unique": [
+        10621,
+        100621
+      ],
+      "innate": [
+        200482,
+        201212,
+        200602
+      ],
+      "awakening": [
+        201621,
+        200481,
+        200512,
+        201211
+      ],
+      "event": [
+        200472,
+        201042,
+        200752,
+        200742,
+        200702,
+        201702
+      ]
+    }
+  },
+  {
+    "id": 106401,
+    "characterId": 1064,
+    "name": "Mejiro Palmer",
+    "title": "[Line Breakthrough]",
+    "rarity": 3,
+    "releaseDate": "2026-05-10",
+    "baseStats": {
+      "speed": 92,
+      "stamina": 103,
+      "power": 76,
+      "guts": 91,
+      "wit": 88
+    },
+    "maxStats": {
+      "speed": 112,
+      "stamina": 126,
+      "power": 93,
+      "guts": 111,
+      "wit": 108
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 10,
+      "power": 0,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "F",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "E",
+        "late": "F",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100641
+      ],
+      "innate": [
+        201661,
+        201242,
+        201192
+      ],
+      "awakening": [
+        200532,
+        201662,
+        200302,
+        201191
+      ],
+      "event": [
+        201522,
+        201631,
+        202051
+      ]
+    }
+  },
+  {
+    "id": 106501,
+    "characterId": 1065,
+    "name": "Daitaku Helios",
+    "title": "[Fun☆Fun☆Party Night]",
+    "rarity": 3,
+    "releaseDate": "2026-11-05",
+    "baseStats": {
+      "speed": 100,
+      "stamina": 89,
+      "power": 97,
+      "guts": 87,
+      "wit": 77
+    },
+    "maxStats": {
+      "speed": 122,
+      "stamina": 108,
+      "power": 119,
+      "guts": 106,
+      "wit": 95
+    },
+    "growth": {
+      "speed": 15,
+      "stamina": 0,
+      "power": 15,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "B",
+        "mile": "A",
+        "medium": "B",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "A",
+        "late": "G",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100651
+      ],
+      "innate": [
+        202502,
+        200302,
+        201052
+      ],
+      "awakening": [
+        201032,
+        201051,
+        201651,
+        202501
+      ],
+      "event": [
+        201082,
+        200682,
+        201072,
+        202511,
+        201042,
+        200192,
+        202051
+      ]
+    }
+  },
+  {
+    "id": 106601,
+    "characterId": 1066,
+    "name": "Twin Turbo",
+    "title": "[Turbo Engine! Full Throttle!]",
+    "rarity": 1,
+    "releaseDate": "2026-12-01",
+    "baseStats": {
+      "speed": 99,
+      "stamina": 71,
+      "power": 78,
+      "guts": 86,
+      "wit": 66
+    },
+    "maxStats": {
+      "speed": 137,
+      "stamina": 98,
+      "power": 107,
+      "guts": 119,
+      "wit": 89
+    },
+    "growth": {
+      "speed": 30,
+      "stamina": 0,
+      "power": 0,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "A",
+        "medium": "A",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "G",
+        "late": "G",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        10661,
+        100661
+      ],
+      "innate": [
+        202392,
+        201282,
+        200532
+      ],
+      "awakening": [
+        201252,
+        202391,
+        200432,
+        200531
+      ],
+      "event": [
+        201272,
+        201242,
+        200102,
+        200542,
+        200722,
+        200712,
+        202051,
+        200742,
+        200042
+      ]
+    }
+  },
+  {
+    "id": 106701,
+    "characterId": 1067,
+    "name": "Satono Diamond",
+    "title": "[Natural Brilliance]",
+    "rarity": 3,
+    "releaseDate": "2026-03-22",
+    "baseStats": {
+      "speed": 91,
+      "stamina": 88,
+      "power": 93,
+      "guts": 83,
+      "wit": 95
+    },
+    "maxStats": {
+      "speed": 111,
+      "stamina": 108,
+      "power": 113,
+      "guts": 101,
+      "wit": 117
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 15,
+      "power": 0,
+      "guts": 0,
+      "wit": 15
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "A",
+        "end": "D"
+      }
+    },
+    "skills": {
+      "unique": [
+        100671
+      ],
+      "innate": [
+        200012,
+        201692,
+        201102
+      ],
+      "awakening": [
+        202012,
+        201691,
+        200152,
+        200014
+      ],
+      "event": [
+        200362,
+        200742,
+        200192,
+        201172
+      ]
+    }
+  },
+  {
+    "id": 106702,
+    "characterId": 1067,
+    "name": "Satono Diamond",
+    "title": "[Jade's Prosperity]",
+    "rarity": 3,
+    "releaseDate": "2026-10-20",
+    "baseStats": {
+      "speed": 88,
+      "stamina": 95,
+      "power": 82,
+      "guts": 92,
+      "wit": 93
+    },
+    "maxStats": {
+      "speed": 102,
+      "stamina": 118,
+      "power": 102,
+      "guts": 113,
+      "wit": 115
+    },
+    "growth": {
+      "speed": 15,
+      "stamina": 15,
+      "power": 0,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "B",
+        "late": "A",
+        "end": "D"
+      }
+    },
+    "skills": {
+      "unique": [
+        110671
+      ],
+      "innate": [
+        202422,
+        201222,
+        202122
+      ],
+      "awakening": [
+        201382,
+        202421,
+        202452,
+        201221
+      ],
+      "event": [
+        200362,
+        200742,
+        200192,
+        201692,
+        200172,
+        201172
+      ]
+    }
+  },
+  {
+    "id": 106801,
+    "characterId": 1068,
+    "name": "Kitasan Black",
+    "title": "[Gilded Shrine to Glory]",
+    "rarity": 3,
+    "releaseDate": "2026-03-12",
+    "baseStats": {
+      "speed": 97,
+      "stamina": 100,
+      "power": 79,
+      "guts": 86,
+      "wit": 88
+    },
+    "maxStats": {
+      "speed": 119,
+      "stamina": 122,
+      "power": 97,
+      "guts": 105,
+      "wit": 107
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 10,
+      "power": 0,
+      "guts": 0,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "B",
+        "late": "C",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100681
+      ],
+      "innate": [
+        200432,
+        201172,
+        200532
+      ],
+      "awakening": [
+        201102,
+        200531,
+        201272,
+        201173
+      ],
+      "event": [
+        200332,
+        200352,
+        200172,
+        201142,
+        201192,
+        202462,
+        201282,
+        200452
+      ]
+    }
+  },
+  {
+    "id": 106802,
+    "characterId": 1068,
+    "name": "Kitasan Black",
+    "title": "[Crane's Ambition]",
+    "rarity": 3,
+    "releaseDate": "2026-10-20",
+    "baseStats": {
+      "speed": 99,
+      "stamina": 85,
+      "power": 88,
+      "guts": 82,
+      "wit": 96
+    },
+    "maxStats": {
+      "speed": 122,
+      "stamina": 104,
+      "power": 108,
+      "guts": 100,
+      "wit": 116
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 10,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "B",
+        "late": "C",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        110681
+      ],
+      "innate": [
+        201262,
+        200532,
+        200542
+      ],
+      "awakening": [
+        200712,
+        200541,
+        201601,
+        200531
+      ],
+      "event": [
+        200332,
+        200352,
+        200172,
+        201142,
+        201272,
+        201102,
+        201192,
+        202462,
+        201282,
+        200452
+      ]
+    }
+  },
+  {
+    "id": 106901,
+    "characterId": 1069,
+    "name": "Sakura Chiyono O",
+    "title": "[Strength in Full Bloom]",
+    "rarity": 3,
+    "releaseDate": "2026-02-11",
+    "baseStats": {
+      "speed": 93,
+      "stamina": 96,
+      "power": 78,
+      "guts": 93,
+      "wit": 90
+    },
+    "maxStats": {
+      "speed": 114,
+      "stamina": 117,
+      "power": 95,
+      "guts": 114,
+      "wit": 110
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 0,
+      "guts": 10,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "A",
+        "medium": "A",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "B",
+        "pace": "A",
+        "late": "F",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100691
+      ],
+      "innate": [
+        200172,
+        200582,
+        201112
+      ],
+      "awakening": [
+        200342,
+        200581,
+        201532,
+        200174
+      ],
+      "event": [
+        201532,
+        201052,
+        201062,
+        200722,
+        201702,
+        201902,
+        202012
+      ]
+    }
+  },
+  {
+    "id": 107101,
+    "characterId": 1071,
+    "name": "Mejiro Ardan",
+    "title": "[Crystalline]",
+    "rarity": 3,
+    "releaseDate": "2026-02-25",
+    "baseStats": {
+      "speed": 92,
+      "stamina": 89,
+      "power": 89,
+      "guts": 80,
+      "wit": 100
+    },
+    "maxStats": {
+      "speed": 113,
+      "stamina": 109,
+      "power": 109,
+      "guts": 98,
+      "wit": 121
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 0,
+      "guts": 0,
+      "wit": 20
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "F"
+      },
+      "distance": {
+        "short": "E",
+        "mile": "B",
+        "medium": "A",
+        "long": "D"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "A",
+        "late": "D",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100711
+      ],
+      "innate": [
+        200022,
+        200572,
+        201702
+      ],
+      "awakening": [
+        201322,
+        200571,
+        201142,
+        201701
+      ],
+      "event": [
+        200582,
+        201532,
+        201702,
+        201212,
+        200732,
+        200462,
+        200352
+      ]
+    }
+  },
+  {
+    "id": 107201,
+    "characterId": 1072,
+    "name": "Yaeno Muteki",
+    "title": "[Blazed Head, Covered Fists]",
+    "rarity": 3,
+    "releaseDate": "2026-04-20",
+    "baseStats": {
+      "speed": 92,
+      "stamina": 81,
+      "power": 97,
+      "guts": 97,
+      "wit": 83
+    },
+    "maxStats": {
+      "speed": 113,
+      "stamina": 99,
+      "power": 119,
+      "guts": 119,
+      "wit": 100
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 20,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "E"
+      },
+      "distance": {
+        "short": "G",
+        "mile": "B",
+        "medium": "A",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "F",
+        "pace": "A",
+        "late": "A",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100721
+      ],
+      "innate": [
+        200462,
+        200732,
+        201322
+      ],
+      "awakening": [
+        202092,
+        200461,
+        200342,
+        200731
+      ],
+      "event": [
+        200132,
+        201661,
+        200462,
+        200512,
+        200582
+      ]
+    }
+  },
+  {
+    "id": 107401,
+    "characterId": 1074,
+    "name": "Mejiro Bright",
+    "title": "[Brunissage Line]",
+    "rarity": 3,
+    "releaseDate": "2026-03-26",
+    "baseStats": {
+      "speed": 89,
+      "stamina": 107,
+      "power": 87,
+      "guts": 75,
+      "wit": 92
+    },
+    "maxStats": {
+      "speed": 109,
+      "stamina": 130,
+      "power": 106,
+      "guts": 92,
+      "wit": 113
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 14,
+      "power": 0,
+      "guts": 8,
+      "wit": 8
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "C",
+        "medium": "A",
+        "long": "A"
+      },
+      "strategy": {
+        "front": "G",
+        "pace": "D",
+        "late": "A",
+        "end": "A"
+      }
+    },
+    "skills": {
+      "unique": [
+        100741
+      ],
+      "innate": [
+        200472,
+        201462,
+        202072
+      ],
+      "awakening": [
+        201212,
+        200471,
+        201222,
+        202071
+      ],
+      "event": [
+        200162,
+        200062,
+        200752,
+        200732,
+        200142,
+        201182,
+        201202,
+        201232
+      ]
+    }
+  },
+  {
+    "id": 107801,
+    "characterId": 1078,
+    "name": "Yamanin Zephyr",
+    "title": "[Fluttertail Spirit]",
+    "rarity": 3,
+    "releaseDate": "2026-09-01",
+    "baseStats": {
+      "speed": 97,
+      "stamina": 83,
+      "power": 81,
+      "guts": 97,
+      "wit": 92
+    },
+    "maxStats": {
+      "speed": 119,
+      "stamina": 101,
+      "power": 99,
+      "guts": 118,
+      "wit": 113
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 0,
+      "power": 0,
+      "guts": 10,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "D"
+      },
+      "distance": {
+        "short": "B",
+        "mile": "A",
+        "medium": "A",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "E",
+        "pace": "A",
+        "late": "C",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100781
+      ],
+      "innate": [
+        200302,
+        201052,
+        202412
+      ],
+      "awakening": [
+        201042,
+        201051,
+        200342,
+        202411
+      ],
+      "event": [
+        201072,
+        200172,
+        200182,
+        200192,
+        200202,
+        201651,
+        201332
+      ]
+    }
+  },
+  {
+    "id": 108701,
+    "characterId": 1087,
+    "name": "Aston Machan",
+    "title": "[Flare]",
+    "rarity": 3,
+    "releaseDate": "2026-08-25",
+    "baseStats": {
+      "speed": 99,
+      "stamina": 73,
+      "power": 97,
+      "guts": 98,
+      "wit": 83
+    },
+    "maxStats": {
+      "speed": 121,
+      "stamina": 89,
+      "power": 118,
+      "guts": 120,
+      "wit": 102
+    },
+    "growth": {
+      "speed": 20,
+      "stamina": 0,
+      "power": 0,
+      "guts": 10,
+      "wit": 0
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "A",
+        "dirt": "G"
+      },
+      "distance": {
+        "short": "A",
+        "mile": "B",
+        "medium": "G",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "A",
+        "late": "G",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100871
+      ],
+      "innate": [
+        200162,
+        202042,
+        200532
+      ],
+      "awakening": [
+        200972,
+        200531,
+        201601,
+        202041
+      ],
+      "event": [
+        202042,
+        201522,
+        201052,
+        200682,
+        200962,
+        200712,
+        200722
+      ]
+    }
+  },
+  {
+    "id": 109801,
+    "characterId": 1098,
+    "name": "Copano Rickey",
+    "title": "[Eightfold☆Fortune]",
+    "rarity": 3,
+    "releaseDate": "2026-07-16",
+    "baseStats": {
+      "speed": 93,
+      "stamina": 87,
+      "power": 93,
+      "guts": 87,
+      "wit": 90
+    },
+    "maxStats": {
+      "speed": 114,
+      "stamina": 107,
+      "power": 113,
+      "guts": 106,
+      "wit": 110
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 10,
+      "guts": 0,
+      "wit": 20
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "F",
+        "dirt": "A"
+      },
+      "distance": {
+        "short": "C",
+        "mile": "A",
+        "medium": "A",
+        "long": "G"
+      },
+      "strategy": {
+        "front": "A",
+        "pace": "A",
+        "late": "C",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100981
+      ],
+      "innate": [
+        202262,
+        201532,
+        201112
+      ],
+      "awakening": [
+        202332,
+        202261,
+        202252,
+        202331
+      ],
+      "event": [
+        202332,
+        201672,
+        201682,
+        202262
+      ]
+    }
+  },
+  {
+    "id": 109901,
+    "characterId": 1099,
+    "name": "Hokko Tarumae",
+    "title": "[Starry Lightship]",
+    "rarity": 3,
+    "releaseDate": "2026-10-24",
+    "baseStats": {
+      "speed": 95,
+      "stamina": 95,
+      "power": 78,
+      "guts": 85,
+      "wit": 97
+    },
+    "maxStats": {
+      "speed": 111,
+      "stamina": 118,
+      "power": 97,
+      "guts": 105,
+      "wit": 119
+    },
+    "growth": {
+      "speed": 10,
+      "stamina": 10,
+      "power": 0,
+      "guts": 0,
+      "wit": 10
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "G",
+        "dirt": "A"
+      },
+      "distance": {
+        "short": "F",
+        "mile": "A",
+        "medium": "A",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "B",
+        "pace": "A",
+        "late": "G",
+        "end": "G"
+      }
+    },
+    "skills": {
+      "unique": [
+        100991
+      ],
+      "innate": [
+        202202,
+        201672,
+        200562
+      ],
+      "awakening": [
+        201332,
+        200561,
+        200861,
+        201671
+      ],
+      "event": [
+        202312,
+        201581,
+        201682,
+        202282,
+        202262
+      ]
+    }
+  },
+  {
+    "id": 110001,
+    "characterId": 1100,
+    "name": "Wonder Acute",
+    "title": "[Butterfly Sting]",
+    "rarity": 3,
+    "releaseDate": "2026-09-24",
+    "baseStats": {
+      "speed": 84,
+      "stamina": 82,
+      "power": 84,
+      "guts": 101,
+      "wit": 99
+    },
+    "maxStats": {
+      "speed": 102,
+      "stamina": 100,
+      "power": 103,
+      "guts": 123,
+      "wit": 122
+    },
+    "growth": {
+      "speed": 0,
+      "stamina": 0,
+      "power": 0,
+      "guts": 15,
+      "wit": 15
+    },
+    "aptitudes": {
+      "surface": {
+        "turf": "G",
+        "dirt": "A"
+      },
+      "distance": {
+        "short": "D",
+        "mile": "A",
+        "medium": "A",
+        "long": "E"
+      },
+      "strategy": {
+        "front": "C",
+        "pace": "A",
+        "late": "C",
+        "end": "E"
+      }
+    },
+    "skills": {
+      "unique": [
+        101001
+      ],
+      "innate": [
+        202302,
+        201532,
+        201072
+      ],
+      "awakening": [
+        201032,
+        201071,
+        202332,
+        202301
+      ],
+      "event": [
+        202343,
+        201902
+      ]
+    }
+  }
+]

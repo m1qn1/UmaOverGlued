@@ -1,0 +1,30 @@
+# Rust build output
+/target
+**/*.rs.bk
+*.pdb
+
+# JetBrains / RustRover
+.idea/
+*.iml
+
+# Editors & OS
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Personal game data — umadump exports and screenshots contain account data
+# (viewer_id etc.). Keep raw captures in /local; commit only sanitized test
+# fixtures under tests/fixtures.
+/local/
+trained_chara_data.json
+veteran.json
+!tests/fixtures/**
+
+# Local planning notes
+/PLAN.md
+
+# Runtime config / logs
+/config.local.*
+*.log

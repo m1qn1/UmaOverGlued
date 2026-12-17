@@ -1,0 +1,1136 @@
+{
+  "skills": [
+    {
+      "group": 20001,
+      "skillId": 200012
+    },
+    {
+      "group": 20002,
+      "skillId": 200022
+    },
+    {
+      "group": 20003,
+      "skillId": 200032
+    },
+    {
+      "group": 20004,
+      "skillId": 200042
+    },
+    {
+      "group": 20005,
+      "skillId": 200052
+    },
+    {
+      "group": 20006,
+      "skillId": 200062
+    },
+    {
+      "group": 20007,
+      "skillId": 200072
+    },
+    {
+      "group": 20008,
+      "skillId": 200082
+    },
+    {
+      "group": 20009,
+      "skillId": 200092
+    },
+    {
+      "group": 20010,
+      "skillId": 200102
+    },
+    {
+      "group": 20011,
+      "skillId": 200112
+    },
+    {
+      "group": 20012,
+      "skillId": 200122
+    },
+    {
+      "group": 20013,
+      "skillId": 200132
+    },
+    {
+      "group": 20014,
+      "skillId": 200142
+    },
+    {
+      "group": 20015,
+      "skillId": 200152
+    },
+    {
+      "group": 20016,
+      "skillId": 200162
+    },
+    {
+      "group": 20017,
+      "skillId": 200172
+    },
+    {
+      "group": 20018,
+      "skillId": 200182
+    },
+    {
+      "group": 20019,
+      "skillId": 200192
+    },
+    {
+      "group": 20020,
+      "skillId": 200202
+    },
+    {
+      "group": 20021,
+      "skillId": 200212
+    },
+    {
+      "group": 20022,
+      "skillId": 200222
+    },
+    {
+      "group": 20023,
+      "skillId": 200232
+    },
+    {
+      "group": 20024,
+      "skillId": 200242
+    },
+    {
+      "group": 20025,
+      "skillId": 200252
+    },
+    {
+      "group": 20026,
+      "skillId": 200262
+    },
+    {
+      "group": 20027,
+      "skillId": 200272
+    },
+    {
+      "group": 20028,
+      "skillId": 200282
+    },
+    {
+      "group": 20029,
+      "skillId": 200292
+    },
+    {
+      "group": 20030,
+      "skillId": 200302
+    },
+    {
+      "group": 20033,
+      "skillId": 200332
+    },
+    {
+      "group": 20034,
+      "skillId": 200342
+    },
+    {
+      "group": 20035,
+      "skillId": 200352
+    },
+    {
+      "group": 20036,
+      "skillId": 200362
+    },
+    {
+      "group": 20037,
+      "skillId": 200372
+    },
+    {
+      "group": 20038,
+      "skillId": 200382
+    },
+    {
+      "group": 20043,
+      "skillId": 200432
+    },
+    {
+      "group": 20044,
+      "skillId": 200442
+    },
+    {
+      "group": 20045,
+      "skillId": 200452
+    },
+    {
+      "group": 20046,
+      "skillId": 200462
+    },
+    {
+      "group": 20047,
+      "skillId": 200472
+    },
+    {
+      "group": 20048,
+      "skillId": 200482
+    },
+    {
+      "group": 20049,
+      "skillId": 200492
+    },
+    {
+      "group": 20050,
+      "skillId": 200502
+    },
+    {
+      "group": 20051,
+      "skillId": 200512
+    },
+    {
+      "group": 20053,
+      "skillId": 200532
+    },
+    {
+      "group": 20054,
+      "skillId": 200542
+    },
+    {
+      "group": 20055,
+      "skillId": 200552
+    },
+    {
+      "group": 20056,
+      "skillId": 200562
+    },
+    {
+      "group": 20057,
+      "skillId": 200572
+    },
+    {
+      "group": 20058,
+      "skillId": 200582
+    },
+    {
+      "group": 20059,
+      "skillId": 200592
+    },
+    {
+      "group": 20060,
+      "skillId": 200602
+    },
+    {
+      "group": 20061,
+      "skillId": 200612
+    },
+    {
+      "group": 20062,
+      "skillId": 200622
+    },
+    {
+      "group": 20063,
+      "skillId": 200632
+    },
+    {
+      "group": 20064,
+      "skillId": 200642
+    },
+    {
+      "group": 20065,
+      "skillId": 200652
+    },
+    {
+      "group": 20066,
+      "skillId": 200662
+    },
+    {
+      "group": 20067,
+      "skillId": 200672
+    },
+    {
+      "group": 20068,
+      "skillId": 200682
+    },
+    {
+      "group": 20069,
+      "skillId": 200692
+    },
+    {
+      "group": 20070,
+      "skillId": 200702
+    },
+    {
+      "group": 20071,
+      "skillId": 200712
+    },
+    {
+      "group": 20072,
+      "skillId": 200722
+    },
+    {
+      "group": 20073,
+      "skillId": 200732
+    },
+    {
+      "group": 20074,
+      "skillId": 200742
+    },
+    {
+      "group": 20075,
+      "skillId": 200752
+    },
+    {
+      "group": 20076,
+      "skillId": 200762
+    },
+    {
+      "group": 20077,
+      "skillId": 200771
+    },
+    {
+      "group": 20078,
+      "skillId": 200781
+    },
+    {
+      "group": 20079,
+      "skillId": 200791
+    },
+    {
+      "group": 20080,
+      "skillId": 200801
+    },
+    {
+      "group": 20081,
+      "skillId": 200811
+    },
+    {
+      "group": 20082,
+      "skillId": 200821
+    },
+    {
+      "group": 20083,
+      "skillId": 200831
+    },
+    {
+      "group": 20084,
+      "skillId": 200841
+    },
+    {
+      "group": 20085,
+      "skillId": 200851
+    },
+    {
+      "group": 20086,
+      "skillId": 200861
+    },
+    {
+      "group": 20087,
+      "skillId": 200871
+    },
+    {
+      "group": 20088,
+      "skillId": 200881
+    },
+    {
+      "group": 20089,
+      "skillId": 200891
+    },
+    {
+      "group": 20090,
+      "skillId": 200901
+    },
+    {
+      "group": 20091,
+      "skillId": 200911
+    },
+    {
+      "group": 20092,
+      "skillId": 200921
+    },
+    {
+      "group": 20093,
+      "skillId": 200931
+    },
+    {
+      "group": 20094,
+      "skillId": 200941
+    },
+    {
+      "group": 20095,
+      "skillId": 200952
+    },
+    {
+      "group": 20096,
+      "skillId": 200962
+    },
+    {
+      "group": 20097,
+      "skillId": 200972
+    },
+    {
+      "group": 20098,
+      "skillId": 200982
+    },
+    {
+      "group": 20099,
+      "skillId": 200992
+    },
+    {
+      "group": 20100,
+      "skillId": 201002
+    },
+    {
+      "group": 20101,
+      "skillId": 201012
+    },
+    {
+      "group": 20102,
+      "skillId": 201022
+    },
+    {
+      "group": 20103,
+      "skillId": 201032
+    },
+    {
+      "group": 20104,
+      "skillId": 201042
+    },
+    {
+      "group": 20105,
+      "skillId": 201052
+    },
+    {
+      "group": 20106,
+      "skillId": 201062
+    },
+    {
+      "group": 20107,
+      "skillId": 201072
+    },
+    {
+      "group": 20108,
+      "skillId": 201082
+    },
+    {
+      "group": 20109,
+      "skillId": 201092
+    },
+    {
+      "group": 20110,
+      "skillId": 201102
+    },
+    {
+      "group": 20111,
+      "skillId": 201112
+    },
+    {
+      "group": 20112,
+      "skillId": 201122
+    },
+    {
+      "group": 20113,
+      "skillId": 201132
+    },
+    {
+      "group": 20114,
+      "skillId": 201142
+    },
+    {
+      "group": 20115,
+      "skillId": 201152
+    },
+    {
+      "group": 20116,
+      "skillId": 201162
+    },
+    {
+      "group": 20117,
+      "skillId": 201172
+    },
+    {
+      "group": 20118,
+      "skillId": 201182
+    },
+    {
+      "group": 20119,
+      "skillId": 201192
+    },
+    {
+      "group": 20120,
+      "skillId": 201202
+    },
+    {
+      "group": 20121,
+      "skillId": 201212
+    },
+    {
+      "group": 20122,
+      "skillId": 201222
+    },
+    {
+      "group": 20123,
+      "skillId": 201232
+    },
+    {
+      "group": 20124,
+      "skillId": 201242
+    },
+    {
+      "group": 20125,
+      "skillId": 201252
+    },
+    {
+      "group": 20126,
+      "skillId": 201262
+    },
+    {
+      "group": 20127,
+      "skillId": 201272
+    },
+    {
+      "group": 20128,
+      "skillId": 201282
+    },
+    {
+      "group": 20129,
+      "skillId": 201292
+    },
+    {
+      "group": 20130,
+      "skillId": 201302
+    },
+    {
+      "group": 20131,
+      "skillId": 201312
+    },
+    {
+      "group": 20132,
+      "skillId": 201322
+    },
+    {
+      "group": 20133,
+      "skillId": 201332
+    },
+    {
+      "group": 20134,
+      "skillId": 201342
+    },
+    {
+      "group": 20135,
+      "skillId": 201352
+    },
+    {
+      "group": 20136,
+      "skillId": 201362
+    },
+    {
+      "group": 20137,
+      "skillId": 201372
+    },
+    {
+      "group": 20138,
+      "skillId": 201382
+    },
+    {
+      "group": 20139,
+      "skillId": 201392
+    },
+    {
+      "group": 20140,
+      "skillId": 201402
+    },
+    {
+      "group": 20141,
+      "skillId": 201412
+    },
+    {
+      "group": 20142,
+      "skillId": 201422
+    },
+    {
+      "group": 20143,
+      "skillId": 201432
+    },
+    {
+      "group": 20144,
+      "skillId": 201442
+    },
+    {
+      "group": 20145,
+      "skillId": 201452
+    },
+    {
+      "group": 20146,
+      "skillId": 201462
+    },
+    {
+      "group": 20147,
+      "skillId": 201472
+    },
+    {
+      "group": 20148,
+      "skillId": 201482
+    },
+    {
+      "group": 20149,
+      "skillId": 201492
+    },
+    {
+      "group": 20150,
+      "skillId": 201502
+    },
+    {
+      "group": 20151,
+      "skillId": 201512
+    },
+    {
+      "group": 20152,
+      "skillId": 201522
+    },
+    {
+      "group": 20153,
+      "skillId": 201532
+    },
+    {
+      "group": 20154,
+      "skillId": 201542
+    },
+    {
+      "group": 20155,
+      "skillId": 201552
+    },
+    {
+      "group": 20156,
+      "skillId": 201562
+    },
+    {
+      "group": 20157,
+      "skillId": 201571
+    },
+    {
+      "group": 20158,
+      "skillId": 201581
+    },
+    {
+      "group": 20159,
+      "skillId": 201591
+    },
+    {
+      "group": 20160,
+      "skillId": 201601
+    },
+    {
+      "group": 20161,
+      "skillId": 201611
+    },
+    {
+      "group": 20162,
+      "skillId": 201621
+    },
+    {
+      "group": 20163,
+      "skillId": 201631
+    },
+    {
+      "group": 20164,
+      "skillId": 201641
+    },
+    {
+      "group": 20165,
+      "skillId": 201651
+    },
+    {
+      "group": 20166,
+      "skillId": 201661
+    },
+    {
+      "group": 20167,
+      "skillId": 201672
+    },
+    {
+      "group": 20168,
+      "skillId": 201682
+    },
+    {
+      "group": 20169,
+      "skillId": 201692
+    },
+    {
+      "group": 20170,
+      "skillId": 201702
+    },
+    {
+      "group": 20190,
+      "skillId": 201902
+    },
+    {
+      "group": 20200,
+      "skillId": 202002
+    },
+    {
+      "group": 20201,
+      "skillId": 202012
+    },
+    {
+      "group": 20202,
+      "skillId": 202022
+    },
+    {
+      "group": 20203,
+      "skillId": 202032
+    },
+    {
+      "group": 20204,
+      "skillId": 202042
+    },
+    {
+      "group": 20207,
+      "skillId": 202072
+    },
+    {
+      "group": 20208,
+      "skillId": 202082
+    },
+    {
+      "group": 20209,
+      "skillId": 202092
+    },
+    {
+      "group": 20210,
+      "skillId": 202102
+    },
+    {
+      "group": 20211,
+      "skillId": 202112
+    },
+    {
+      "group": 20212,
+      "skillId": 202122
+    },
+    {
+      "group": 20213,
+      "skillId": 202132
+    },
+    {
+      "group": 20215,
+      "skillId": 202152
+    },
+    {
+      "group": 20216,
+      "skillId": 202161
+    },
+    {
+      "group": 20217,
+      "skillId": 202172
+    },
+    {
+      "group": 20219,
+      "skillId": 202192
+    },
+    {
+      "group": 20220,
+      "skillId": 202202
+    },
+    {
+      "group": 20221,
+      "skillId": 202212
+    },
+    {
+      "group": 20222,
+      "skillId": 202222
+    },
+    {
+      "group": 20223,
+      "skillId": 202232
+    },
+    {
+      "group": 20224,
+      "skillId": 202242
+    },
+    {
+      "group": 20225,
+      "skillId": 202252
+    },
+    {
+      "group": 20226,
+      "skillId": 202262
+    },
+    {
+      "group": 20227,
+      "skillId": 202272
+    },
+    {
+      "group": 20228,
+      "skillId": 202282
+    },
+    {
+      "group": 20229,
+      "skillId": 202292
+    },
+    {
+      "group": 20230,
+      "skillId": 202302
+    },
+    {
+      "group": 20231,
+      "skillId": 202312
+    },
+    {
+      "group": 20232,
+      "skillId": 202322
+    },
+    {
+      "group": 20233,
+      "skillId": 202332
+    },
+    {
+      "group": 20234,
+      "skillId": 202343
+    },
+    {
+      "group": 20235,
+      "skillId": 202352
+    },
+    {
+      "group": 20236,
+      "skillId": 202362
+    },
+    {
+      "group": 20237,
+      "skillId": 202372
+    },
+    {
+      "group": 20238,
+      "skillId": 202382
+    },
+    {
+      "group": 20239,
+      "skillId": 202392
+    },
+    {
+      "group": 20240,
+      "skillId": 202402
+    },
+    {
+      "group": 20241,
+      "skillId": 202412
+    },
+    {
+      "group": 20242,
+      "skillId": 202422
+    },
+    {
+      "group": 20243,
+      "skillId": 202432
+    },
+    {
+      "group": 20244,
+      "skillId": 202442
+    },
+    {
+      "group": 20245,
+      "skillId": 202452
+    },
+    {
+      "group": 20246,
+      "skillId": 202462
+    },
+    {
+      "group": 20247,
+      "skillId": 202472
+    },
+    {
+      "group": 20248,
+      "skillId": 202482
+    },
+    {
+      "group": 20249,
+      "skillId": 202492
+    },
+    {
+      "group": 20250,
+      "skillId": 202502
+    },
+    {
+      "group": 20252,
+      "skillId": 202522
+    },
+    {
+      "group": 20253,
+      "skillId": 202532
+    },
+    {
+      "group": 20255,
+      "skillId": 202552
+    },
+    {
+      "group": 21001,
+      "skillId": 210012
+    },
+    {
+      "group": 21002,
+      "skillId": 210022
+    },
+    {
+      "group": 21003,
+      "skillId": 210032
+    },
+    {
+      "group": 21004,
+      "skillId": 210042
+    },
+    {
+      "group": 21005,
+      "skillId": 210052
+    },
+    {
+      "group": 21006,
+      "skillId": 210062
+    },
+    {
+      "group": 21007,
+      "skillId": 210072
+    },
+    {
+      "group": 21008,
+      "skillId": 210091
+    },
+    {
+      "group": 21009,
+      "skillId": 210101
+    },
+    {
+      "group": 21010,
+      "skillId": 210111
+    },
+    {
+      "group": 21011,
+      "skillId": 210121
+    },
+    {
+      "group": 21012,
+      "skillId": 210131
+    },
+    {
+      "group": 21013,
+      "skillId": 210141
+    },
+    {
+      "group": 21014,
+      "skillId": 210091
+    },
+    {
+      "group": 21015,
+      "skillId": 210101
+    },
+    {
+      "group": 21016,
+      "skillId": 210111
+    },
+    {
+      "group": 21017,
+      "skillId": 210121
+    },
+    {
+      "group": 21018,
+      "skillId": 210131
+    },
+    {
+      "group": 21019,
+      "skillId": 210141
+    },
+    {
+      "group": 21020,
+      "skillId": 210082
+    },
+    {
+      "group": 21021,
+      "skillId": 210012
+    },
+    {
+      "group": 21022,
+      "skillId": 210022
+    },
+    {
+      "group": 21023,
+      "skillId": 210032
+    },
+    {
+      "group": 21024,
+      "skillId": 210042
+    },
+    {
+      "group": 21025,
+      "skillId": 210052
+    },
+    {
+      "group": 21026,
+      "skillId": 210262
+    },
+    {
+      "group": 21027,
+      "skillId": 210272
+    },
+    {
+      "group": 21028,
+      "skillId": 210282
+    }
+  ],
+  "races": [
+    {
+      "group": 10001,
+      "race": "February Stakes"
+    },
+    {
+      "group": 10002,
+      "race": "Takamatsunomiya Kinen"
+    },
+    {
+      "group": 10003,
+      "race": "Osaka Hai"
+    },
+    {
+      "group": 10004,
+      "race": "Oka Sho"
+    },
+    {
+      "group": 10005,
+      "race": "Satsuki Sho"
+    },
+    {
+      "group": 10006,
+      "race": "Tenno Sho (Spring)"
+    },
+    {
+      "group": 10007,
+      "race": "NHK Mile Cup"
+    },
+    {
+      "group": 10008,
+      "race": "Victoria Mile"
+    },
+    {
+      "group": 10009,
+      "race": "Japanese Oaks"
+    },
+    {
+      "group": 10010,
+      "race": "Tokyo Yushun (Japanese Derby)"
+    },
+    {
+      "group": 10011,
+      "race": "Yasuda Kinen"
+    },
+    {
+      "group": 10012,
+      "race": "Takarazuka Kinen"
+    },
+    {
+      "group": 10013,
+      "race": "Sprinters Stakes"
+    },
+    {
+      "group": 10014,
+      "race": "Shuka Sho"
+    },
+    {
+      "group": 10015,
+      "race": "Kikuka Sho"
+    },
+    {
+      "group": 10016,
+      "race": "Tenno Sho (Autumn)"
+    },
+    {
+      "group": 10017,
+      "race": "Queen Elizabeth II Cup"
+    },
+    {
+      "group": 10018,
+      "race": "Mile Championship"
+    },
+    {
+      "group": 10019,
+      "race": "Japan Cup"
+    },
+    {
+      "group": 10020,
+      "race": "Champions Cup"
+    },
+    {
+      "group": 10021,
+      "race": "Hanshin Juvenile Fillies"
+    },
+    {
+      "group": 10022,
+      "race": "Asahi Hai Futurity Stakes"
+    },
+    {
+      "group": 10023,
+      "race": "Arima Kinen"
+    },
+    {
+      "group": 10024,
+      "race": "Hopeful Stakes"
+    },
+    {
+      "group": 10025,
+      "race": "Teio Sho"
+    },
+    {
+      "group": 10026,
+      "race": "Japan Dirt Derby"
+    },
+    {
+      "group": 10027,
+      "race": "JBC Ladies’ Classic"
+    },
+    {
+      "group": 10028,
+      "race": "JBC Sprint"
+    },
+    {
+      "group": 10029,
+      "race": "JBC Classic"
+    },
+    {
+      "group": 10030,
+      "race": "Tokyo Daishoten"
+    },
+    {
+      "group": 10031,
+      "race": "M.C. Nambu Hai"
+    },
+    {
+      "group": 10032,
+      "race": "Kashiwa Kinen"
+    },
+    {
+      "group": 10033,
+      "race": "Zen-Nippon Junior Yushun"
+    },
+    {
+      "group": 10034,
+      "race": "Kawasaki Kinen"
+    },
+    {
+      "group": 10035,
+      "race": "Prix de l'Arc de Triomphe"
+    }
+  ],
+  "scenarios": [
+    {
+      "group": 30001,
+      "name": "URA Finale"
+    },
+    {
+      "group": 30002,
+      "name": "Unity Cup"
+    },
+    {
+      "group": 30003,
+      "name": "TS Climax Scenario"
+    },
+    {
+      "group": 30004,
+      "name": "Our Grand Concert"
+    },
+    {
+      "group": 30005,
+      "name": "Grandmasters"
+    }
+  ]
+}
