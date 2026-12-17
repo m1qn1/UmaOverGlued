@@ -1,0 +1,15 @@
+//! Reads the game's veteran list from a single frame: which screen it is, how far the list
+//! is scrolled, the rank score in each cell, and which dump veteran each cell shows.
+//!
+//! Works on plain image buffers in the 1280×720 reference space; the platform crate
+//! captures frames and the app draws the result.
+
+pub mod align;
+pub mod analyze;
+pub mod calibrate;
+pub mod gray;
+pub mod layout;
+pub mod ocr;
+pub mod screen;
+pub mod scroll;
+pub mod templates;

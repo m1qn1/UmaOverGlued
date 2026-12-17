@@ -25,6 +25,9 @@ veteran.json
 # Local planning notes
 /PLAN.md
 
+# Default output of tools/analyze
+/analyze-out/
+
 # Runtime config / logs
 /config.local.*
 *.log
