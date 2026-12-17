@@ -31,3 +31,6 @@ veteran.json
 # Runtime config / logs
 /config.local.*
 *.log
+
+# Machine-specific cargo settings
+/.cargo/

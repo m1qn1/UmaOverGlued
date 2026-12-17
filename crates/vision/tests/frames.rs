@@ -89,7 +89,7 @@ fn frames(dir: &Path, sub: &str) -> Vec<(String, RgbImage)> {
 /// Every frame showing a list sorted by Date Acquired.
 fn list_frames(dir: &Path) -> Vec<(String, RgbImage)> {
     let mut out = Vec::new();
-    for sub in ["veteran_list", "transfer", "transfer_selected"] {
+    for sub in ["veteran_list", "transfer", "transfer_selected", "live"] {
         out.extend(frames(dir, sub));
     }
     out.extend(

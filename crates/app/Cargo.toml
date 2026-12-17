@@ -4,3 +4,8 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
+image.workspace = true
+serde_json.workspace = true
+uma_core.workspace = true
+uma_vision.workspace = true
+uma_platform.workspace = true

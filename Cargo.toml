@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/core", "crates/vision", "crates/app", "tools/analyze"]
+members = ["crates/core", "crates/vision", "crates/platform", "crates/app", "tools/analyze"]
 
 [workspace.package]
 version = "0.1.0"
@@ -12,3 +12,4 @@ serde_json = "1"
 image = { version = "0.25", default-features = false, features = ["png"] }
 uma_core = { path = "crates/core" }
 uma_vision = { path = "crates/vision" }
+uma_platform = { path = "crates/platform" }

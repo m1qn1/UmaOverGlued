@@ -1,0 +1,11 @@
+[package]
+name = "uma_platform"
+description = "Game-window capture (and later the overlay window) for each platform."
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+image.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+pipewire = "0.10"

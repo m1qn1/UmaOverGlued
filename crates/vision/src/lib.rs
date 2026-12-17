@@ -9,6 +9,7 @@ pub mod analyze;
 pub mod calibrate;
 pub mod gray;
 pub mod layout;
+pub mod motion;
 pub mod ocr;
 pub mod screen;
 pub mod scroll;
