@@ -7,6 +7,7 @@
 pub mod affinity;
 pub mod filters;
 pub mod gamedata;
+pub mod inputs;
 pub mod model;
 pub mod umadump;
 

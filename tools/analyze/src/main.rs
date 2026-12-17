@@ -9,21 +9,17 @@
 //! Frames are the game's client area (1280×720, or another 16:9 size, which is scaled).
 //! `crop` cuts it out of window screenshots that include the border and title bar.
 
-mod font;
-
-use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use image::RgbImage;
-use uma_core::{
-    Filter, GameData, TargetContext, Veteran, is_hidden, parse_filters, parse_targets,
-    read_umadump, sort_by_acquired,
-};
-use uma_vision::analyze::{FrameAnalysis, PillState, analyze_frame};
+use uma_core::inputs::{load_filters, load_targets, load_tt};
+use uma_core::{GameData, TargetContext, Veteran};
+use uma_vision::analyze::{FrameAnalysis, analyze_frame};
 use uma_vision::calibrate::{ListFrame, UiFrames, calibrate};
 use uma_vision::gray::{Gray, to_reference};
-use uma_vision::layout::{REF_H, REF_W, Rect};
+use uma_vision::layout::{REF_H, REF_W};
+use uma_vision::scene::{Mark, Scene, SceneOptions, marks};
 use uma_vision::screen::SortOrder;
 use uma_vision::templates::{TITLE_RECT, Templates};
 
@@ -112,24 +108,15 @@ fn dump_arg(a: &Args) -> Result<&Path, String> {
         .ok_or_else(|| format!("--dump is required\n\n{USAGE}"))
 }
 
-fn read_text(p: &Path) -> Result<String, String> {
-    std::fs::read_to_string(p).map_err(|e| format!("{}: {e}", p.display()))
-}
-
 /// Veterans in the game's "Date Acquired, descending" order.
 fn load_dump(p: &Path) -> Result<Vec<Veteran>, String> {
-    let json: serde_json::Value =
-        serde_json::from_str(&read_text(p)?).map_err(|e| format!("{}: {e}", p.display()))?;
-    let parsed = read_umadump(&json, GameData::bundled()).map_err(|e| e.to_string())?;
-    for s in &parsed.skipped {
+    let dump = uma_core::inputs::load_dump(p)?;
+    for s in &dump.skipped {
         eprintln!("dump: skipped {s}");
     }
-    let mut vets = parsed.veterans;
-    sort_by_acquired(&mut vets);
-    Ok(vets)
+    Ok(dump.veterans)
 }
 
-/// PNG files given directly or inside the given directories, in name order per directory.
 fn frame_paths(inputs: &[PathBuf]) -> Result<Vec<PathBuf>, String> {
     let mut out = Vec::new();
     for p in inputs {
@@ -162,39 +149,25 @@ fn file_name(p: &Path) -> String {
         .map_or_else(String::new, |n| n.to_string_lossy().into_owned())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Mark {
-    /// Passes no active filter: transfer candidate.
-    Transfer,
-    /// On the Team Trials team: keep, whatever the filters say.
-    TeamTrials,
-}
-
-const RED: [u8; 3] = [230, 30, 40];
-const GRAY: [u8; 3] = [90, 90, 100];
-
 fn run(a: &Args) -> Result<(), String> {
     let vets = load_dump(dump_arg(a)?)?;
-    let filters: Vec<Filter> = match &a.filters {
-        Some(p) => parse_filters(&read_text(p)?),
-        None => Vec::new(),
-    };
-    let targets = match &a.targets {
-        Some(p) => parse_targets(&read_text(p)?),
-        None => Vec::new(),
-    };
-    let tt: HashSet<i64> = match &a.tt {
-        Some(p) => serde_json::from_str::<Vec<i64>>(&read_text(p)?)
-            .map_err(|e| {
-                format!(
-                    "{}: expected a JSON array of trained_chara_id: {e}",
-                    p.display()
-                )
-            })?
-            .into_iter()
-            .collect(),
-        None => HashSet::new(),
-    };
+    let filters = a
+        .filters
+        .as_deref()
+        .map(load_filters)
+        .transpose()?
+        .unwrap_or_default();
+    let targets = a
+        .targets
+        .as_deref()
+        .map(load_targets)
+        .transpose()?
+        .unwrap_or_default();
+    let tt =
+        a.tt.as_deref()
+            .map(load_tt)
+            .transpose()?
+            .unwrap_or_default();
     if !filters.iter().any(|f| f.active) {
         eprintln!("warning: no active filters, so every veteran is a transfer candidate");
     }
@@ -206,18 +179,7 @@ fn run(a: &Args) -> Result<(), String> {
         data: GameData::bundled(),
         targets: &targets,
     };
-    let marks: Vec<Option<Mark>> = vets
-        .iter()
-        .map(|v| {
-            if v.trained_chara_id.is_some_and(|id| tt.contains(&id)) {
-                Some(Mark::TeamTrials)
-            } else if !is_hidden(v, &filters, &ctx) {
-                Some(Mark::Transfer)
-            } else {
-                None
-            }
-        })
-        .collect();
+    let marks = marks(&vets, &filters, &ctx, &tt);
     let scores: Vec<Option<i64>> = vets.iter().map(|v| v.rank_score).collect();
     eprintln!(
         "dump: {} veterans, {} transfer candidates, {} on the TT team",
@@ -245,7 +207,11 @@ fn run(a: &Args) -> Result<(), String> {
         };
         let analysis = analyze_frame(&img, &scores, &templates);
         println!("{name}: {}", describe(&analysis, &marks));
-        annotate(&mut img, &analysis, &marks, &vets, a.debug);
+        let opts = SceneOptions {
+            debug: a.debug,
+            live: false,
+        };
+        Scene::build(&analysis, &marks, &scores, opts).paint(&mut img);
         let out = out_dir.join(&name);
         img.save(&out)
             .map_err(|e| format!("{}: {e}", out.display()))?;
@@ -312,104 +278,6 @@ fn describe(a: &FrameAnalysis, marks: &[Option<Mark>]) -> String {
         }
     }
     parts.join("; ")
-}
-
-fn fill(img: &mut RgbImage, r: &Rect, color: [u8; 3], alpha: f32) {
-    for y in r.y0..r.y1 {
-        for x in r.x0..r.x1 {
-            font::put(img, x, y, color, alpha);
-        }
-    }
-}
-
-fn outline(img: &mut RgbImage, r: &Rect, color: [u8; 3], width: i32) {
-    for y in r.y0..r.y1 {
-        for x in r.x0..r.x1 {
-            let edge =
-                x < r.x0 + width || x >= r.x1 - width || y < r.y0 + width || y >= r.y1 - width;
-            if edge {
-                font::put(img, x, y, color, 1.0);
-            }
-        }
-    }
-}
-
-fn annotate(
-    img: &mut RgbImage,
-    a: &FrameAnalysis,
-    marks: &[Option<Mark>],
-    vets: &[Veteran],
-    debug: bool,
-) {
-    if a.problem.is_none() {
-        for cell in &a.cells {
-            let Some(mark) = cell.dump_index.and_then(|i| marks[i]) else {
-                continue;
-            };
-            let color = match mark {
-                Mark::Transfer => RED,
-                Mark::TeamTrials => GRAY,
-            };
-            // Inset by a pixel so neighbouring boxes stay apart.
-            let r = Rect {
-                x0: cell.rect.x0 + 1,
-                y0: cell.rect.y0 + 1,
-                x1: cell.rect.x1 - 1,
-                y1: cell.rect.y1 - 1,
-            };
-            fill(img, &r, color, 0.4);
-            outline(img, &r, color, 2);
-        }
-    }
-    let banner = match (a.problem, &a.summary) {
-        (Some(p), _) => Some((p.message().to_uppercase(), RED)),
-        (None, Some(s)) if s.stale() => {
-            Some(("DUMP IS STALE: RE-DUMP SOON".to_string(), [255, 200, 0]))
-        }
-        _ => None,
-    };
-    if let Some((text, color)) = banner {
-        font::draw_label(img, 175, 36, &text, color, 2);
-    }
-    if !debug {
-        return;
-    }
-    if let Some(s) = &a.scroll {
-        let line = format!(
-            "S {:.1} PILLS {:.2}/{:.2}{}",
-            s.offset,
-            s.pill_score,
-            s.pill_runner_up,
-            s.thumb
-                .map_or(String::new(), |t| format!(" THUMB {}+{}", t.top, t.len()))
-        );
-        font::draw_label(img, 640, 700, &line, [255, 255, 255], 2);
-    }
-    for cell in &a.cells {
-        let (label, color) = match (cell.dump_index, cell.pill) {
-            (_, PillState::Empty) => ("EMPTY".to_string(), [160, 160, 160]),
-            (_, PillState::Hidden) => ("HID".to_string(), [160, 160, 160]),
-            (None, _) => (
-                format!("NEW? {}", cell.text().unwrap_or("?")),
-                [255, 200, 0],
-            ),
-            (Some(i), state) => {
-                let want = vets[i]
-                    .rank_score
-                    .map_or("?".into(), uma_vision::ocr::format_score);
-                let read = match state {
-                    PillState::Read if cell.text() == Some(want.as_str()) => "=".to_string(),
-                    PillState::Read => cell.text().unwrap_or("?").to_string(),
-                    _ => "?".to_string(),
-                };
-                let good = cell.fit.is_some_and(|f| f < uma_vision::analyze::GOOD_FIT);
-                let color = if good { [120, 255, 120] } else { [255, 140, 0] };
-                (format!("#{} {want} {read}", i + 1), color)
-            }
-        };
-        outline(img, &cell.rect, color, 1);
-        font::draw_label(img, cell.rect.x0 + 2, cell.rect.y0 + 2, &label, color, 1);
-    }
 }
 
 fn run_calibrate(a: &Args) -> Result<(), String> {

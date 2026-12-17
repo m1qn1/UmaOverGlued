@@ -1,8 +1,10 @@
-//! Platform glue: getting frames of the game's client area (and, in phase 4, the overlay
-//! window). Everything here hands plain image buffers to `uma_vision`.
+//! Platform glue: getting frames of the game's client area, and the overlay window that
+//! draws over it. Everything here deals in plain image buffers.
 
 #[cfg(target_os = "linux")]
 pub mod gamescope;
+#[cfg(target_os = "linux")]
+pub mod overlay;
 
 use std::time::Instant;
 

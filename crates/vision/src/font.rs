@@ -1,6 +1,6 @@
-//! A 3×5 bitmap font for debug labels (no font files needed).
+//! A 3×5 bitmap font for banners and debug labels (no font files needed).
 
-use image::{Rgb, RgbImage};
+use crate::scene::Canvas;
 
 /// Rows top to bottom, 3 bits each (bit 2 = left column).
 fn glyph(ch: char) -> [u8; 5] {
@@ -59,49 +59,38 @@ fn glyph(ch: char) -> [u8; 5] {
     }
 }
 
-/// Width in px of `text` at `scale`.
-pub fn text_width(text: &str, scale: u32) -> u32 {
-    text.chars().count() as u32 * 4 * scale
+/// Width in px of `text` at `scale`, backing box included.
+pub fn label_width(text: &str, scale: u32) -> i32 {
+    (text.chars().count() as u32 * 4 * scale + scale) as i32
+}
+
+/// Height in px of a label at `scale`, backing box included.
+pub fn label_height(scale: u32) -> i32 {
+    7 * scale as i32
 }
 
 /// Draws `text` with its top-left at (x, y) on a dark backing box.
-pub fn draw_label(img: &mut RgbImage, x: i32, y: i32, text: &str, color: [u8; 3], scale: u32) {
-    let (w, h) = (
-        text_width(text, scale) as i32 + scale as i32,
-        7 * scale as i32,
-    );
-    for dy in 0..h {
-        for dx in 0..w {
-            put(img, x + dx, y + dy, [0, 0, 0], 0.7);
+pub fn draw_label(c: &mut impl Canvas, x: i32, y: i32, text: &str, color: [u8; 3], scale: u32) {
+    let s = scale as i32;
+    for dy in 0..label_height(scale) {
+        for dx in 0..label_width(text, scale) {
+            c.blend(x + dx, y + dy, [0, 0, 0], 0.7);
         }
     }
     for (i, ch) in text.chars().enumerate() {
-        let rows = glyph(ch);
-        for (ry, bits) in rows.iter().enumerate() {
+        for (ry, bits) in glyph(ch).iter().enumerate() {
             for rx in 0..3 {
                 if bits & (4 >> rx) == 0 {
                     continue;
                 }
-                for sy in 0..scale {
-                    for sx in 0..scale {
-                        let px = x + scale as i32 + (i as i32 * 4 + rx) * scale as i32 + sx as i32;
-                        let py = y + scale as i32 + ry as i32 * scale as i32 + sy as i32;
-                        put(img, px, py, color, 1.0);
+                for sy in 0..s {
+                    for sx in 0..s {
+                        let px = x + s + (i as i32 * 4 + rx) * s + sx;
+                        let py = y + s + ry as i32 * s + sy;
+                        c.blend(px, py, color, 1.0);
                     }
                 }
             }
         }
     }
-}
-
-/// Blends `color` over the pixel at (x, y) with opacity `a`.
-pub fn put(img: &mut RgbImage, x: i32, y: i32, color: [u8; 3], a: f32) {
-    if x < 0 || y < 0 || x >= img.width() as i32 || y >= img.height() as i32 {
-        return;
-    }
-    let p = img.get_pixel_mut(x as u32, y as u32);
-    for i in 0..3 {
-        p[i] = (p[i] as f32 * (1.0 - a) + color[i] as f32 * a).round() as u8;
-    }
-    let _: &Rgb<u8> = p;
 }
