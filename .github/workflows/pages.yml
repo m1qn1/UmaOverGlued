@@ -1,12 +1,12 @@
-# Publishes site/ (the download page) to GitHub Pages. The page links to the latest
-# release's files and reads its version from the GitHub API, so a new release doesn't need
-# a new deployment.
+# Publishes site/ (the download page) to GitHub Pages. Run by release.yml once a release is
+# published (so the page's links to releases/latest always have files behind them), or by
+# hand. The page reads the version from the GitHub API, so it never needs a rebuild for it.
+# The github-pages environment must allow the `release` branch
+# (Settings > Environments > github-pages > Deployment branches).
 name: Pages
 
 on:
-  push:
-    branches: [main]
-    paths: [site/**, packaging/icon.png, .github/workflows/pages.yml]
+  workflow_call:
   workflow_dispatch:
 
 permissions:

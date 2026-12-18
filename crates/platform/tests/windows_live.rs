@@ -43,8 +43,22 @@ fn is_wine() -> bool {
     }
 }
 
-const W: u32 = 1280;
-const H: u32 = 720;
+// The game's 16:9, small enough for a CI runner's 1024x768 screen: Windows shrinks a window
+// wider than the screen (1280x720 came out 1028 wide there).
+const W: u32 = 960;
+const H: u32 = 540;
+
+/// The fake game at W x H, checked to have got that size.
+fn open_game(images: Vec<RgbaImage>) -> FakeGame {
+    let game = FakeGame::open(images, (W, H)).unwrap();
+    let (_, _, w, h) = game.window().client_rect().unwrap();
+    assert_eq!(
+        (w, h),
+        (W, H),
+        "the fake game's client area isn't the size asked for (is the screen too small?)"
+    );
+    game
+}
 
 fn wait_for_frame(c: &Capture, after_seq: u64) -> Arc<Frame> {
     let end = Instant::now() + Duration::from_secs(10);
@@ -73,14 +87,10 @@ fn mismatch(got: &RgbaImage, want: &RgbaImage, tol: u8) -> f64 {
 
 fn check_capture(method: Method) {
     let pattern = test_pattern(W, H);
-    let game = FakeGame::open(
-        vec![
-            pattern.clone(),
-            RgbaImage::from_pixel(W, H, Rgba([200, 30, 30, 255])),
-        ],
-        (W, H),
-    )
-    .unwrap();
+    let game = open_game(vec![
+        pattern.clone(),
+        RgbaImage::from_pixel(W, H, Rgba([200, 30, 30, 255])),
+    ]);
     std::thread::sleep(Duration::from_millis(300));
     let cap = Capture::start_with(20.0, method).unwrap();
     println!("{}", cap.describe());
@@ -207,7 +217,7 @@ fn click(x: i32, y: i32) {
 #[ignore = "needs a desktop session"]
 fn overlay_draws_over_the_game_and_lets_clicks_through() {
     let pattern = test_pattern(W, H);
-    let game = FakeGame::open(vec![pattern.clone()], (W, H)).unwrap();
+    let game = open_game(vec![pattern.clone()]);
     let front = game.bring_to_front();
     std::thread::sleep(Duration::from_millis(300));
     let mut overlay = OverlayWindow::open().unwrap();
@@ -248,7 +258,7 @@ fn overlay_draws_over_the_game_and_lets_clicks_through() {
             "overlay pixel at ({x}, {y}): got {got:?}, want {want:?} (over {under:?})"
         );
     }
-    for (x, y) in [(50u32, 50u32), (600, 400), (1200, 650)] {
+    for (x, y) in [(50u32, 50u32), (600, 400), (900, 500)] {
         let got = &shot.get_pixel(x, y).0[..3];
         let want = &pattern.get_pixel(x, y).0[..3];
         assert!(
@@ -329,7 +339,7 @@ fn hotkeys_arrive() {
     let mut keys = Hotkeys::register(&[f8, f9]).unwrap();
     // As in play: the game is in front when the keys are pressed (Wine's SendInput also
     // blocks with no window in front).
-    let game = FakeGame::open(vec![test_pattern(W, H)], (W, H)).unwrap();
+    let game = open_game(vec![test_pattern(W, H)]);
     game.bring_to_front();
     std::thread::sleep(Duration::from_millis(300));
     press(f9);

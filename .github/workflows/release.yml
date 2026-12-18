@@ -1,7 +1,7 @@
 # Every push to the `release` branch builds UmaOverGlued.exe (Windows) and
 # UmaOverGlued-x86_64.AppImage (Linux) and publishes them, with THIRD-PARTY-NOTICES.html
-# (the dependencies' licenses), as a GitHub release marked latest.
-# The download page links to releases/latest, so it never needs updating.
+# (the dependencies' licenses), as a GitHub release marked latest, then deploys the
+# download page (pages.yml), which links to releases/latest.
 name: Release
 
 on:
@@ -111,3 +111,11 @@ jobs:
               --generate-notes \
               --latest
           fi
+
+  pages:
+    needs: publish
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
