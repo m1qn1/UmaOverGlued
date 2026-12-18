@@ -4,6 +4,8 @@
 #[cfg(target_os = "linux")]
 pub mod gamescope;
 #[cfg(target_os = "linux")]
+pub mod hotkeys;
+#[cfg(target_os = "linux")]
 pub mod overlay;
 
 use std::time::Instant;

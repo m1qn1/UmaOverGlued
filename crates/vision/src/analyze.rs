@@ -4,10 +4,11 @@ use std::collections::HashMap;
 
 use image::RgbImage;
 
-use crate::align::{AlignParams, align, sub_score};
+use crate::align::{AlignParams, Ends, NewEnd, align, sub_score};
 use crate::gray::Gray;
 use crate::layout::{CELL_DY, COLUMNS, PANEL_TOP, Rect, ScreenLayout, cell_rect, pill_y};
 use crate::ocr::{MIN_CONTRAST, Reading, read_pill};
+use crate::registered::{Registered, read_registered};
 use crate::screen::{ScreenInfo, SortOrder, detect_screen};
 use crate::scroll::{Thumb, find_pill_rows, find_thumb, snap_scroll};
 use crate::templates::Templates;
@@ -101,6 +102,9 @@ pub struct Summary {
     /// means veterans were added or removed above the visible rows since the dump. `None`
     /// without a scrollbar.
     pub shift: Option<i64>,
+    /// The game's veteran count minus the dump's, from the status bar ("Registered N/M").
+    /// `None` when the bar couldn't be read with confidence.
+    pub count_diff: Option<i64>,
 }
 
 impl Summary {
@@ -115,7 +119,10 @@ impl Summary {
     /// The dump doesn't match the game exactly (veterans added or removed since), as far
     /// as this frame shows.
     pub fn stale(&self) -> bool {
-        self.inserted > 0 || self.deleted > 0 || self.shift.is_some_and(|s| s != 0)
+        self.inserted > 0
+            || self.deleted > 0
+            || self.shift.is_some_and(|s| s != 0)
+            || self.count_diff.is_some_and(|d| d != 0)
     }
 }
 
@@ -124,8 +131,18 @@ pub struct FrameAnalysis {
     pub screen: Option<ScreenInfo>,
     pub problem: Option<Problem>,
     pub scroll: Option<Scroll>,
+    /// The status bar's "Registered N/M", if read (confident or not; see
+    /// [`Registered::confident`]).
+    pub registered: Option<Registered>,
     pub cells: Vec<Cell>,
     pub summary: Option<Summary>,
+}
+
+impl FrameAnalysis {
+    /// The game's veteran count, when the status bar was read with confidence.
+    pub fn game_count(&self) -> Option<usize> {
+        self.registered.filter(|r| r.confident()).map(|r| r.count)
+    }
 }
 
 /// A fit below this is a confident match (true scores stay under ~1.3, other scores are
@@ -149,6 +166,7 @@ pub fn analyze_frame(img: &RgbImage, scores: &[Option<i64>], t: &Templates) -> F
         screen: None,
         problem: None,
         scroll: None,
+        registered: None,
         cells: Vec::new(),
         summary: None,
     };
@@ -166,6 +184,10 @@ pub fn analyze_frame(img: &RgbImage, scores: &[Option<i64>], t: &Templates) -> F
         return out;
     }
     let layout = screen.kind.layout();
+    out.registered = read_registered(&gray, screen.kind, &t.bar_glyphs);
+    // The thumb's scale depends on the list's real length: the game's count when the bar
+    // reads clearly, else the dump's (off when the dump is stale).
+    let list_len = out.game_count().unwrap_or(scores.len());
     let readable = (PANEL_TOP + PILL_MARGIN, layout.status_bar_top - PILL_MARGIN);
     let rows = find_pill_rows(&gray, &t.pill, readable);
     if rows.score < 0.4 || rows.score - rows.runner_up < 0.15 {
@@ -173,7 +195,7 @@ pub fn analyze_frame(img: &RgbImage, scores: &[Option<i64>], t: &Templates) -> F
         return out;
     }
     let thumb = find_thumb(img, &layout);
-    let near = thumb.map_or(0.0, |th| th.scroll(&layout, scores.len()));
+    let near = thumb.map_or(0.0, |th| th.scroll(&layout, list_len));
     let offset = snap_scroll(rows.scroll_mod, near);
     out.scroll = Some(Scroll {
         offset,
@@ -183,7 +205,16 @@ pub fn analyze_frame(img: &RgbImage, scores: &[Option<i64>], t: &Templates) -> F
     });
 
     out.cells = read_cells(&gray, &layout, offset, t);
-    let summary = assign(&mut out.cells, scores, screen.order, thumb.is_some(), t);
+    let game_count = out.game_count();
+    let mut summary = assign(
+        &mut out.cells,
+        scores,
+        screen.order,
+        thumb.is_some(),
+        game_count,
+        t,
+    );
+    summary.count_diff = out.game_count().map(|n| n as i64 - scores.len() as i64);
     if summary.read < 3 || summary.confidence() < MIN_CONFIDENCE {
         out.problem = Some(Problem::LowConfidence);
     }
@@ -246,6 +277,7 @@ fn assign(
     scores: &[Option<i64>],
     order: SortOrder,
     have_thumb: bool,
+    game_count: Option<usize>,
     t: &Templates,
 ) -> Summary {
     let m = scores.len();
@@ -286,7 +318,30 @@ fn assign(
         let c0 = &cells[seq[0]];
         (c0.row * COLUMNS as i64 + c0.col as i64) as f32
     });
-    let a = align(seq.len(), m, |k, j| sub_score(fit(k, j), &p), prior, &p);
+    // Does the window show either end of the list? The top when the first cell is list
+    // position 0 (the scroll offset's whole rows are exact there); the bottom when cells past
+    // the end are empty, or the last cell is the game's last by its count.
+    let pos = |c: &Cell| c.row * COLUMNS as i64 + c.col as i64;
+    let ends = Ends {
+        new_at: match order {
+            SortOrder::Desc => NewEnd::Start,
+            SortOrder::Asc => NewEnd::End,
+        },
+        list_start: seq.first().is_some_and(|&i| pos(&cells[i]) == 0),
+        list_end: cells.iter().any(|c| c.pill == PillState::Empty)
+            || seq
+                .last()
+                .zip(game_count)
+                .is_some_and(|(&i, n)| pos(&cells[i]) + 1 == n as i64),
+    };
+    let a = align(
+        seq.len(),
+        m,
+        |k, j| sub_score(fit(k, j), &p),
+        prior,
+        ends,
+        &p,
+    );
 
     let mut summary = Summary {
         read: 0,
@@ -295,10 +350,10 @@ fn assign(
         deleted: a.deleted,
         first_index: a.map.iter().flatten().next().map(|&j| to_dump(j)),
         shift: None,
+        count_diff: None,
     };
-    // Position of each cell in the game's list, per the scrollbar (exact with a current
-    // dump: the thumb's scale depends on the list length).
-    let pos = |c: &Cell| c.row * COLUMNS as i64 + c.col as i64;
+    // `pos`: each cell's position in the game's list, per the scrollbar (exact when the
+    // thumb's scale uses the list's real length).
     for (k, &i) in seq.iter().enumerate() {
         if let Some(j) = a.map[k] {
             cells[i].dump_index = Some(to_dump(j));

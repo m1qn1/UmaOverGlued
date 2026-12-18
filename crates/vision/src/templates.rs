@@ -6,6 +6,7 @@ use std::sync::OnceLock;
 
 use crate::gray::Gray;
 use crate::ocr::GlyphSet;
+use crate::registered::{BAR_CHARS, BAR_TPL_H};
 
 /// Where each UI template is cut from, in veteran-list coordinates: (x, y, w, h). On the
 /// transfer screen the status bar sits `TRANSFER_BAR_DY` higher; the title doesn't move.
@@ -20,6 +21,8 @@ pub struct Templates {
     /// Mean score pill, `PILL_W`×`PILL_TPL_H` (finds the pill rows).
     pub pill: Gray,
     pub glyphs: GlyphSet,
+    /// The status bar's "Registered N/M" font (`BAR_CHARS`).
+    pub bar_glyphs: GlyphSet,
     /// "Veteran Roster" panel title.
     pub title: Gray,
     /// "Date Acquired" sort button label.
@@ -31,9 +34,10 @@ pub struct Templates {
 }
 
 /// File names in a template directory, in `Templates` field order.
-pub const FILES: [&str; 8] = [
+pub const FILES: [&str; 9] = [
     "pill.png",
     "glyphs.png",
+    "bar_glyphs.png",
     "title.png",
     "sort_date.png",
     "order_desc.png",
@@ -48,9 +52,10 @@ macro_rules! bundled_bytes {
     };
 }
 
-static BUNDLED: [&[u8]; 8] = bundled_bytes!(
+static BUNDLED: [&[u8]; 9] = bundled_bytes!(
     "pill.png",
     "glyphs.png",
+    "bar_glyphs.png",
     "title.png",
     "sort_date.png",
     "order_desc.png",
@@ -93,18 +98,20 @@ impl Templates {
         let [
             pill,
             glyphs,
+            bar_glyphs,
             title,
             sort_date,
             order_desc,
             order_asc,
             filters_off,
             filters_on,
-        ]: [Gray; 8] = imgs
+        ]: [Gray; 9] = imgs
             .try_into()
-            .map_err(|_| "expected 8 templates".to_string())?;
+            .map_err(|_| "expected 9 templates".to_string())?;
         Ok(Templates {
             pill,
             glyphs: GlyphSet::from_sheet(&glyphs)?,
+            bar_glyphs: GlyphSet::from_sheet_of(&bar_glyphs, BAR_CHARS, BAR_TPL_H)?,
             title,
             sort_date,
             order_desc,
@@ -120,6 +127,7 @@ impl Templates {
         let imgs = [
             &self.pill,
             &self.glyphs.to_sheet(),
+            &self.bar_glyphs.to_sheet(),
             &self.title,
             &self.sort_date,
             &self.order_desc,

@@ -7,50 +7,62 @@
 //!
 //!   uma_over_glued --dump trained_chara_data.json --filters filters.json [--tt tt.json]
 
+mod inputs;
+mod overlay;
+
 use std::path::PathBuf;
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
-use uma_core::inputs::{load_dump, load_filters, load_targets, load_tt};
-use uma_core::{GameData, TargetContext};
 use uma_platform::CaptureState;
 use uma_platform::gamescope::GamescopeCapture;
-use uma_platform::overlay::GamescopeOverlay;
+use uma_platform::hotkeys::FKey;
 use uma_vision::analyze::{FrameAnalysis, Problem, analyze_frame};
 use uma_vision::gray::to_reference;
 use uma_vision::layout::ROW_PITCH;
 use uma_vision::motion::{PanelSignature, Step, StillDetector};
-use uma_vision::scene::{Mark, OverlayCanvas, Scene, SceneOptions, marks};
+use uma_vision::scene::{DumpHealth, Mark, Scene, SceneOptions};
 use uma_vision::screen::SortOrder;
 use uma_vision::templates::Templates;
 
+use inputs::{Loaded, Paths, Watcher};
+use overlay::Overlay;
+
 const USAGE: &str = "\
 usage: uma_over_glued --dump DUMP [--filters FILE] [--targets FILE] [--tt FILE]
-                      [--fps N] [--debug] [--no-overlay] [--record DIR] [--verbose]
+                      [--fps N] [--debug] [--hide-key KEY] [--debug-key KEY] [--no-hotkeys]
+                      [--max-dump-age DAYS] [--no-overlay] [--record DIR] [--verbose]
 
-  --dump       umadump export (trained_chara_data.json or data.json)
-  --filters    UmaGluer filters (the umagluer.filters JSON); none = every veteran is red
-  --targets    UmaGluer affinity targets (the umagluer.targets JSON)
-  --tt         JSON array of trained_chara_id on the Team Trials team (gray boxes)
-  --fps        frames looked at per second (default 10)
-  --debug      label every cell with its dump index and the score read from it
-  --no-overlay only log what's on screen (phase 3 behaviour)
-  --record     save every analyzed veteran-list frame here as a PNG (for offline checks with
-               `analyze run --debug`, or local/dump_N/frames/live/ for `cargo test`)
-  --verbose    log every frame's motion score (share of changed panel blocks)";
+  --dump          umadump export (trained_chara_data.json or data.json)
+  --filters       UmaGluer filters (the umagluer.filters JSON); none = every veteran is red
+  --targets       UmaGluer affinity targets (the umagluer.targets JSON)
+  --tt            JSON array of trained_chara_id on the Team Trials team (gray boxes)
+                  These four files are watched: a new dump or new filters apply right away.
+  --fps           frames looked at per second (default 10)
+  --debug         label every cell with its dump index and the score read from it
+  --hide-key      hotkey that hides / shows everything the overlay draws (default F8)
+  --debug-key     hotkey that turns the debug labels on / off (default F9)
+                  Keys are F1-F12. The game doesn't receive them while UmaOverGlued runs.
+  --no-hotkeys    grab no keys
+  --max-dump-age  say \"re-dump\" once the dump file is this many days old (default 7, 0 = never)
+  --no-overlay    only log what's on screen (phase 3 behaviour)
+  --record        save every analyzed veteran-list frame here as a PNG (for offline checks with
+                  `analyze run --debug`, or local/dump_N/frames/live/ for `cargo test`)
+  --verbose       log every frame's motion score (share of changed panel blocks)";
 
 /// The list must look the same for this many frames before it's analyzed.
 const SETTLE_FRAMES: u32 = 2;
 /// Wait between attempts to find the game.
-const RETRY: Duration = Duration::from_secs(3);
+pub const RETRY: Duration = Duration::from_secs(3);
+const DAY: Duration = Duration::from_secs(86_400);
 
 struct Args {
-    dump: PathBuf,
-    filters: Option<PathBuf>,
-    targets: Option<PathBuf>,
-    tt: Option<PathBuf>,
+    paths: Paths,
     fps: f32,
     debug: bool,
+    hide_key: Option<FKey>,
+    debug_key: Option<FKey>,
+    max_dump_age_days: u64,
     overlay: bool,
     record: Option<PathBuf>,
     verbose: bool,
@@ -64,6 +76,10 @@ impl Args {
         let mut tt = None;
         let mut fps = 10.0;
         let mut debug = false;
+        let mut hide_key = FKey::new(8);
+        let mut debug_key = FKey::new(9);
+        let mut hotkeys = true;
+        let mut max_dump_age_days = 7;
         let mut overlay = true;
         let mut record = None;
         let mut verbose = false;
@@ -72,6 +88,11 @@ impl Args {
             let mut value = || {
                 it.next()
                     .ok_or_else(|| format!("{arg} needs a value\n\n{USAGE}"))
+            };
+            let key = |v: String| {
+                FKey::parse(&v)
+                    .map(Some)
+                    .ok_or_else(|| format!("{v}: hotkeys are F1-F12"))
             };
             match arg.as_str() {
                 "--dump" => dump = Some(PathBuf::from(value()?)),
@@ -86,6 +107,14 @@ impl Args {
                         .ok_or("--fps takes a number from 0.5 to 60")?
                 }
                 "--debug" => debug = true,
+                "--hide-key" => hide_key = key(value()?)?,
+                "--debug-key" => debug_key = key(value()?)?,
+                "--no-hotkeys" => hotkeys = false,
+                "--max-dump-age" => {
+                    max_dump_age_days = value()?
+                        .parse()
+                        .map_err(|_| "--max-dump-age takes a whole number of days")?
+                }
                 "--no-overlay" => overlay = false,
                 "--record" => record = Some(PathBuf::from(value()?)),
                 "--verbose" => verbose = true,
@@ -93,13 +122,24 @@ impl Args {
                 _ => return Err(format!("unknown argument {arg}\n\n{USAGE}")),
             }
         }
+        if hotkeys && hide_key == debug_key {
+            return Err("--hide-key and --debug-key must differ".into());
+        }
+        if !hotkeys {
+            (hide_key, debug_key) = (None, None);
+        }
         Ok(Self {
-            dump: dump.ok_or_else(|| format!("--dump is required\n\n{USAGE}"))?,
-            filters,
-            targets,
-            tt,
+            paths: Paths {
+                dump: dump.ok_or_else(|| format!("--dump is required\n\n{USAGE}"))?,
+                filters,
+                targets,
+                tt,
+            },
             fps,
             debug,
+            hide_key,
+            debug_key,
+            max_dump_age_days,
             overlay,
             record,
             verbose,
@@ -107,99 +147,17 @@ impl Args {
     }
 }
 
-struct Log {
+pub struct Log {
     start: Instant,
 }
 
 impl Log {
-    fn line(&self, msg: impl AsRef<str>) {
+    pub fn line(&self, msg: impl AsRef<str>) {
         println!(
             "[{:8.3}s] {}",
             self.start.elapsed().as_secs_f32(),
             msg.as_ref()
         );
-    }
-}
-
-/// The overlay window, opened once the game's stream is up and reopened if it fails.
-struct Overlay {
-    window: Option<GamescopeOverlay>,
-    /// When to try opening it again after a failure.
-    retry_at: Instant,
-    last_error: String,
-    /// The scene on the window now, to skip redrawing the same thing.
-    shown: Option<Scene>,
-}
-
-impl Overlay {
-    fn new() -> Self {
-        Self {
-            window: None,
-            retry_at: Instant::now(),
-            last_error: String::new(),
-            shown: None,
-        }
-    }
-
-    /// Opens the window if it isn't open (at most every `RETRY`) and handles its events.
-    fn tend(&mut self, log: &Log) {
-        if self.window.is_none() && Instant::now() >= self.retry_at {
-            match GamescopeOverlay::open() {
-                Ok(w) => {
-                    let (width, height) = w.size();
-                    log.line(format!("overlay on {} ({width}×{height})", w.display()));
-                    self.window = Some(w);
-                    self.last_error.clear();
-                }
-                Err(e) => self.fail(log, format!("can't open the overlay: {e}")),
-            }
-        }
-        if let Some(w) = &mut self.window
-            && let Err(e) = w.poll()
-        {
-            self.fail(log, e);
-        }
-    }
-
-    fn fail(&mut self, log: &Log, e: String) {
-        if e != self.last_error {
-            log.line(&e);
-            self.last_error = e;
-        }
-        self.window = None;
-        self.shown = None;
-        self.retry_at = Instant::now() + RETRY;
-    }
-
-    fn clear(&mut self, log: &Log) {
-        self.shown = None;
-        if let Some(w) = &mut self.window
-            && let Err(e) = w.clear()
-        {
-            self.fail(log, e);
-        }
-    }
-
-    fn show(&mut self, log: &Log, scene: Scene) {
-        if scene.is_empty() {
-            return self.clear(log);
-        }
-        let Some(w) = &mut self.window else { return };
-        if self.shown.as_ref() == Some(&scene) && w.is_shown() {
-            return;
-        }
-        let (width, height) = w.size();
-        if let Err(e) = w.show(OverlayCanvas::render(&scene, width, height)) {
-            return self.fail(log, e);
-        }
-        self.shown = Some(scene);
-    }
-
-    /// Drops the window (the game went away).
-    fn close(&mut self) {
-        self.window = None;
-        self.shown = None;
-        self.retry_at = Instant::now();
     }
 }
 
@@ -213,66 +171,73 @@ fn main() -> ExitCode {
     }
 }
 
-fn run(a: &Args) -> Result<(), String> {
-    let dump = load_dump(&a.dump)?;
-    for s in &dump.skipped {
-        eprintln!("dump: skipped {s}");
+/// The loaded inputs and what's been learned about the dump since it was loaded.
+struct State {
+    inputs: Loaded,
+    health: DumpHealth,
+}
+
+impl State {
+    fn new(inputs: Loaded, a: &Args, log: &Log) -> Self {
+        for s in &inputs.skipped {
+            log.line(format!("dump: skipped {s}"));
+        }
+        log.line(inputs.describe());
+        if !inputs.any_active_filter {
+            log.line("no active filters: every veteran is a transfer candidate");
+        }
+        let mut st = Self {
+            health: DumpHealth::new(inputs.scores.len()),
+            inputs,
+        };
+        st.check_age(a);
+        if let Some(d) = st.health.old_days {
+            log.line(format!("the dump is {d} days old: re-dump soon"));
+        }
+        st
     }
-    let vets = dump.veterans;
-    let filters = a
-        .filters
-        .as_deref()
-        .map(load_filters)
-        .transpose()?
-        .unwrap_or_default();
-    let targets = a
-        .targets
-        .as_deref()
-        .map(load_targets)
-        .transpose()?
-        .unwrap_or_default();
-    let tt =
-        a.tt.as_deref()
-            .map(load_tt)
-            .transpose()?
-            .unwrap_or_default();
-    let ctx = TargetContext {
-        data: GameData::bundled(),
-        targets: &targets,
+
+    /// Updates the "dump is old" warning (the dump ages while the app runs).
+    fn check_age(&mut self, a: &Args) {
+        self.health.old_days = self
+            .inputs
+            .dump_age()
+            .map(|age| age.as_secs() / DAY.as_secs())
+            .filter(|&d| a.max_dump_age_days > 0 && d >= a.max_dump_age_days);
+    }
+}
+
+/// What the hotkeys control.
+struct View {
+    hidden: bool,
+    debug: bool,
+}
+
+fn run(a: &Args) -> Result<(), String> {
+    let log = Log {
+        start: Instant::now(),
     };
-    let marks = marks(&vets, &filters, &ctx, &tt);
-    let scores: Vec<Option<i64>> = vets.iter().map(|v| v.rank_score).collect();
+    let mut state = State::new(Loaded::load(&a.paths)?, a, &log);
+    let mut watcher = Watcher::new(&a.paths);
     if let Some(dir) = &a.record {
         std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
     }
     let templates = Templates::bundled();
-    let log = Log {
-        start: Instant::now(),
-    };
-    log.line(format!(
-        "dump: {} veterans, {} transfer candidates, {} on the TT team",
-        vets.len(),
-        marks.iter().filter(|m| **m == Some(Mark::Transfer)).count(),
-        marks
-            .iter()
-            .filter(|m| **m == Some(Mark::TeamTrials))
-            .count(),
-    ));
-    if !filters.iter().any(|f| f.active) {
-        log.line("no active filters: every veteran is a transfer candidate");
-    }
-    let opts = SceneOptions {
+    let mut view = View {
+        hidden: false,
         debug: a.debug,
-        live: true,
     };
 
     let tick = Duration::from_secs_f32(1.0 / a.fps);
     let mut capture: Option<GamescopeCapture> = None;
-    let mut overlay = Overlay::new();
+    let mut overlay = Overlay::new(a.hide_key.into_iter().chain(a.debug_key).collect());
     let mut last_error = String::new();
     let mut detector = StillDetector::new(SETTLE_FRAMES);
     let mut prev_sig: Option<PanelSignature> = None;
     let mut last_summary = String::new();
+    // The analysis of the still list on screen, to redraw on a hotkey; `None` while moving.
+    let mut on_screen: Option<FrameAnalysis> = None;
+    let mut age_checked = Instant::now();
     let mut streaming = false;
     let mut next = Instant::now();
     loop {
@@ -282,6 +247,31 @@ fn run(a: &Args) -> Result<(), String> {
             std::thread::sleep(next - now);
         }
         next = next.max(now) + tick;
+
+        if watcher.changed(&a.paths) {
+            match Loaded::load(&a.paths) {
+                Ok(inputs) => {
+                    log.line("inputs changed: reloaded");
+                    state = State::new(inputs, a, &log);
+                    // Analyze the list on screen again with the new inputs.
+                    detector.reset();
+                    on_screen = None;
+                    last_summary.clear();
+                    overlay.clear(&log);
+                }
+                Err(e) => log.line(format!("inputs changed, keeping the old ones: {e}")),
+            }
+        }
+        if age_checked.elapsed() >= Duration::from_secs(60) {
+            age_checked = Instant::now();
+            let before = state.health.old_days;
+            state.check_age(a);
+            if state.health.old_days != before
+                && let Some(d) = state.health.old_days
+            {
+                log.line(format!("the dump is {d} days old: re-dump soon"));
+            }
+        }
 
         let Some(cap) = &capture else {
             match GamescopeCapture::start(a.fps * 2.0) {
@@ -306,6 +296,7 @@ fn run(a: &Args) -> Result<(), String> {
                 capture = None;
                 overlay.close();
                 detector.reset();
+                on_screen = None;
                 streaming = false;
                 last_summary.clear();
                 continue;
@@ -317,7 +308,26 @@ fn run(a: &Args) -> Result<(), String> {
             _ => {}
         }
         if a.overlay {
-            overlay.tend(&log);
+            let keys = overlay.tend(&log);
+            for key in &keys {
+                if Some(*key) == a.hide_key {
+                    view.hidden = !view.hidden;
+                    log.line(if view.hidden {
+                        format!("overlay hidden ({key} shows it)")
+                    } else {
+                        "overlay shown".to_string()
+                    });
+                } else if Some(*key) == a.debug_key {
+                    view.debug = !view.debug;
+                    log.line(format!(
+                        "debug labels {}",
+                        if view.debug { "on" } else { "off" }
+                    ));
+                }
+            }
+            if !keys.is_empty() {
+                present(&mut overlay, &log, on_screen.as_ref(), &state, &view);
+            }
         }
         let Some(frame) = cap.latest() else { continue };
         // gamescope only sends frames when the screen changes; the same frame again means
@@ -329,6 +339,7 @@ fn run(a: &Args) -> Result<(), String> {
                     log.line(format!("can't use the frame: {e}"));
                     last_error = e;
                 }
+                on_screen = None;
                 overlay.clear(&log);
                 continue;
             }
@@ -342,6 +353,7 @@ fn run(a: &Args) -> Result<(), String> {
 
         match detector.step(sig.clone()) {
             Step::StartedMoving => {
+                on_screen = None;
                 overlay.clear(&log);
                 log.line("moving (boxes hidden)");
                 last_summary.clear();
@@ -349,23 +361,28 @@ fn run(a: &Args) -> Result<(), String> {
             Step::Wait | Step::Unchanged => {}
             Step::Analyze => {
                 let t0 = Instant::now();
-                let analysis = analyze_frame(&img, &scores, templates);
+                let analysis = analyze_frame(&img, &state.inputs.scores, templates);
                 let ms = t0.elapsed().as_millis();
-                let summary = describe(&analysis, &marks, vets.len());
+                let summary = describe(&analysis, &state.inputs.marks, state.inputs.scores.len());
                 // Same answer as before (e.g. an animation settled): don't repeat it.
                 if summary != last_summary {
                     log.line(format!("{summary} [{ms} ms]"));
                     last_summary = summary;
                 }
+                if let Some(news) = state.health.observe(&analysis) {
+                    log.line(news);
+                }
                 // The list may have started moving while this frame was analyzed: then
                 // the boxes would land on the wrong cells. Leave it to the next tick.
                 if moved_since(cap, frame.seq, &sig) {
+                    on_screen = None;
                     overlay.clear(&log);
                 } else {
-                    overlay.show(&log, Scene::build(&analysis, &marks, &scores, opts));
+                    on_screen = Some(analysis);
+                    present(&mut overlay, &log, on_screen.as_ref(), &state, &view);
                 }
                 if let Some(dir) = &a.record
-                    && is_dated_list(&analysis)
+                    && on_screen.as_ref().is_some_and(is_dated_list)
                 {
                     let path = dir.join(format!("live_{:06}.png", log.start.elapsed().as_millis()));
                     if let Err(e) = img.save(&path) {
@@ -374,6 +391,33 @@ fn run(a: &Args) -> Result<(), String> {
                 }
             }
         }
+    }
+}
+
+/// Draws the scene for the still list on screen, or nothing (moving, or hidden by hotkey).
+fn present(
+    overlay: &mut Overlay,
+    log: &Log,
+    on_screen: Option<&FrameAnalysis>,
+    state: &State,
+    view: &View,
+) {
+    match on_screen {
+        Some(a) if !view.hidden => {
+            let opts = SceneOptions {
+                debug: view.debug,
+                live: true,
+            };
+            let scene = Scene::build(
+                a,
+                &state.inputs.marks,
+                &state.inputs.scores,
+                &state.health,
+                opts,
+            );
+            overlay.show(log, scene);
+        }
+        _ => overlay.clear(log),
     }
 }
 
@@ -407,10 +451,19 @@ fn describe(a: &FrameAnalysis, marks: &[Option<Mark>], dump_len: usize) -> Strin
             ""
         }
     )];
+    if let Some(r) = &a.registered {
+        parts.push(format!(
+            "registered {}/{}{}",
+            r.count,
+            r.capacity,
+            if r.confident() { "" } else { " (unsure)" }
+        ));
+    }
     if let Some(s) = &a.scroll {
         let row = s.offset / ROW_PITCH;
+        let len = a.game_count().unwrap_or(dump_len);
         let thumb = s.thumb.map_or("no thumb".to_string(), |t| {
-            format!("thumb S {:.0}", t.scroll(&screen.kind.layout(), dump_len))
+            format!("thumb S {:.0}", t.scroll(&screen.kind.layout(), len))
         });
         parts.push(format!("S {:.1} (row {row:.2}; {thumb})", s.offset));
     }

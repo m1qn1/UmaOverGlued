@@ -10,6 +10,7 @@ use crate::layout::{
     COLUMNS, PANEL_TOP, PILL_W, SCROLLBAR_X, ScreenKind, THUMB_RGB, TRACK_RGB, pill_x, pill_y,
 };
 use crate::ocr::{GlyphSet, MIN_CONTRAST, PillInk, format_score, learn, pill_ink};
+use crate::registered::{bar_ink, learn_bar};
 use crate::scroll::{PILL_TPL_DY, PILL_TPL_H, find_pill_rows, find_thumb, snap_scroll};
 use crate::templates::{
     FILTERS_RECT, ORDER_RECT, SORT_LABEL_RECT, TITLE_RECT, TRANSFER_BAR_DY, Templates,
@@ -46,6 +47,14 @@ fn cut(img: &RgbImage, (x, y, w, h): (i32, i32, usize, usize), bar: bool) -> Gra
     Gray::from_rgb(img).crop(x, y + dy, w, h)
 }
 
+/// Frames from another session, used only for the status-bar glyphs: the bar reads
+/// `<count>/<capacity>` on all of them. A session whose count shows digits the main one
+/// doesn't (say 145 next to 148) teaches those digits instead of synthesizing them.
+pub struct BarSession<'a> {
+    pub count: usize,
+    pub frames: Vec<&'a RgbImage>,
+}
+
 /// A list frame for the pill and glyph templates.
 pub struct ListFrame<'a> {
     pub name: String,
@@ -57,15 +66,23 @@ pub struct CalibrationReport {
     pub frames_used: usize,
     pub frames_skipped: Vec<String>,
     pub pills: usize,
+    /// Status bars the bar glyphs were learned from.
+    pub bars: usize,
+    /// Bar glyphs no frame showed, made from the pill glyphs.
+    pub synthesized: Vec<char>,
 }
 
 /// `scores` in Date Acquired descending order. `top` is a veteran-list frame scrolled to the
 /// very top (it seeds the pill template); `frames` are list frames sorted descending.
+/// `capacity` is the roster size the status bar shows after the count ("148/260");
+/// `bar_sessions` add status bars with other counts.
 pub fn calibrate(
     ui: &UiFrames,
     top: &RgbImage,
     frames: &[ListFrame],
     scores: &[i64],
+    capacity: usize,
+    bar_sessions: &[BarSession],
 ) -> Result<(Templates, CalibrationReport), String> {
     let mut report = CalibrationReport::default();
     // Seed: the pills of the top frame, where row r is at pill_y(r, 0).
@@ -123,9 +140,27 @@ pub fn calibrate(
     report.pills = samples.len();
     let glyphs: GlyphSet = learn(&samples);
 
+    // The status bar reads "<dump length>/<capacity>" on every frame of the session.
+    let bar_text = format!("{}/{capacity}", scores.len());
+    let mut bars: Vec<_> = located
+        .iter()
+        .filter_map(|(gray, _, kind)| Some((bar_ink(gray, *kind)?, bar_text.clone())))
+        .collect();
+    for session in bar_sessions {
+        let text = format!("{}/{capacity}", session.count);
+        bars.extend(session.frames.iter().filter_map(|img| {
+            let kind = screen_kind_by_scrollbar(img);
+            Some((bar_ink(&Gray::from_rgb(img), kind)?, text.clone()))
+        }));
+    }
+    report.bars = bars.len();
+    let bar = learn_bar(&bars, &glyphs, &[])?;
+    report.synthesized = bar.synthesized;
+
     let templates = Templates {
         pill,
         glyphs,
+        bar_glyphs: bar.glyphs,
         title: cut(ui.date_desc, TITLE_RECT, false),
         sort_date: cut(ui.date_desc, SORT_LABEL_RECT, true),
         order_desc: cut(ui.date_desc, ORDER_RECT, true),

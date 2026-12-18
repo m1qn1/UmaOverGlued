@@ -2,8 +2,8 @@
 //!
 //!   analyze run --dump trained_chara_data.json [--filters filters.json] [--targets t.json]
 //!               [--tt tt.json] [--templates DIR] [--out DIR] [--debug] FRAME|DIR...
-//!   analyze calibrate --dump trained_chara_data.json --top FRAME --asc FRAME
-//!               --filters-on FRAME [--out data/vision] FRAME|DIR...
+//!   analyze calibrate --dump trained_chara_data.json --capacity N --top FRAME --asc FRAME
+//!               --filters-on FRAME [--bar-session DUMP DIR]... [--out data/vision] FRAME|DIR...
 //!   analyze crop --out DIR SCREENSHOT|DIR...
 //!
 //! Frames are the game's client area (1280×720, or another 16:9 size, which is scaled).
@@ -16,10 +16,10 @@ use image::RgbImage;
 use uma_core::inputs::{load_filters, load_targets, load_tt};
 use uma_core::{GameData, TargetContext, Veteran};
 use uma_vision::analyze::{FrameAnalysis, analyze_frame};
-use uma_vision::calibrate::{ListFrame, UiFrames, calibrate};
+use uma_vision::calibrate::{BarSession, ListFrame, UiFrames, calibrate};
 use uma_vision::gray::{Gray, to_reference};
 use uma_vision::layout::{REF_H, REF_W};
-use uma_vision::scene::{Mark, Scene, SceneOptions, marks};
+use uma_vision::scene::{DumpHealth, Mark, Scene, SceneOptions, marks, stale_reasons};
 use uma_vision::screen::SortOrder;
 use uma_vision::templates::{TITLE_RECT, Templates};
 
@@ -27,14 +27,18 @@ const USAGE: &str = "\
 usage:
   analyze run --dump DUMP [--filters FILE] [--targets FILE] [--tt FILE] [--templates DIR]
               [--out DIR] [--debug] FRAME|DIR...
-  analyze calibrate --dump DUMP --top FRAME --asc FRAME --filters-on FRAME [--out DIR]
-              FRAME|DIR...
+  analyze calibrate --dump DUMP --capacity N --top FRAME --asc FRAME --filters-on FRAME
+              [--bar-session DUMP DIR]... [--out DIR] FRAME|DIR...
   analyze crop --out DIR SCREENSHOT|DIR...
 
   DUMP      umadump export (trained_chara_data.json or data.json)
   --filters UmaGluer filters (the umagluer.filters JSON); none = every veteran is red
   --targets UmaGluer affinity targets (the umagluer.targets JSON)
   --tt      JSON array of trained_chara_id on the Team Trials team (gray boxes)
+  --capacity  the roster size shown in the status bar (Registered 148/260 → 260); the
+            count must equal the dump's length on every frame
+  --bar-session  more status-bar samples for the Registered digits: frames (DIR) taken with
+            DUMP, so the bar reads <DUMP's length>/<capacity>; repeatable
   --out     run: where annotated PNGs go (default analyze-out)
             calibrate: where templates go (default data/vision)
             crop: where the 1280×720 client areas go (required)
@@ -68,6 +72,8 @@ struct Args {
     top: Option<PathBuf>,
     asc: Option<PathBuf>,
     filters_on: Option<PathBuf>,
+    capacity: Option<usize>,
+    bar_sessions: Vec<(PathBuf, PathBuf)>,
     debug: bool,
     inputs: Vec<PathBuf>,
 }
@@ -92,6 +98,18 @@ impl Args {
                 "--top" => a.top = Some(value()?),
                 "--asc" => a.asc = Some(value()?),
                 "--filters-on" => a.filters_on = Some(value()?),
+                "--bar-session" => {
+                    let dump = value()?;
+                    a.bar_sessions.push((dump, value()?));
+                }
+                "--capacity" => {
+                    a.capacity = Some(
+                        value()?
+                            .to_str()
+                            .and_then(|s| s.parse().ok())
+                            .ok_or("--capacity takes a number")?,
+                    )
+                }
                 "--debug" => a.debug = true,
                 "-h" | "--help" => return Err(USAGE.to_string()),
                 s if s.starts_with("--") => return Err(format!("unknown option {s}\n\n{USAGE}")),
@@ -211,7 +229,9 @@ fn run(a: &Args) -> Result<(), String> {
             debug: a.debug,
             live: false,
         };
-        Scene::build(&analysis, &marks, &scores, opts).paint(&mut img);
+        // Each screenshot stands alone: only what the frame itself shows about the dump.
+        let health = DumpHealth::new(scores.len());
+        Scene::build(&analysis, &marks, &scores, &health, opts).paint(&mut img);
         let out = out_dir.join(&name);
         img.save(&out)
             .map_err(|e| format!("{}: {e}", out.display()))?;
@@ -240,6 +260,14 @@ fn describe(a: &FrameAnalysis, marks: &[Option<Mark>]) -> String {
     if let Some(s) = &a.scroll {
         parts.push(format!("scroll {:.1}", s.offset));
     }
+    if let Some(r) = &a.registered {
+        parts.push(format!(
+            "registered {}/{}{}",
+            r.count,
+            r.capacity,
+            if r.confident() { "" } else { " (unsure)" }
+        ));
+    }
     if let Some(sum) = &a.summary {
         let first = sum
             .first_index
@@ -251,17 +279,7 @@ fn describe(a: &FrameAnalysis, marks: &[Option<Mark>]) -> String {
             sum.confidence()
         ));
         if sum.stale() {
-            let mut why = Vec::new();
-            if sum.inserted > 0 {
-                why.push(format!("{} cells not in the dump", sum.inserted));
-            }
-            if sum.deleted > 0 {
-                why.push(format!("{} dump veterans missing", sum.deleted));
-            }
-            if let Some(s) = sum.shift.filter(|s| *s != 0) {
-                why.push(format!("list shifted by {s} vs the scrollbar"));
-            }
-            parts.push(format!("STALE DUMP: {}", why.join(", ")));
+            parts.push(format!("STALE DUMP: {}", stale_reasons(sum).join(", ")));
         }
         if a.problem.is_none() {
             let count = |m: Mark| {
@@ -312,7 +330,28 @@ fn run_calibrate(a: &Args) -> Result<(), String> {
         ascending: &asc,
         filters_on: &on,
     };
-    let (templates, report) = calibrate(&ui, &top, &frames, &scores)?;
+    let capacity = a
+        .capacity
+        .ok_or_else(|| format!("calibrate needs --capacity\n\n{USAGE}"))?;
+    let sessions: Vec<(usize, Vec<RgbImage>)> = a
+        .bar_sessions
+        .iter()
+        .map(|(dump, dir)| {
+            let imgs = frame_paths(std::slice::from_ref(dir))?
+                .iter()
+                .map(|p| load_frame(p))
+                .collect::<Result<Vec<_>, _>>()?;
+            Ok((load_dump(dump)?.len(), imgs))
+        })
+        .collect::<Result<_, String>>()?;
+    let bar_sessions: Vec<BarSession> = sessions
+        .iter()
+        .map(|(count, imgs)| BarSession {
+            count: *count,
+            frames: imgs.iter().collect(),
+        })
+        .collect();
+    let (templates, report) = calibrate(&ui, &top, &frames, &scores, capacity, &bar_sessions)?;
     for s in &report.frames_skipped {
         eprintln!("skipped {s}");
     }
@@ -322,11 +361,19 @@ fn run_calibrate(a: &Args) -> Result<(), String> {
         .unwrap_or_else(|| PathBuf::from("data/vision"));
     templates.save(&out)?;
     eprintln!(
-        "learned from {} pills in {} frames; templates in {}",
+        "learned from {} pills and {} status bars in {} frames; templates in {}",
         report.pills,
+        report.bars,
         report.frames_used,
         out.display()
     );
+    if !report.synthesized.is_empty() {
+        let chars: String = report.synthesized.iter().collect();
+        eprintln!(
+            "no frame shows the status-bar glyphs {chars:?}: made from the pill glyphs \
+             (calibrate with frames from a session with other counts to learn them)"
+        );
+    }
     Ok(())
 }
 

@@ -17,8 +17,11 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use image::RgbImage;
-use uma_vision::analyze::{FrameAnalysis, PillState, Problem, analyze_frame};
+use uma_vision::analyze::{FrameAnalysis, MIN_CONFIDENCE, PillState, Problem, analyze_frame};
+use uma_vision::calibrate::screen_kind_by_scrollbar;
+use uma_vision::gray::Gray;
 use uma_vision::layout::{COLUMNS, ROW_PITCH, ROW0_PILL_Y, pill_y};
+use uma_vision::registered::{bar_ink, learn_bar, read_ink, read_registered};
 use uma_vision::screen::SortOrder;
 use uma_vision::scroll::find_thumb;
 use uma_vision::templates::Templates;
@@ -138,15 +141,18 @@ struct Tally {
     stale_frames: usize,
     cells: usize,
     assigned: usize,
+    /// Frames rightly refused: too few of their pills are in the dump to trust a match.
+    refused: usize,
     errors: Vec<String>,
 }
 
 impl Tally {
     fn finish(self, label: &str) -> Self {
         eprintln!(
-            "{label}: {} frames ({} flagged stale), {} cells ({} assigned), {} errors",
+            "{label}: {} frames ({} flagged stale, {} refused), {} cells ({} assigned), {} errors",
             self.frames,
             self.stale_frames,
+            self.refused,
             self.cells,
             self.assigned,
             self.errors.len()
@@ -175,6 +181,30 @@ fn check_lists(
     for (name, img) in list_frames(dir) {
         let a = analyze_frame(&img, dump_scores, Templates::bundled());
         tally.frames += 1;
+        if a.problem == Some(Problem::LowConfidence) {
+            // Refusing is right only when the dump can't describe this screen: fewer than
+            // MIN_CONFIDENCE of the read pills are veterans it has.
+            let wants = truth(&img, &a, game_len);
+            let read: Vec<_> = a
+                .cells
+                .iter()
+                .zip(wants)
+                .filter(|(c, _)| c.pill == PillState::Read)
+                .collect();
+            let in_dump = read.iter().filter(|(_, w)| expect(*w).is_some()).count();
+            if (in_dump as f32) < MIN_CONFIDENCE * read.len() as f32 {
+                tally.refused += 1;
+                if a.summary.unwrap().stale() {
+                    tally.stale_frames += 1;
+                }
+            } else {
+                tally.errors.push(format!(
+                    "{name}: LowConfidence, but {in_dump} of {} read pills are in the dump",
+                    read.len()
+                ));
+            }
+            continue;
+        }
         if let Some(p) = a.problem {
             tally.errors.push(format!("{name}: {p:?}"));
             continue;
@@ -312,4 +342,103 @@ fn other_screens_draw_nothing() {
             assert!(a.cells.is_empty(), "{name}: cells without a usable screen");
         }
     }
+}
+
+/// The status bar's count ("Registered N/M") on every list frame: each `local/dump_N` set's
+/// frames were taken with its dump, so the game's count is the dump's length.
+#[test]
+fn registered_count_every_frame() {
+    let t = Templates::bundled();
+    for dir in dump_dirs() {
+        let len = load_scores(&dir).len();
+        let mut margins = Vec::new();
+        let mut errors = Vec::new();
+        let mut capacities = std::collections::BTreeSet::new();
+        for (name, img) in list_frames(&dir) {
+            let kind = screen_kind_by_scrollbar(&img);
+            match read_registered(&Gray::from_rgb(&img), kind, &t.bar_glyphs) {
+                Some(r) if r.count == len && r.confident() => {
+                    margins.push(r.margin);
+                    capacities.insert(r.capacity);
+                }
+                other => errors.push(format!("{name}: {other:?}, want {len}")),
+            }
+        }
+        let min = margins.iter().copied().fold(f32::INFINITY, f32::min);
+        eprintln!(
+            "{}: {} frames read as {len}, min margin {min:.2}, capacity {capacities:?}",
+            dir.display(),
+            margins.len()
+        );
+        assert!(errors.is_empty(), "{}", errors.join("\n"));
+        assert_eq!(
+            capacities.len(),
+            1,
+            "capacity read differently across frames"
+        );
+    }
+}
+
+/// The digits no calibration frame shows are synthesized from the pill glyphs (none are
+/// now: the six sessions show all of 0–9). The same synthesis, applied to a digit the frames
+/// *do* show (one at a time, as if unseen), must never misread a frame: a confident wrong
+/// count would be harmful, an unsure one only falls back to the dump's length. (Measured on
+/// 801 frames: never wrong; a synthesized 3 is unsure on 43, a synthesized 5 on 162, min
+/// margin 1.69; every other digit always sure, min 4.04.)
+/// Trained like calibration, on every set's status bars (each set's count is its dump's
+/// length).
+#[test]
+fn registered_count_with_synthesized_digits() {
+    let dirs = dump_dirs();
+    if dirs.is_empty() {
+        return;
+    }
+    let t = Templates::bundled();
+    let bar = |img: &RgbImage| bar_ink(&Gray::from_rgb(img), screen_kind_by_scrollbar(img));
+    let mut samples: Vec<(Gray, String)> = Vec::new();
+    for dir in &dirs {
+        let list = list_frames(dir);
+        let kind = screen_kind_by_scrollbar(&list[0].1);
+        let capacity = read_registered(&Gray::from_rgb(&list[0].1), kind, &t.bar_glyphs)
+            .unwrap()
+            .capacity;
+        let text = format!("{}/{capacity}", load_scores(dir).len());
+        samples.extend(
+            list.iter()
+                .filter_map(|(_, img)| Some((bar(img)?, text.clone()))),
+        );
+    }
+    let mut seen: Vec<char> = samples
+        .iter()
+        .flat_map(|(_, text)| text.chars())
+        .filter(char::is_ascii_digit)
+        .collect();
+    seen.sort();
+    seen.dedup();
+    let mut errors = Vec::new();
+    for d in seen {
+        let set = learn_bar(&samples, &t.glyphs, &[d]).unwrap();
+        assert!(set.synthesized.contains(&d));
+        let mut min = f32::INFINITY;
+        let (mut n, mut unsure) = (0, 0);
+        for dir in &dirs {
+            let len = load_scores(dir).len();
+            for (name, img) in list_frames(dir) {
+                let Some(ink) = bar(&img) else {
+                    errors.push(format!("{d} synthesized: {name}: no bar"));
+                    continue;
+                };
+                match read_ink(&ink, &set.glyphs) {
+                    Some(r) if r.count == len => {
+                        min = min.min(r.margin);
+                        unsure += usize::from(!r.confident());
+                    }
+                    other => errors.push(format!("{d} synthesized: {name}: {other:?}, want {len}")),
+                }
+                n += 1;
+            }
+        }
+        eprintln!("'{d}' synthesized: {n} frames, {unsure} unsure, min margin {min:.2}");
+    }
+    assert!(errors.is_empty(), "{}", errors.join("\n"));
 }

@@ -12,6 +12,7 @@ pub mod gray;
 pub mod layout;
 pub mod motion;
 pub mod ocr;
+pub mod registered;
 pub mod scene;
 pub mod screen;
 pub mod scroll;

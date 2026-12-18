@@ -1,6 +1,7 @@
 //! What to draw for an analyzed frame: a box on each veteran to transfer (red) or on the Team
-//! Trials team (gray), a banner when the boxes can't be trusted or the dump is stale, and in
-//! debug mode a label on every cell.
+//! Trials team (gray), a status chip saying how many visible pills match the dump, a banner
+//! when the boxes can't be trusted or the dump is stale or old, and in debug mode a label on
+//! every cell.
 //!
 //! Shapes are in the 1280×720 reference space. `Scene::paint` draws them on any `Canvas`:
 //! a screenshot (the `analyze` CLI) or the live overlay's transparent buffer
@@ -11,8 +12,8 @@ use std::collections::HashSet;
 use image::{RgbImage, RgbaImage};
 use uma_core::{Filter, TargetContext, Veteran, is_hidden};
 
-use crate::analyze::{FrameAnalysis, GOOD_FIT, PillState, Problem};
-use crate::font;
+use crate::analyze::{FrameAnalysis, GOOD_FIT, PillState, Problem, Summary};
+use crate::font::{self, label_width};
 use crate::layout::{REF_H, REF_W, Rect};
 use crate::ocr::format_score;
 
@@ -48,9 +49,106 @@ pub fn marks(
 pub const RED: [u8; 3] = [230, 30, 40];
 pub const GRAY: [u8; 3] = [90, 90, 100];
 const YELLOW: [u8; 3] = [255, 200, 0];
+const GREEN: [u8; 3] = [120, 255, 120];
 const WHITE: [u8; 3] = [255, 255, 255];
-/// Where banners go: just above the list panel.
+/// Where the status line (chip, then banner) goes: just above the list panel, left of the
+/// veteran list's "Batch Favorite" button (x 515).
 const BANNER_AT: (i32, i32) = (175, 36);
+/// Gap between the chip and the banner.
+const CHIP_GAP: i32 = 6;
+
+/// What's known about the dump beyond a single frame. The app keeps one across frames; for
+/// a lone screenshot, [`DumpHealth::new`] knows nothing more than the frame.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DumpHealth {
+    /// Veterans in the dump.
+    pub dump_len: usize,
+    /// Some frame showed the dump doesn't match the game. Stays set until a new dump is
+    /// loaded (a new `DumpHealth`): a frame that happens to match doesn't make the dump
+    /// current again.
+    pub stale: bool,
+    /// The game's count from the last status bar read with confidence.
+    pub game_count: Option<usize>,
+    /// The dump's age in days, set when it's past the warning age.
+    pub old_days: Option<u64>,
+}
+
+impl DumpHealth {
+    pub fn new(dump_len: usize) -> Self {
+        Self {
+            dump_len,
+            stale: false,
+            game_count: None,
+            old_days: None,
+        }
+    }
+
+    /// Takes in what a frame shows. Returns a description when the dump turned out stale, or
+    /// the game's count changed, for the log.
+    pub fn observe(&mut self, a: &FrameAnalysis) -> Option<String> {
+        let mut news = None;
+        if let Some(n) = a.game_count()
+            && self.game_count != Some(n)
+        {
+            self.game_count = Some(n);
+            if n != self.dump_len {
+                news = Some(format!(
+                    "the game has {n} veterans, the dump {} ({:+})",
+                    self.dump_len,
+                    n as i64 - self.dump_len as i64
+                ));
+            }
+        }
+        if a.problem.is_none()
+            && let Some(sum) = &a.summary
+            && sum.stale()
+            && !self.stale
+        {
+            self.stale = true;
+            let why = stale_reasons(sum).join(", ");
+            news = Some(match news {
+                Some(n) => format!("dump is stale: {n}; {why}"),
+                None => format!("dump is stale: {why}"),
+            });
+        }
+        news
+    }
+
+    /// The banner when the boxes are fine but the dump should be redone.
+    fn banner(&self, frame: &Summary) -> Option<String> {
+        if self.stale || frame.stale() {
+            let game = frame
+                .count_diff
+                .map(|d| (self.dump_len as i64 + d) as usize)
+                .or(self.game_count)
+                .filter(|&g| g != self.dump_len);
+            return Some(match game {
+                Some(g) => format!("RE-DUMP: GAME {g}, DUMP {}", self.dump_len),
+                None => "RE-DUMP: DUMP IS STALE".to_string(),
+            });
+        }
+        self.old_days
+            .map(|d| format!("RE-DUMP: DUMP IS {d} DAYS OLD"))
+    }
+}
+
+/// Why a frame's summary says the dump is stale, for logs.
+pub fn stale_reasons(sum: &Summary) -> Vec<String> {
+    let mut why = Vec::new();
+    if let Some(d) = sum.count_diff.filter(|d| *d != 0) {
+        why.push(format!("{d:+} veterans by the status bar"));
+    }
+    if sum.inserted > 0 {
+        why.push(format!("{} cells not in the dump", sum.inserted));
+    }
+    if sum.deleted > 0 {
+        why.push(format!("{} dump veterans missing", sum.deleted));
+    }
+    if let Some(s) = sum.shift.filter(|s| *s != 0) {
+        why.push(format!("list shifted by {s} vs the scrollbar"));
+    }
+    why
+}
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Shape {
@@ -95,6 +193,7 @@ impl Scene {
         a: &FrameAnalysis,
         marks: &[Option<Mark>],
         scores: &[Option<i64>],
+        health: &DumpHealth,
         opts: SceneOptions,
     ) -> Scene {
         let mut shapes = Vec::new();
@@ -129,19 +228,31 @@ impl Scene {
         let banner = match (a.problem, &a.summary) {
             (Some(p), _) if quiet(p) => None,
             (Some(p), _) => Some((p.message().to_uppercase(), RED)),
-            (None, Some(s)) if s.stale() => {
-                Some(("DUMP IS STALE: RE-DUMP SOON".to_string(), YELLOW))
-            }
+            (None, Some(s)) => health.banner(s).map(|b| (b, YELLOW)),
             _ => None,
         };
-        if let Some((text, color)) = banner {
+        // The chip: how many of the visible pills fit the veteran they were matched to.
+        // Shown whenever the cells were matched against the dump.
+        let chip = a.summary.as_ref().and_then(|s| {
+            let color = match a.problem {
+                None if banner.is_some() => YELLOW,
+                None => GREEN,
+                Some(Problem::LowConfidence) => RED,
+                Some(_) => return None,
+            };
+            Some((format!("MATCH {}/{}", s.good, s.read), color))
+        });
+        let mut x = BANNER_AT.0;
+        for (text, color) in chip.into_iter().chain(banner) {
+            let w = label_width(&text, 2);
             shapes.push(Shape::Label {
-                x: BANNER_AT.0,
+                x,
                 y: BANNER_AT.1,
                 text,
                 color,
                 scale: 2,
             });
+            x += w + CHIP_GAP;
         }
         if opts.debug {
             debug_shapes(&mut shapes, a, scores);
@@ -314,6 +425,94 @@ impl Canvas for OverlayCanvas {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::analyze::Summary;
+    use crate::registered::Registered;
+
+    fn frame(problem: Option<Problem>, inserted: usize, game: Option<usize>) -> FrameAnalysis {
+        FrameAnalysis {
+            screen: None,
+            problem,
+            scroll: None,
+            registered: game.map(|count| Registered {
+                count,
+                capacity: 260,
+                margin: 9.0,
+            }),
+            cells: Vec::new(),
+            summary: Some(Summary {
+                read: 25,
+                good: 24,
+                inserted,
+                deleted: 0,
+                first_index: Some(0),
+                shift: Some(0),
+                count_diff: game.map(|g| g as i64 - 148),
+            }),
+        }
+    }
+
+    /// The status line's labels: (text, colour).
+    fn status(a: &FrameAnalysis, h: &DumpHealth) -> Vec<(String, [u8; 3])> {
+        Scene::build(a, &[], &[], h, SceneOptions::default())
+            .shapes
+            .into_iter()
+            .filter_map(|s| match s {
+                Shape::Label { text, color, .. } => Some((text, color)),
+                _ => None,
+            })
+            .collect()
+    }
+
+    #[test]
+    fn chip_says_how_many_pills_match() {
+        let h = DumpHealth::new(148);
+        assert_eq!(
+            status(&frame(None, 0, Some(148)), &h),
+            vec![("MATCH 24/25".to_string(), GREEN)]
+        );
+        let low = frame(Some(Problem::LowConfidence), 0, None);
+        assert_eq!(status(&low, &h)[0], ("MATCH 24/25".to_string(), RED));
+        // No chip without matched cells to report on.
+        let mut wrong_sort = frame(Some(Problem::NotSortedByDate), 0, None);
+        wrong_sort.summary = None;
+        assert_eq!(status(&wrong_sort, &h).len(), 1);
+    }
+
+    #[test]
+    fn stale_stays_until_a_new_dump() {
+        let mut h = DumpHealth::new(148);
+        assert_eq!(h.observe(&frame(None, 0, Some(148))), None);
+        let news = h.observe(&frame(None, 2, Some(150))).unwrap();
+        assert!(news.contains("150") && news.contains("+2"), "{news}");
+        // A later frame that matches doesn't clear it, and the count is remembered.
+        assert_eq!(h.observe(&frame(None, 0, None)), None);
+        assert_eq!(
+            status(&frame(None, 0, None), &h),
+            vec![
+                ("MATCH 24/25".to_string(), YELLOW),
+                ("RE-DUMP: GAME 150, DUMP 148".to_string(), YELLOW)
+            ]
+        );
+        // Problems on screen don't count as evidence.
+        let mut h = DumpHealth::new(148);
+        h.observe(&frame(Some(Problem::LowConfidence), 3, None));
+        assert!(!h.stale);
+    }
+
+    #[test]
+    fn old_dump_warns_only_when_nothing_else_does() {
+        let mut h = DumpHealth::new(148);
+        h.old_days = Some(9);
+        assert_eq!(
+            status(&frame(None, 0, Some(148)), &h)[1].0,
+            "RE-DUMP: DUMP IS 9 DAYS OLD"
+        );
+        h.stale = true;
+        assert_eq!(
+            status(&frame(None, 0, None), &h)[1].0,
+            "RE-DUMP: DUMP IS STALE"
+        );
+    }
 
     #[test]
     fn overlay_canvas_is_premultiplied_over() {

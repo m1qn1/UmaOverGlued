@@ -75,7 +75,12 @@ pub struct GlyphSet {
 }
 
 impl GlyphSet {
-    fn index(&self, ch: char) -> Option<usize> {
+    /// Height of the glyphs (all the same).
+    pub fn height(&self) -> usize {
+        self.glyphs.first().map_or(0, |g| g.img.h)
+    }
+
+    pub(crate) fn index(&self, ch: char) -> Option<usize> {
         self.glyphs.iter().position(|g| g.ch == ch)
     }
 
@@ -83,12 +88,12 @@ impl GlyphSet {
     /// row) so widths survive a round trip through a PNG.
     pub fn to_sheet(&self) -> Gray {
         let w: usize = self.glyphs.iter().map(|g| g.img.w + 1).sum();
-        let mut sheet = Gray::new(w, TPL_H);
+        let mut sheet = Gray::new(w, self.height());
         let mut x = 0;
         for g in &self.glyphs {
             sheet.set(x, 0, 255.0);
             x += 1;
-            for gy in 0..TPL_H {
+            for gy in 0..g.img.h {
                 for gx in 0..g.img.w {
                     sheet.set(x + gx, gy, g.img.data[gy * g.img.w + gx] * 254.0);
                 }
@@ -98,28 +103,31 @@ impl GlyphSet {
         sheet
     }
 
+    /// The pill glyphs (`CHARS`, `TPL_H` tall) from a sheet made by [`Self::to_sheet`].
     pub fn from_sheet(sheet: &Gray) -> Result<Self, String> {
-        if sheet.h != TPL_H {
-            return Err(format!(
-                "glyph sheet is {} px tall, expected {TPL_H}",
-                sheet.h
-            ));
+        Self::from_sheet_of(sheet, CHARS, TPL_H)
+    }
+
+    /// Glyphs for `chars`, `h` px tall, from a sheet made by [`Self::to_sheet`].
+    pub fn from_sheet_of(sheet: &Gray, chars: &str, h: usize) -> Result<Self, String> {
+        if sheet.h != h {
+            return Err(format!("glyph sheet is {} px tall, expected {h}", sheet.h));
         }
         let starts: Vec<usize> = (0..sheet.w).filter(|&x| sheet.data[x] >= 254.5).collect();
-        if starts.len() != CHARS.chars().count() {
+        if starts.len() != chars.chars().count() {
             return Err(format!(
                 "glyph sheet has {} glyphs, expected {}",
                 starts.len(),
-                CHARS.chars().count()
+                chars.chars().count()
             ));
         }
-        let glyphs = CHARS
+        let glyphs = chars
             .chars()
             .zip(&starts)
             .enumerate()
             .map(|(i, (ch, &s))| {
                 let end = starts.get(i + 1).copied().unwrap_or(sheet.w);
-                let mut img = sheet.crop(s as i32 + 1, 0, end - s - 1, TPL_H);
+                let mut img = sheet.crop(s as i32 + 1, 0, end - s - 1, h);
                 for v in &mut img.data {
                     *v /= 254.0;
                 }
@@ -130,17 +138,15 @@ impl GlyphSet {
     }
 }
 
-/// Squared ink of column `x`, rows `v..v + TPL_H`.
-fn column_energy(ink: &Gray, v: usize, x: usize) -> f32 {
-    (v..v + TPL_H)
-        .map(|y| ink.data[y * ink.w + x].powi(2))
-        .sum()
+/// Squared ink of column `x`, rows `v..v + h`.
+fn column_energy(ink: &Gray, v: usize, h: usize, x: usize) -> f32 {
+    (v..v + h).map(|y| ink.data[y * ink.w + x].powi(2)).sum()
 }
 
 /// Squared error of glyph `g` with its left edge at `x`.
 fn glyph_cost(ink: &Gray, v: usize, g: &Gray, x: usize) -> f32 {
     let mut sum = 0.0;
-    for gy in 0..TPL_H {
+    for gy in 0..g.h {
         let row = (v + gy) * ink.w;
         for gx in 0..g.w {
             let d = ink.data[row + x + gx] - g.data[gy * g.w + gx];
@@ -198,7 +204,7 @@ pub fn decode(ink: &Gray, set: &GlyphSet) -> Decoded {
                     }
                 })
                 .collect();
-            (0..V_OFFSETS).map(move |v| decode_at(ink, set, v, &slots))
+            (0..V_OFFSETS).map(move |v| decode_direct(ink, set, v, TEXT_X, &slots))
         })
         .min_by(|a, b| a.cost.total_cmp(&b.cost))
         .unwrap()
@@ -211,17 +217,105 @@ pub fn forced(ink: &Gray, set: &GlyphSet, text: &str) -> Option<Decoded> {
         .map(|c| set.index(c).map(|i| vec![i]))
         .collect::<Option<_>>()?;
     (0..V_OFFSETS)
-        .map(|v| decode_at(ink, set, v, &slots))
+        .map(|v| decode_direct(ink, set, v, TEXT_X, &slots))
         .min_by(|a, b| a.cost.total_cmp(&b.cost))
 }
 
-/// The dynamic program at vertical offset `v`: glyph `k` is one of `slots[k]`, with blank
-/// columns anywhere between (state = glyphs placed so far).
-fn decode_at(ink: &Gray, set: &GlyphSet, v: usize, slots: &[Vec<usize>]) -> Decoded {
+/// Glyph and blank costs of one ink map at one vertical offset, computed once, for running
+/// the dynamic program many times on the same ink (one run per candidate text).
+pub(crate) struct CostTable {
+    v: usize,
+    text_x: (usize, usize),
+    /// `blank[i]`: energy of column `text_x.0 + i`.
+    blank: Vec<f32>,
+    /// `glyph[g][i]`: cost of glyph `g` with its left edge at `text_x.0 + i` (where it fits).
+    glyph: Vec<Vec<f32>>,
+}
+
+impl CostTable {
+    pub(crate) fn new(ink: &Gray, set: &GlyphSet, v: usize, text_x: (usize, usize)) -> Self {
+        let h = set.height();
+        let cols = text_x.1 - text_x.0 + 1;
+        Self {
+            v,
+            text_x,
+            blank: (0..cols)
+                .map(|i| column_energy(ink, v, h, text_x.0 + i))
+                .collect(),
+            glyph: set
+                .glyphs
+                .iter()
+                .map(|g| {
+                    (0..cols)
+                        .map(|i| {
+                            if i + g.img.w <= cols {
+                                glyph_cost(ink, v, &g.img, text_x.0 + i)
+                            } else {
+                                f32::INFINITY
+                            }
+                        })
+                        .collect()
+                })
+                .collect(),
+        }
+    }
+
+    /// Every vertical placement of `set`'s glyphs in `ink`.
+    pub(crate) fn all(ink: &Gray, set: &GlyphSet, text_x: (usize, usize)) -> Vec<Self> {
+        (0..=ink.h - set.height())
+            .map(|v| Self::new(ink, set, v, text_x))
+            .collect()
+    }
+
+    /// The best reading where glyph `k` is one of `slots[k]` (indices into `set`).
+    pub(crate) fn decode(&self, set: &GlyphSet, slots: &[Vec<usize>]) -> Decoded {
+        let x0 = self.text_x.0;
+        decode_at(
+            set,
+            self.v,
+            self.text_x,
+            slots,
+            |x| self.blank[x - x0],
+            |g, x| self.glyph[g][x - x0],
+        )
+    }
+}
+
+/// The dynamic program at vertical offset `v`, computing costs as it goes (cheapest for a
+/// single run).
+fn decode_direct(
+    ink: &Gray,
+    set: &GlyphSet,
+    v: usize,
+    text_x: (usize, usize),
+    slots: &[Vec<usize>],
+) -> Decoded {
+    let h = set.height();
+    decode_at(
+        set,
+        v,
+        text_x,
+        slots,
+        |x| column_energy(ink, v, h, x),
+        |g, x| glyph_cost(ink, v, &set.glyphs[g].img, x),
+    )
+}
+
+/// The dynamic program over columns `text_x` (inclusive): glyph `k` is one of `slots[k]`,
+/// with blank columns anywhere between (state = glyphs placed so far). `blank(x)` is the
+/// cost of leaving column `x` blank, `glyph(g, x)` of glyph `g` with its left edge at `x`.
+fn decode_at(
+    set: &GlyphSet,
+    v: usize,
+    text_x: (usize, usize),
+    slots: &[Vec<usize>],
+    blank: impl Fn(usize) -> f32,
+    glyph: impl Fn(usize, usize) -> f32,
+) -> Decoded {
     const INF: f32 = f32::INFINITY;
     const BLANK: usize = usize::MAX;
-    let x0 = TEXT_X.0;
-    let n = TEXT_X.1 - TEXT_X.0 + 2; // positions x0..=TEXT_X.1 + 1
+    let x0 = text_x.0;
+    let n = text_x.1 - text_x.0 + 2; // positions x0..=text_x.1 + 1
     let states = slots.len() + 1;
     // cost[k][i]: best cost of explaining columns x0..x0+i with k glyphs placed.
     let mut cost = vec![vec![INF; n]; states];
@@ -230,7 +324,7 @@ fn decode_at(ink: &Gray, set: &GlyphSet, v: usize, slots: &[Vec<usize>]) -> Deco
     cost[0][0] = 0.0;
     for i in 1..n {
         let x = x0 + i;
-        let blank = column_energy(ink, v, x - 1);
+        let blank = blank(x - 1);
         for k in 0..states {
             let mut best = (cost[k][i - 1] + blank, (k, i - 1, BLANK));
             let mut consider = |pk: usize, g: usize| {
@@ -238,7 +332,7 @@ fn decode_at(ink: &Gray, set: &GlyphSet, v: usize, slots: &[Vec<usize>]) -> Deco
                 if i < w || cost[pk][i - w] == INF {
                     return;
                 }
-                let c = cost[pk][i - w] + glyph_cost(ink, v, &set.glyphs[g].img, x - w);
+                let c = cost[pk][i - w] + glyph(g, x - w);
                 if c < best.0 {
                     best = (c, (pk, i - w, g));
                 }

@@ -10,3 +10,7 @@ image.workspace = true
 [target.'cfg(target_os = "linux")'.dependencies]
 pipewire = "0.10"
 x11rb = { version = "0.13", features = ["shape"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+# examples/hotkey_probe.rs fakes a key press to check the grab.
+x11rb = { version = "0.13", features = ["shape", "xtest"] }
