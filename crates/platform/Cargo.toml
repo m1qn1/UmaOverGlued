@@ -3,6 +3,8 @@ name = "uma_platform"
 description = "Game capture and the overlay window, for each platform."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+repository.workspace = true
 
 [dependencies]
 image.workspace = true

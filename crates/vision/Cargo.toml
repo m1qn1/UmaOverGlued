@@ -3,6 +3,8 @@ name = "uma_vision"
 description = "Reads the game's veteran list from a frame: screen, scroll position, cell scores, alignment with the dump."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+repository.workspace = true
 
 [dependencies]
 image.workspace = true

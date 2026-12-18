@@ -1,5 +1,6 @@
 # Every push to the `release` branch builds UmaOverGlued.exe (Windows) and
-# UmaOverGlued-x86_64.AppImage (Linux) and publishes them as a GitHub release, marked latest.
+# UmaOverGlued-x86_64.AppImage (Linux) and publishes them, with THIRD-PARTY-NOTICES.html
+# (the dependencies' licenses), as a GitHub release marked latest.
 # The download page links to releases/latest, so it never needs updating.
 name: Release
 
@@ -84,6 +85,15 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+      # The licenses of everything in the binaries (their notices must ship with them).
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about@0.9
+      - name: Third-party notices
+        run: |
+          cargo about generate --locked -m crates/app/Cargo.toml \
+            -c packaging/notices/about.toml packaging/notices/about.hbs \
+            -o dist/THIRD-PARTY-NOTICES.html
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}

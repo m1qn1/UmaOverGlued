@@ -5,6 +5,8 @@ members = ["crates/core", "crates/vision", "crates/platform", "crates/app", "too
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
+repository = "https://github.com/m1qn1/UmaOverGlued"
 
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }

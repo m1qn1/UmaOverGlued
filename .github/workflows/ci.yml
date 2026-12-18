@@ -27,6 +27,14 @@ jobs:
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       # Tests on private data (local/) skip themselves.
       - run: cargo test --workspace --locked
+      # Fails when a new dependency has a license not accepted in packaging/notices/about.toml.
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about@0.9
+      - name: Third-party notices generate
+        run: |
+          cargo about generate --locked --fail -m crates/app/Cargo.toml \
+            -c packaging/notices/about.toml packaging/notices/about.hbs -o /dev/null
 
   windows:
     runs-on: windows-latest

@@ -19,6 +19,7 @@ Thumbs.db
 # fixtures under tests/fixtures.
 /local/
 trained_chara_data.json
+data.json
 veteran.json
 !tests/fixtures/**
 

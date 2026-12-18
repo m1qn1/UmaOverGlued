@@ -3,6 +3,8 @@ name = "analyze"
 description = "Offline vision: screenshot + umadump + filters -> annotated screenshot."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+repository.workspace = true
 
 [dependencies]
 image.workspace = true
