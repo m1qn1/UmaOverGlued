@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UmaOverGlued</title>
+<meta name="description" content="An overlay for Umamusume: Pretty Derby that marks the veterans to transfer, using your UmaGluer filters.">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1d2433;
+    --muted: #5b6577;
+    --line: #dde3ec;
+    --accent: #2f7fd6;
+    --accent-text: #ffffff;
+    --red: #d8333f;
+    --code: #eef2f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11151c;
+      --card: #1a202a;
+      --text: #e6eaf1;
+      --muted: #9aa4b5;
+      --line: #2a3240;
+      --accent: #5aa2ee;
+      --accent-text: #0b1220;
+      --red: #f0606a;
+      --code: #232b37;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header { display: flex; gap: 18px; align-items: center; }
+  header img { width: 76px; height: 76px; flex: none; }
+  h1 { margin: 0; font-size: 2rem; }
+  .tagline { margin: 4px 0 0; color: var(--muted); }
+  h2 { font-size: 1.2rem; margin: 36px 0 10px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 28px;
+  }
+  .downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .downloads { grid-template-columns: 1fr; } }
+  a.dl {
+    display: block;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+  }
+  a.dl strong { display: block; font-size: 1.05rem; }
+  a.dl span { color: var(--muted); font-size: 0.9rem; }
+  a.dl.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  a.dl.primary span { color: var(--accent-text); opacity: 0.85; }
+  .release { margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; }
+  ol, ul { padding-left: 1.3em; }
+  li { margin: 6px 0; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 0.92em; overflow-wrap: anywhere; }
+  .note { color: var(--muted); font-size: 0.95rem; }
+  .red { color: var(--red); font-weight: 600; }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <div>
+      <h1>UmaOverGlued</h1>
+      <p class="tagline">Marks the veterans to transfer, right in <em>Umamusume: Pretty Derby</em>'s veteran list.</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="downloads">
+      <a class="dl" id="dl-windows" href="https://github.com/__REPO__/releases/latest/download/UmaOverGlued.exe">
+        <strong>Windows</strong><span>UmaOverGlued.exe · Windows 10 1903 or newer</span>
+      </a>
+      <a class="dl" id="dl-linux" href="https://github.com/__REPO__/releases/latest/download/UmaOverGlued-x86_64.AppImage">
+        <strong>Linux</strong><span>AppImage · the game must run under gamescope</span>
+      </a>
+    </div>
+    <p class="release" id="release">Latest release on <a href="https://github.com/__REPO__/releases/latest">GitHub</a>.</p>
+  </section>
+
+  <h2>What it does</h2>
+  <p>
+    Open the veteran list in the game and UmaOverGlued paints a <span class="red">red box</span> over every
+    veteran that passes none of your <a href="https://github.com/m1qn1/UmaGluer">UmaGluer</a> filters, and a gray one
+    over your Team Trials team. The boxes vanish while you scroll and come back when the list is still.
+    It works on the veteran list and on the transfer screen.
+  </p>
+
+  <h2>Setup</h2>
+  <ol>
+    <li>Export your veterans with umadump (<code>trained_chara_data.json</code> or <code>data.json</code>).</li>
+    <li>Start UmaOverGlued and click <strong>Import umadump…</strong> (or drop the file on its window).
+      The file is watched: after the next umadump run the boxes follow.</li>
+    <li>Bring your filters over from UmaGluer: in UmaGluer, open the browser console (F12), run
+      <code>copy(localStorage['umagluer.filters'])</code> and paste it under <strong>Paste from UmaGluer</strong>.
+      Do the same with <code>umagluer.targets</code> for affinity filters.</li>
+    <li>Optionally tick your Team Trials veterans in the <strong>Team Trials</strong> tab.</li>
+    <li>In the game, open the veteran list sorted by <strong>Date Acquired</strong>, with the list's filters off.</li>
+  </ol>
+  <p class="note">
+    <strong>F8</strong> shows / hides the boxes, <strong>F9</strong> shows debug labels (both can be changed).
+    When the game has veterans the dump doesn't, the overlay says <em>re-dump</em> instead of guessing.
+  </p>
+
+  <h2>Requirements</h2>
+  <ul>
+    <li><strong>Windows:</strong> run the game windowed at 1280×720 (an overlay can't draw over exclusive
+      fullscreen). In Steam: right-click the game → <em>Properties</em> → <em>Launch Options</em>:
+      <code>-screen-fullscreen 0 -screen-width 1280 -screen-height 720</code>.
+      The first start may show a SmartScreen warning, since the program isn't signed:
+      <em>More info → Run anyway</em>.</li>
+    <li><strong>Linux (Steam / Proton):</strong> start the game under gamescope, for example with the launch
+      options <code>gamescope -W 1280 -H 720 -- %command%</code>. Make the AppImage executable
+      (<code>chmod +x</code>) and run it.</li>
+    <li>1280×720 is the tested game resolution; other 16:9 sizes are scaled and should work.</li>
+  </ul>
+
+  <h2>Safe to use</h2>
+  <p>
+    UmaOverGlued only reads the game's pixels and draws a click-through window on top. It never touches the
+    game's memory, files or input. Your dump and filters stay on your computer.
+  </p>
+
+  <footer>
+    Not affiliated with Cygames. Source and issues on <a href="https://github.com/__REPO__">GitHub</a>.
+  </footer>
+</main>
+<script>
+  // Highlight the download for this system, and show the latest release's version.
+  (function () {
+    var ua = navigator.userAgent || "";
+    var id = /Linux|X11/.test(ua) && !/Android/.test(ua) ? "dl-linux" : "dl-windows";
+    document.getElementById(id).classList.add("primary");
+    fetch("https://api.github.com/repos/__REPO__/releases/latest")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel || !rel.tag_name) return;
+        var date = (rel.published_at || "").slice(0, 10);
+        var el = document.getElementById("release");
+        el.textContent = "";
+        var link = document.createElement("a");
+        link.href = rel.html_url;
+        link.textContent = rel.name || rel.tag_name;
+        el.append("Latest: ", link, date ? " · " + date : "");
+      })
+      .catch(function () {});
+  })();
+</script>
+</body>
+</html>

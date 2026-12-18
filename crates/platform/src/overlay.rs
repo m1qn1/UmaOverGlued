@@ -164,6 +164,11 @@ impl GamescopeOverlay {
         })
     }
 
+    /// Where the overlay is, for the log.
+    pub fn describe(&self) -> String {
+        format!("gamescope's Xwayland {}", self.display)
+    }
+
     /// The X display the overlay is on.
     pub fn display(&self) -> &str {
         &self.display

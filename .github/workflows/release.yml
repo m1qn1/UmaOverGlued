@@ -1,0 +1,103 @@
+# Every push to the `release` branch builds UmaOverGlued.exe (Windows) and
+# UmaOverGlued-x86_64.AppImage (Linux) and publishes them as a GitHub release, marked latest.
+# The download page links to releases/latest, so it never needs updating.
+name: Release
+
+on:
+  push:
+    branches: [release]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  # Shown in the app's window ("v0.1.0 (build 12)").
+  UOG_BUILD: ${{ github.run_number }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      # No dependency on the Visual C++ runtime being installed.
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --workspace --locked
+      # ci.yml requires Windows.Graphics.Capture on the runner; a release isn't held up by it.
+      - name: Live tests of the Windows backend
+        run: cargo test -p uma_platform --test windows_live --locked -- --ignored --test-threads=1 --nocapture
+      - run: cargo build --release --locked -p uma_over_glued
+      - name: The window opens (the runner has no GPU)
+        shell: bash
+        run: |
+          timeout 180 ./target/release/uma_over_glued.exe --smoke --settings "$RUNNER_TEMP/settings.json"
+          grep "smoke test: drew" "$(cygpath "$APPDATA")/UmaOverGlued/data/uma_over_glued.log"
+      - shell: bash
+        run: mkdir dist && cp target/release/uma_over_glued.exe dist/UmaOverGlued.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/UmaOverGlued.exe
+          if-no-files-found: error
+
+  linux:
+    # The AppImage runs on this glibc (2.39) or newer. 22.04's PipeWire is too old for the
+    # pipewire crate.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: System libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpipewire-0.3-dev libclang-dev clang \
+            xvfb libgl1-mesa-dri libegl1 libxkbcommon-x11-0 libxcursor1 libxrandr2 libxi6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --workspace --locked
+      - run: packaging/appimage.sh dist
+      - name: The AppImage starts and opens its window
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+        run: |
+          timeout 180 xvfb-run -a dist/UmaOverGlued-x86_64.AppImage --smoke --settings "$RUNNER_TEMP/settings.json" | tee smoke.log
+          grep -q "smoke test" smoke.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: dist/UmaOverGlued-x86_64.AppImage
+          if-no-files-found: error
+
+  publish:
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          tag="v${version}-build.${{ github.run_number }}"
+          ls -l dist
+          if gh release view "$tag" >/dev/null 2>&1; then
+            # A re-run of the same build: replace the files.
+            gh release upload "$tag" dist/* --clobber
+          else
+            gh release create "$tag" dist/* \
+              --target "$GITHUB_SHA" \
+              --title "UmaOverGlued $version (build ${{ github.run_number }})" \
+              --generate-notes \
+              --latest
+          fi

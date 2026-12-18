@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=UmaOverGlued
+Comment=Marks the veterans to transfer in Umamusume's veteran list
+Exec=uma_over_glued %f
+Icon=umaoverglued
+Categories=Game;Utility;
+Terminal=false
+StartupWMClass=umaoverglued

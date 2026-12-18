@@ -1,0 +1,50 @@
+# Checks every push to main and every pull request: format, lints and tests on Linux, and
+# on a Windows runner also the live tests of the Windows backend (a fake game window:
+# capture, the overlay's pixels on screen, clicks through it, hotkeys).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: System libraries
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpipewire-0.3-dev libclang-dev clang
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      # Tests on private data (local/) skip themselves.
+      - run: cargo test --workspace --locked
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - name: Live tests of the Windows backend
+        env:
+          UOG_REQUIRE_WGC: "1"
+        run: cargo test -p uma_platform --test windows_live --locked -- --ignored --test-threads=1 --nocapture
+      - name: The window opens (the runner has no GPU)
+        shell: bash
+        run: |
+          cargo build --locked -p uma_over_glued
+          timeout 180 ./target/debug/uma_over_glued.exe --smoke --settings "$RUNNER_TEMP/settings.json"
+          grep "smoke test: drew" "$(cygpath "$APPDATA")/UmaOverGlued/data/uma_over_glued.log"

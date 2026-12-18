@@ -1,11 +1,23 @@
 [package]
 name = "uma_over_glued"
+description = "Marks the veterans to transfer in Umamusume's veteran list with an overlay."
 version.workspace = true
 edition.workspace = true
 
 [dependencies]
+directories = "6"
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "wayland", "x11", "clipboard"] }
 image.workspace = true
+rfd = "0.18"
+serde.workspace = true
 serde_json.workspace = true
 uma_core.workspace = true
 uma_vision.workspace = true
 uma_platform.workspace = true
+
+[build-dependencies]
+winresource = { version = "0.1", default-features = false }
+
+# Windows: Direct3D through wgpu as well (see `main.rs`: the window falls back to OpenGL).
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "0.38", default-features = false, features = ["wgpu"] }

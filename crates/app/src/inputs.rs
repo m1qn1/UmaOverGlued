@@ -1,37 +1,58 @@
-//! The user's files (dump, filters, targets, TT team): loading them into what the overlay
-//! needs, and noticing when they change so a fresh dump or new filters apply without a
+//! The user's inputs (dump, filters, targets, TT team): loading them into what the overlay
+//! needs, and noticing when the dump file changes so a fresh dump applies without a
 //! restart.
 
+use std::collections::HashSet;
 use std::path::PathBuf;
 use std::time::{Duration, Instant, SystemTime};
 
-use uma_core::inputs::{load_dump, load_filters, load_targets, load_tt};
-use uma_core::{GameData, TargetContext};
+use serde_json::Value;
+use uma_core::inputs::load_dump;
+use uma_core::{GameData, TargetContext, parse_filters_value};
 use uma_vision::scene::{Mark, marks};
 
-#[derive(Debug, Clone)]
-pub struct Paths {
-    pub dump: PathBuf,
-    pub filters: Option<PathBuf>,
-    pub targets: Option<PathBuf>,
-    pub tt: Option<PathBuf>,
+use crate::settings::Settings;
+
+/// What the overlay works from: the settings' inputs.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Inputs {
+    pub dump: Option<PathBuf>,
+    pub filters: Value,
+    pub targets: Vec<i64>,
+    pub tt: HashSet<i64>,
 }
 
-impl Paths {
-    fn all(&self) -> Vec<&PathBuf> {
-        std::iter::once(&self.dump)
-            .chain(&self.filters)
-            .chain(&self.targets)
-            .chain(&self.tt)
-            .collect()
+impl Inputs {
+    pub fn of(s: &Settings) -> Self {
+        Self {
+            dump: s.dump.clone(),
+            filters: s.filters.clone(),
+            targets: s.targets.clone(),
+            tt: s.team_trials.iter().copied().collect(),
+        }
     }
 }
 
-/// Everything the overlay needs from the files, indexed like the dump in the game's
+/// One dump veteran, for the control window's list.
+#[derive(Debug, Clone)]
+pub struct VetRow {
+    pub trained_chara_id: Option<i64>,
+    pub score: Option<i64>,
+    /// "Special Week", or the card id when the card isn't known.
+    pub name: String,
+    /// The outfit ("[Special Dreamer]").
+    pub title: String,
+    /// "2024-06-20".
+    pub acquired: String,
+    pub mark: Option<Mark>,
+}
+
+/// Everything the overlay needs from the inputs, indexed like the dump in the game's
 /// "Date Acquired, descending" order.
 pub struct Loaded {
     pub marks: Vec<Option<Mark>>,
     pub scores: Vec<Option<i64>>,
+    pub rows: Vec<VetRow>,
     /// Dump records that couldn't be read, with the reason.
     pub skipped: Vec<String>,
     pub any_active_filter: bool,
@@ -40,35 +61,41 @@ pub struct Loaded {
 }
 
 impl Loaded {
-    pub fn load(p: &Paths) -> Result<Self, String> {
-        let dump = load_dump(&p.dump)?;
-        let filters = p
-            .filters
-            .as_deref()
-            .map(load_filters)
-            .transpose()?
-            .unwrap_or_default();
-        let targets = p
-            .targets
-            .as_deref()
-            .map(load_targets)
-            .transpose()?
-            .unwrap_or_default();
-        let tt =
-            p.tt.as_deref()
-                .map(load_tt)
-                .transpose()?
-                .unwrap_or_default();
+    /// Fails when there's no dump or it can't be read.
+    pub fn load(i: &Inputs) -> Result<Self, String> {
+        let path = i.dump.as_ref().ok_or("no umadump imported yet")?;
+        let dump = load_dump(path)?;
+        let filters = parse_filters_value(&i.filters);
+        let data = GameData::bundled();
         let ctx = TargetContext {
-            data: GameData::bundled(),
-            targets: &targets,
+            data,
+            targets: &i.targets,
         };
+        let marks = marks(&dump.veterans, &filters, &ctx, &i.tt);
+        let rows = dump
+            .veterans
+            .iter()
+            .zip(&marks)
+            .map(|(v, &mark)| {
+                let card = data.trainees.get(&v.uma.trainee_id);
+                VetRow {
+                    trained_chara_id: v.trained_chara_id,
+                    score: v.rank_score,
+                    name: card
+                        .map_or_else(|| format!("card {}", v.uma.trainee_id), |t| t.name.clone()),
+                    title: card.map_or_else(String::new, |t| t.title.clone()),
+                    acquired: v.acquired_at_ms.map_or_else(String::new, date),
+                    mark,
+                }
+            })
+            .collect();
         Ok(Self {
-            marks: marks(&dump.veterans, &filters, &ctx, &tt),
+            marks,
             scores: dump.veterans.iter().map(|v| v.rank_score).collect(),
+            rows,
             skipped: dump.skipped,
             any_active_filter: filters.iter().any(|f| f.active),
-            dump_written: std::fs::metadata(&p.dump).and_then(|m| m.modified()).ok(),
+            dump_written: std::fs::metadata(path).and_then(|m| m.modified()).ok(),
         })
     }
 
@@ -95,6 +122,21 @@ impl Loaded {
     }
 }
 
+/// Unix ms → "2024-06-20" (UTC, like the dump's `create_time`).
+fn date(ms: i64) -> String {
+    // Howard Hinnant's civil_from_days.
+    let z = ms.div_euclid(86_400_000) + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let y = yoe + era * 400 + i64::from(m <= 2);
+    format!("{y:04}-{m:02}-{d:02}")
+}
+
 /// "3 d 4 h", "5 h 12 min", "40 s".
 pub fn human(d: Duration) -> String {
     let s = d.as_secs();
@@ -117,30 +159,30 @@ fn stamp(p: &PathBuf) -> Stamp {
 /// How often the files are checked.
 const CHECK_EVERY: Duration = Duration::from_secs(1);
 
-/// Notices changes to the input files. A change counts once the files have stayed the same
-/// for one more check, so a file that's still being written isn't read half-done.
+/// Notices changes to the dump file. A change counts once the file has stayed the same for
+/// one more check, so a file that's still being written isn't read half-done.
 pub struct Watcher {
-    stamps: Vec<Stamp>,
-    pending: Option<Vec<Stamp>>,
+    stamps: Stamp,
+    pending: Option<Stamp>,
     next_check: Instant,
 }
 
 impl Watcher {
-    pub fn new(p: &Paths) -> Self {
+    pub fn new(dump: Option<&PathBuf>) -> Self {
         Self {
-            stamps: p.all().into_iter().map(stamp).collect(),
+            stamps: dump.and_then(stamp),
             pending: None,
             next_check: Instant::now() + CHECK_EVERY,
         }
     }
 
-    /// Whether the files changed and have settled: time to reload.
-    pub fn changed(&mut self, p: &Paths) -> bool {
+    /// Whether the file changed and has settled: time to reload.
+    pub fn changed(&mut self, dump: Option<&PathBuf>) -> bool {
         if Instant::now() < self.next_check {
             return false;
         }
         self.next_check = Instant::now() + CHECK_EVERY;
-        let now: Vec<Stamp> = p.all().into_iter().map(stamp).collect();
+        let now = dump.and_then(stamp);
         if now == self.stamps {
             self.pending = None;
             return false;
@@ -160,6 +202,14 @@ mod tests {
     use super::*;
 
     #[test]
+    fn dates() {
+        assert_eq!(date(0), "1970-01-01");
+        // 2024-06-20 12:34:56 UTC
+        assert_eq!(date(1_718_886_896_000), "2024-06-20");
+        assert_eq!(date(951_782_400_000), "2000-02-29");
+    }
+
+    #[test]
     fn human_durations() {
         assert_eq!(human(Duration::from_secs(40)), "40 s");
         assert_eq!(human(Duration::from_secs(150)), "2 min");
@@ -173,16 +223,10 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         let dump = dir.join("dump.json");
         std::fs::write(&dump, "[]").unwrap();
-        let p = Paths {
-            dump: dump.clone(),
-            filters: None,
-            targets: None,
-            tt: None,
-        };
-        let mut w = Watcher::new(&p);
+        let mut w = Watcher::new(Some(&dump));
         let check = |w: &mut Watcher| {
             w.next_check = Instant::now();
-            w.changed(&p)
+            w.changed(Some(&dump))
         };
         assert!(!check(&mut w), "nothing changed");
         std::fs::write(&dump, "[1, 2]").unwrap();

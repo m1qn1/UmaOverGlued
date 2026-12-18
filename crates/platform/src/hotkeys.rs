@@ -12,37 +12,17 @@
 use std::collections::{HashMap, HashSet};
 use std::fmt;
 
+use crate::FKey;
+use crate::overlay::GamescopeOverlay;
+
 use x11rb::connection::Connection;
 use x11rb::protocol::Event;
 use x11rb::protocol::xproto::{ConnectionExt as _, GrabMode, Keycode, ModMask, Timestamp, Window};
 use x11rb::rust_connection::RustConnection;
 
-/// A function key, F1–F12.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct FKey(u8);
-
-impl FKey {
-    /// `n` in 1..=12.
-    pub fn new(n: u8) -> Option<Self> {
-        (1..=12).contains(&n).then_some(Self(n))
-    }
-
-    /// "F8" (case-insensitive) → F8.
-    pub fn parse(s: &str) -> Option<Self> {
-        let n = s.strip_prefix(['F', 'f'])?.parse().ok()?;
-        Self::new(n)
-    }
-
-    /// X keysym (XK_F1 = 0xFFBE).
-    fn keysym(self) -> u32 {
-        0xFFBE + self.0 as u32 - 1
-    }
-}
-
-impl fmt::Display for FKey {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "F{}", self.0)
-    }
+/// X keysym of a function key (XK_F1 = 0xFFBE).
+fn keysym(key: FKey) -> u32 {
+    0xFFBE + key.number() as u32 - 1
 }
 
 fn err(e: impl fmt::Display) -> String {
@@ -59,8 +39,13 @@ pub struct Hotkeys {
 }
 
 impl Hotkeys {
+    /// Grabs `keys` on the overlay's display (gamescope's Xwayland).
+    pub fn open(overlay: &GamescopeOverlay, keys: &[FKey]) -> Result<Self, String> {
+        Self::open_on(overlay.display(), keys)
+    }
+
     /// Grabs `keys` on X display `display` (gamescope's Xwayland, like `:2`).
-    pub fn open(display: &str, keys: &[FKey]) -> Result<Self, String> {
+    pub fn open_on(display: &str, keys: &[FKey]) -> Result<Self, String> {
         let (conn, screen_num) = x11rb::connect(Some(display))
             .map_err(|e| format!("can't connect to X display {display}: {e}"))?;
         let root = conn.setup().roots[screen_num].root;
@@ -76,7 +61,7 @@ impl Hotkeys {
             let code = map
                 .keysyms
                 .chunks(per)
-                .position(|syms| syms.contains(&key.keysym()))
+                .position(|syms| syms.contains(&keysym(key)))
                 .map(|i| min + i as u8)
                 .ok_or_else(|| format!("X display {display} has no key for {key}"))?;
             conn.grab_key(
@@ -144,13 +129,8 @@ mod tests {
     use super::*;
 
     #[test]
-    fn parses_function_keys() {
-        assert_eq!(FKey::parse("F8"), FKey::new(8));
-        assert_eq!(FKey::parse("f12"), FKey::new(12));
-        assert_eq!(FKey::parse("F13"), None);
-        assert_eq!(FKey::parse("F0"), None);
-        assert_eq!(FKey::parse("8"), None);
-        assert_eq!(FKey::new(8).unwrap().keysym(), 0xFFC5);
-        assert_eq!(FKey::new(9).unwrap().to_string(), "F9");
+    fn keysyms() {
+        assert_eq!(keysym(FKey::new(8).unwrap()), 0xFFC5);
+        assert_eq!(keysym(FKey::new(1).unwrap()), 0xFFBE);
     }
 }

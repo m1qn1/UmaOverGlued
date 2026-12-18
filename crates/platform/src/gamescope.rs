@@ -83,6 +83,11 @@ impl GamescopeCapture {
         }
     }
 
+    /// Where the frames come from, for the log.
+    pub fn describe(&self) -> String {
+        "gamescope's PipeWire stream".into()
+    }
+
     /// The newest frame, if any arrived yet.
     pub fn latest(&self) -> Option<Arc<Frame>> {
         self.shared.lock().unwrap().latest.clone()
