@@ -197,8 +197,11 @@ fn open_window(
     let mut viewport = egui::ViewportBuilder::default()
         .with_title("UmaOverGlued")
         .with_app_id("umaoverglued")
-        .with_inner_size([600.0, 720.0])
-        .with_min_inner_size([420.0, 400.0])
+        // Not resizable: the window grows by itself until the Setup tab fits (see
+        // `Gui::fit_window`); this is about the size with a umadump imported.
+        .with_inner_size([gui::WIDTH, 1000.0])
+        .with_resizable(false)
+        .with_maximize_button(false)
         .with_drag_and_drop(true);
     if let Ok(icon) = eframe::icon_data::from_png_bytes(ICON) {
         viewport = viewport.with_icon(icon);

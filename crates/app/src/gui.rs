@@ -47,7 +47,12 @@ pub struct Gui {
     target_search: Search,
     /// `--smoke`: frames drawn so far; the window closes after a few.
     smoke: Option<u32>,
+    /// The last height asked of the window by `fit_window`.
+    asked_height: f32,
 }
+
+/// The window's width (it isn't resizable): room for the filter conditions on one line.
+pub const WIDTH: f32 = 600.0;
 
 impl Gui {
     pub fn new(
@@ -72,6 +77,36 @@ impl Gui {
             target_pick: None,
             target_search: Search::default(),
             smoke: None,
+            asked_height: 0.0,
+        }
+    }
+
+    /// Grows the window (the user can't resize it) until the Setup tab fits without scrolling;
+    /// `overflow` is how much of the tab is cut off (0 on the other tabs: they hold lists of
+    /// any length and scroll). It never grows past the screen (and shrinks to it: the starting
+    /// size may not fit a small one), and never shrinks to the content, so it doesn't jump as
+    /// status lines come and go.
+    fn fit_window(&mut self, ctx: &egui::Context, overflow: f32) {
+        // Not `viewport().inner_rect`: it's None on Wayland (no window positions there).
+        let (inner, monitor) = ctx.input(|i| (i.viewport_rect(), i.viewport().monitor_size));
+        let mut height = if overflow >= 0.5 {
+            (inner.height() + overflow).ceil()
+        } else {
+            inner.height()
+        };
+        if let Some(m) = monitor.filter(|m| m.y > 300.0) {
+            // Room for the title bar and a taskbar.
+            height = height.min(m.y - 80.0);
+        }
+        // Once asked, wait for the window to take the size instead of asking again.
+        if (height - inner.height()).abs() > 0.5 && (height - self.asked_height).abs() > 0.5 {
+            self.asked_height = height;
+            let size = vec2(WIDTH, height);
+            // Wayland (winit) pins a non-resizable window with min = max = its size: move the
+            // pins too, or the compositor keeps the old size.
+            ctx.send_viewport_cmd(egui::ViewportCommand::MaxInnerSize(size));
+            ctx.send_viewport_cmd(egui::ViewportCommand::MinInnerSize(size));
+            ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(size));
         }
     }
 
@@ -196,7 +231,7 @@ impl Gui {
 
     fn header(&mut self, ui: &mut egui::Ui) {
         let width = ui.available_width();
-        let (rect, _) = ui.allocate_exact_size(vec2(width, 92.0), Sense::hover());
+        let (rect, _) = ui.allocate_exact_size(vec2(width, 98.0), Sense::hover());
         theme::paint_title_bar(ui, rect, CornerRadius::ZERO);
         // A gold rule under the bar, like the game's menu headers.
         ui.painter().rect_filled(
@@ -219,7 +254,7 @@ impl Gui {
             FontId::proportional(12.0),
             Color32::from_white_alpha(210),
         );
-        let tabs = Rect::from_min_size(rect.min + vec2(12.0, 52.0), vec2(width - 24.0, 32.0));
+        let tabs = Rect::from_min_size(rect.min + vec2(12.0, 58.0), vec2(width - 24.0, 32.0));
         ui.scope_builder(egui::UiBuilder::new().max_rect(tabs), |ui| self.tabs(ui));
     }
 
@@ -981,20 +1016,30 @@ impl eframe::App for Gui {
                         });
                     ui.add_space(12.0);
                     self.notice_ui(ui);
-                    match self.tab {
+                    let overflow = match self.tab {
                         Tab::Setup => {
-                            egui::ScrollArea::vertical()
+                            // Scrolls only on a screen too short for it (see fit_window).
+                            let out = egui::ScrollArea::vertical()
                                 .auto_shrink(false)
                                 .show(ui, |ui| self.setup_tab(ui, &status));
+                            out.content_size.y - out.inner_rect.height()
                         }
                         Tab::Filters => {
                             egui::ScrollArea::vertical()
                                 .auto_shrink(false)
                                 .show(ui, |ui| self.filters_tab(ui));
+                            0.0
                         }
-                        Tab::TeamTrials => self.team_trials_tab(ui, &status),
-                        Tab::Log => self.log_tab(ui),
-                    }
+                        Tab::TeamTrials => {
+                            self.team_trials_tab(ui, &status);
+                            0.0
+                        }
+                        Tab::Log => {
+                            self.log_tab(ui);
+                            0.0
+                        }
+                    };
+                    self.fit_window(ui.ctx(), overflow);
                 });
         });
         self.commit();

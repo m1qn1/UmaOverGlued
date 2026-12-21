@@ -586,6 +586,7 @@ pub fn dot(ui: &mut Ui, color: Color32, text: impl Into<WidgetText>) {
             .circle_filled(rect.center(), size * 0.32, Color32::WHITE);
         ui.painter()
             .circle_filled(rect.center(), size * 0.26, color);
-        ui.label(text);
+        // Wrap: a long status line must not widen the window's layout (it can't be resized).
+        ui.add(egui::Label::new(text).wrap());
     });
 }
