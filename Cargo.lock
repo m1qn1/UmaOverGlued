@@ -2776,6 +2776,7 @@ dependencies = [
 [[package]]
 name = "uma_core"
 version = "0.1.0"
+source = "git+https://github.com/m1qn1/uma-core?tag=v0.1.0#9bb46bc7ed31b4e40fd5274b990dfcbd7a2baa99"
 dependencies = [
  "serde",
  "serde_json",
