@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/core", "crates/vision", "crates/platform", "crates/app", "tools/analyze"]
+members = ["crates/vision", "crates/platform", "crates/app", "tools/analyze"]
 
 [workspace.package]
 version = "0.1.0"
@@ -12,6 +12,7 @@ repository = "https://github.com/m1qn1/UmaOverGlued"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 image = { version = "0.25", default-features = false, features = ["png"] }
-uma_core = { path = "crates/core" }
+# Veteran logic and game data shared with UmaGluer: https://github.com/m1qn1/uma-core
+uma_core = { git = "https://github.com/m1qn1/uma-core", tag = "v0.1.0" }
 uma_vision = { path = "crates/vision" }
 uma_platform = { path = "crates/platform" }

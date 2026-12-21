@@ -1,4 +1,5 @@
-# Every push to the `release` branch builds UmaOverGlued.exe (Windows) and
+# Started by deploy.yml (Actions → Deploy, which merges main into `release`), by a push to the
+# `release` branch, or by hand. Builds UmaOverGlued.exe (Windows) and
 # UmaOverGlued-x86_64.AppImage (Linux) and publishes them, with THIRD-PARTY-NOTICES.html
 # (the dependencies' licenses), as a GitHub release marked latest, then deploys the
 # download page (pages.yml), which links to releases/latest.
@@ -22,7 +23,17 @@ env:
   UOG_BUILD: ${{ github.run_number }}
 
 jobs:
+  # Releases come from the release branch only (the download page's environment allows only it).
+  branch:
+    runs-on: ubuntu-latest
+    steps:
+      - if: github.ref != 'refs/heads/release'
+        run: |
+          echo "::error::Release runs on the release branch (it was started from $GITHUB_REF_NAME). Use Deploy from main."
+          exit 1
+
   windows:
+    needs: branch
     runs-on: windows-latest
     env:
       # No dependency on the Visual C++ runtime being installed.
@@ -50,6 +61,7 @@ jobs:
           if-no-files-found: error
 
   linux:
+    needs: branch
     # The AppImage runs on this glibc (2.39) or newer. 22.04's PipeWire is too old for the
     # pipewire crate.
     runs-on: ubuntu-24.04

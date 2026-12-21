@@ -1,0 +1,68 @@
+# Deploys what is on main: merges main into the `release` branch, then starts release.yml
+# there (build, GitHub release, download page). Run it by hand: Actions → Deploy → Run
+# workflow, from main. It refuses to run from any other branch.
+#
+# The merge is pushed with the workflow's own token, and GitHub doesn't start workflows on
+# pushes made with that token, so release.yml is started here explicitly (a manual start is
+# allowed). Pushing to `release` yourself still starts it on its own.
+name: Deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the merge to `release`
+  actions: write # start release.yml
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only from main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Run Deploy from main (it was started from $GITHUB_REF_NAME)."
+          exit 1
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Merge main into release
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          before=$(git rev-parse --verify -q origin/release || true)
+          if [ -z "$before" ]; then
+            echo "No release branch yet; creating it at main."
+            git switch -c release "$GITHUB_SHA"
+          elif git merge-base --is-ancestor "$GITHUB_SHA" origin/release; then
+            echo "::notice::release already contains main ($GITHUB_SHA); nothing to deploy. To rebuild anyway, run the Release workflow on the release branch."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          else
+            git switch -c release origin/release
+            # Fast-forward when release has no commits of its own, else a merge commit.
+            # A conflict fails the run; resolve it locally and push release yourself.
+            git merge --no-edit -m "Deploy main ($(git rev-parse --short "$GITHUB_SHA")) to release" "$GITHUB_SHA"
+          fi
+          git push origin release
+          {
+            echo "### Deployed to release"
+            echo '```'
+            if [ -n "$before" ]; then git log --oneline --no-merges "$before..HEAD" | head -30; else git log --oneline -1; fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Start the release
+        if: steps.merge.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run release.yml --ref release
+          echo "Started the Release workflow on release: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/release.yml"
