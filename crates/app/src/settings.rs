@@ -3,13 +3,13 @@
 //! `%APPDATA%\UmaOverGlued\config\settings.json`).
 //!
 //! The dump is kept by path (umadump rewrites the same file, and the app reloads it when it
-//! changes). Filters and targets are copied in when imported, as UmaGluer stores them.
+//! changes). Filters and targets are made in the window or imported, and kept in UmaGluer's format.
 
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use uma_core::{Filter, parse_filters_value};
+use uma_core::{Filter, filters_to_value, parse_filters_value};
 use uma_platform::FKey;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -99,6 +99,64 @@ impl Settings {
                     obj.insert("active".into(), Value::Bool(active));
                 }
             }
+        }
+    }
+
+    /// Adds a filter made in the window, in UmaGluer's format.
+    pub fn add_filter(&mut self, f: &Filter) {
+        self.filter_items().push(f.to_value());
+    }
+
+    pub fn remove_filter(&mut self, id: &str) {
+        self.filter_items()
+            .retain(|f| f.get("id").and_then(Value::as_str) != Some(id));
+    }
+
+    /// Adds imported filters to the ones already here; one with the same id as a filter here
+    /// replaces it (re-importing an edited set updates it instead of doubling it). Unreadable
+    /// entries are skipped. Returns (added, replaced).
+    pub fn merge_filters(&mut self, incoming: &Value) -> (usize, usize) {
+        let Value::Array(items) = incoming else {
+            return (0, 0);
+        };
+        let (mut added, mut replaced) = (0, 0);
+        let mine = self.filter_items();
+        for item in items {
+            let Some(f) = parse_filters_value(&Value::Array(vec![item.clone()])).pop() else {
+                continue;
+            };
+            match mine
+                .iter_mut()
+                .find(|m| m.get("id").and_then(Value::as_str) == Some(f.id.as_str()))
+            {
+                Some(m) => {
+                    *m = item.clone();
+                    replaced += 1;
+                }
+                None => {
+                    mine.push(item.clone());
+                    added += 1;
+                }
+            }
+        }
+        (added, replaced)
+    }
+
+    /// The filters as UmaGluer imports them (and this app does): the `umagluer.filters`
+    /// JSON array, readable ones only.
+    pub fn export_filters(&self) -> String {
+        serde_json::to_string_pretty(&filters_to_value(&self.parsed_filters()))
+            .expect("filters serialize")
+    }
+
+    /// The filters array; anything else stored there (a hand-edited file) is replaced.
+    fn filter_items(&mut self) -> &mut Vec<Value> {
+        if !self.filters.is_array() {
+            self.filters = Value::Array(Vec::new());
+        }
+        match &mut self.filters {
+            Value::Array(items) => items,
+            _ => unreachable!(),
         }
     }
 
@@ -200,6 +258,34 @@ mod tests {
         assert!(err.unwrap().contains(".bak"));
         assert!(path.with_extension("json.bak").exists());
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn adds_merges_removes_and_exports() {
+        let mut s = Settings::default();
+        let a = r#"{"id":"a","name":"A","active":true,"conditions":[{"kind":"blue","scope":"total","spark":"speed","stars":3}]}"#;
+        let b = r#"{"id":"b","name":"B","active":false,"conditions":[{"kind":"affinity","value":51,"includeTargets":false}]}"#;
+        let first: Value = serde_json::from_str(&format!("[{a}]")).unwrap();
+        assert_eq!(s.merge_filters(&first), (1, 0));
+        let renamed = a.replace(r#""name":"A""#, r#""name":"A2""#);
+        let second: Value =
+            serde_json::from_str(&format!(r#"[{renamed}, {b}, {{"id":"junk"}}]"#)).unwrap();
+        assert_eq!(s.merge_filters(&second), (1, 1));
+        let names: Vec<String> = s.parsed_filters().into_iter().map(|f| f.name).collect();
+        assert_eq!(names, ["A2", "B"]);
+
+        let mut made = s.parsed_filters()[1].clone();
+        made.id = "c".into();
+        s.add_filter(&made);
+        s.remove_filter("a");
+        let exported = s.export_filters();
+        assert!(matches!(classify(&exported).unwrap(), FileKind::Filters(_)));
+        let back = uma_core::parse_filters(&exported);
+        assert_eq!(
+            back.iter().map(|f| f.id.as_str()).collect::<Vec<_>>(),
+            ["b", "c"]
+        );
+        assert_eq!(back, s.parsed_filters());
     }
 
     #[test]

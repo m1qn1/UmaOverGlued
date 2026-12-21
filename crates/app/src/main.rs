@@ -1,7 +1,7 @@
 //! UmaOverGlued: draws a box over every veteran in the game's list that should be
 //! transferred.
 //!
-//! Opens the control window (import the umadump and UmaGluer's filters there) and runs the
+//! Opens the control window (import the umadump, make or import the filters there) and runs the
 //! overlay in the background. Everything is set up in the window; the flags below are for
 //! development.
 
@@ -9,11 +9,13 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 mod engine;
+mod filter_editor;
 mod gui;
 mod inputs;
 mod log;
 mod overlay;
 mod settings;
+mod theme;
 
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -226,7 +228,7 @@ fn open_window(
             let handle = engine::spawn(config, opts, log.clone(), move || {
                 notify_ctx.request_repaint()
             });
-            let mut gui = gui::Gui::new(settings, dirs, handle, log);
+            let mut gui = gui::Gui::new(&ctx, settings, dirs, handle, log);
             if smoke {
                 gui.smoke_test();
             }

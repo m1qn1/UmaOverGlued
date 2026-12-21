@@ -2,8 +2,9 @@
 
 An overlay for *Umamusume: Pretty Derby* (Steam) that marks the veterans to transfer. Open the
 veteran list (or the transfer screen) in the game, and UmaOverGlued paints a **red box** over
-every veteran that passes none of your [UmaGluer](https://github.com/m1qn1/UmaGluer) filters, and
-a **gray box** over your Team Trials team.
+every veteran that passes none of your filters, and a **gray box** over your Team Trials team.
+The filters work like [UmaGluer](https://github.com/m1qn1/UmaGluer)'s and move between the two as
+a file.
 
 **It never touches the game.** UmaOverGlued only reads the pixels of the game's window and draws
 a click-through window on top. It doesn't read or change the game's memory, files or network
@@ -23,9 +24,12 @@ Get the latest build from the [Releases](../../releases/latest) page:
    `data.json` (rockisch's fork).
 2. Start UmaOverGlued and click **Import umadump…**, or drop the file on its window. The file is
    watched, so after the next umadump run the boxes follow.
-3. Bring your filters over from UmaGluer: in UmaGluer, open the browser console (F12), run
-   `copy(localStorage['umagluer.filters'])`, and paste the result under **Paste from
-   UmaGluer**. Do the same with `umagluer.targets` if your filters use affinity.
+3. Make your filters in the **Filters** tab: each one sets minimum spark stars (added up over
+   the veteran and its parents, or on the veteran alone) and/or a minimum affinity; a veteran
+   that passes any active filter is kept, the rest get red boxes. Pick your affinity target
+   trainees there too if a filter uses them. Already have filters in UmaGluer? Use **Export**
+   there and **Import…** here (or drop the file on the window); **Export…** here goes the other
+   way. Importing adds to the filters you have, and replaces one with the same id.
 4. Optionally, tick your Team Trials veterans in the **Team Trials** tab.
 5. In the game, open the veteran list sorted by **Date Acquired** (either direction), with the
    list's own filters off.
